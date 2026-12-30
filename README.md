@@ -6,6 +6,8 @@ How much can cancellation lower the tensor rank of a linear combination of invar
 
 Consider the complex two-row Specht module $[N-t,t]$ with $N\ge 3t$. Its invariant trilinear forms have an intersection basis $F_0,\ldots,F_D$, where $D=\lfloor t/2\rfloor$. Write $R$ for tensor rank. Let $N$ grow with $t/N\to\alpha\in(0,1/3]$.
 
+[Earlier bounds](vendor/README.md) for arbitrary combinations use the last nonzero index of the coefficient list. Here the full list enters the formula. This gives an approximation to normalized log rank with a uniform error tending to zero.
+
 **A concrete example.** For every cutoff $0\le J\le D$, the reciprocal sum has the largest rank exponent available in its initial span.
 
 $$
@@ -25,7 +27,7 @@ $$
 
 Use a nonzero homogeneous polynomial $G(u,v)=\sum_{i=0}^a g_i u^{a-i}v^i$ of degree $1\le a\le D$. Each projective root $p$ specifies a Taylor expansion of the curve $\sum_{j=0}^D u^{D-j}v^j F_j$. Its multiplicity $m_p(G)$ specifies how many initial terms to keep. The recurrence says exactly that their span contains $T$.
 
-For a normalized spectral point $\phi$, the profile $b_\phi(\alpha,p,s)$ measures the limiting normalized log of the largest spectral value among the Taylor coefficients through order $\lfloor sD\rfloor$ at $p$. We prove its existence for every $s\in[0,1]$, including the boundary density $\alpha=1/3$.
+A normalized spectral point $\phi$ assigns a nonnegative number to each tensor. The maximum over $\phi$ is the asymptotic rank. For a fixed $\phi$, the profile $b_\phi(\alpha,p,s)$ measures the limiting normalized log of the largest spectral value among the Taylor coefficients through order $\lfloor sD\rfloor$ at $p$. We prove its existence for every $s\in[0,1]$, including the boundary density $\alpha=1/3$.
 
 **The variational formula** in Theorem 16.2 is
 
@@ -36,7 +38,9 @@ $$
 
 Each $\phi$ may choose its own recurrence. The error is uniform over all nonzero coefficient lists. The same expression applies to border rank and asymptotic rank.
 
-**A common constraint on cancellation.** Let $g=\sup_\phi b_\phi(\alpha,p,1)$, independent of $p$. For every $\delta>0$, all forms with normalized log rank at most $g-\delta$ eventually lie in one common Taylor span. Its centres are a fixed finite set of algebraic points, and its total length is at most $(1-\eta)D$ for some $\eta>0$. The proof gives no algorithm for finding these centres.
+Restricting $G$ to polynomials with algebraic roots changes the supremum over $\phi$ by $o(1)$. If the restricted family is empty, use $b_\phi(\alpha,p,1)$ for its cost. The comparison is made after taking the supremum. It gives no pointwise equality of the two costs.
+
+**A common constraint on cancellation.** Let $g=\sup_\phi b_\phi(\alpha,p,1)$, independent of $p$. For each $\delta>0$ we can fix finitely many algebraic centres $p$ and fractions $\sigma_p\ge 0$ with $\sum_p\sigma_p<1$. At each sufficiently large size, take the first $\lfloor D\sigma_p\rfloor$ Taylor coefficients at each such centre. Their span contains every form with normalized log rank at most $g-\delta$. The proof gives no algorithm for finding these centres.
 
 ## Reading the formal proofs
 
@@ -51,7 +55,7 @@ The Lean namespace is `SpechtRankExponents`. These entry points follow the argum
 | 17–18 | Common recurrences, algebraic centres and moving evaluations | [FixedConclusions](SpechtRankExponents/FixedConclusions.lean), [AlgebraicAcross](SpechtRankExponents/AlgebraicAcross.lean), [Algebraic](SpechtRankExponents/Algebraic.lean) |
 | 19 | Truncations with maximal initial exponent | [TruncProfile](SpechtRankExponents/TruncProfile.lean), [TruncMoving](SpechtRankExponents/TruncMoving.lean) |
 
-The library works with explicit coefficient expansions in the harmonic model. The paper quotes the Specht identification and completeness of the invariant basis from [earlier work](vendor/README.md). The formal rank statements use standard inputs from Strassen's spectral theorem, namely a compact parameter space of spectral points, continuity of each fixed evaluation and attainment of asymptotic rank on every nonzero finite three-leg array. The proofs derive the reverse bound for all points and the uniform estimates needed here.
+The library works with explicit coefficient expansions in the harmonic model. The paper quotes the Specht identification and completeness of the invariant basis from [earlier work](vendor/README.md). The Taylor-span test uses the proof of linear independence imported from that work. The formal rank statements use standard inputs from Strassen's spectral theorem, namely a compact parameter space of spectral points, continuity of each fixed evaluation and attainment of asymptotic rank on every nonzero finite three-leg array. The proofs derive the reverse bound for all points and the uniform estimates needed here.
 
 ## Reproducing the checks
 

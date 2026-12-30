@@ -37,10 +37,11 @@ to zero uniformly over all nonzero coefficient lists. The same
 formula holds for border rank and asymptotic rank. At each spectral
 point it optimizes over finite recurrences on the coefficients.
 The roots of a recurrence specify Taylor expansions, and their
-multiplicities determine how many terms to use. A fixed drop
-from the maximal exponent forces every such form into one common
-Taylor span with finitely many algebraic centres and a strict
-saving in total length. As an application, reciprocal and Catalan
+multiplicities determine how many terms to use. For a fixed
+drop below the maximal rank exponent, the same finite set of
+algebraic centres works at all sufficiently large sizes.
+At each size one Taylor span contains all inputs exhibiting
+that drop, with a strict saving in total length. As an application, reciprocal and Catalan
 coefficients, truncated at any index, attain the maximal exponent
 available up to that index.
 \end{abstract}
@@ -51,11 +52,20 @@ How much can cancellation lower the tensor rank of a linear
 combination of invariant forms? Consider the complex Specht module
 $[N-t,t]$ of the symmetric group on $N$ letters. In the range
 $N\ge3t$, its invariant trilinear forms have an intersection
-basis $F_0,\ldots,F_D$ with $D=\lfloor t/2\rfloor$. The earlier
-work \cite{flag} studies rank along the flag cut out by this
-basis. Here the input is an arbitrary nonzero combination
-$T=\sum_{j=0}^D c_j F_j$, and both its coefficients and the
-location of the last nonzero one can change at every size.
+basis $F_0,\ldots,F_D$ with $D=\lfloor t/2\rfloor$. We study
+nonzero combinations $T=\sum_{j=0}^D c_j F_j$.
+
+Kaski and Micha{\l}ek \cite[Corollary~38]{KM} connect the
+asymptotic rank problem to the largest rank of an invariant
+Specht tensor over triples of partitions with a bounded number
+of rows. For three equal two-row shapes, \cite[Theorem~1.1]{flag}
+bounds the rank of an arbitrary combination in terms of its
+last nonzero index, using a spectral point with a prescribed
+lower bound on matrix multiplication for the lower estimate.
+Here we use the full coefficient list to approximate the normalized
+log rank with an error tending to zero uniformly in that list.
+The coefficients can change at each size. Our formula requires
+no bound on the spectral value of matrix multiplication.
 
 For instance, choose $J\le D$ and take the sum
 \[
@@ -70,7 +80,13 @@ of the locations and multiplicities of roots of one polynomial.
 
 \paragraph{The variational problem.}
 Throughout, $\log$ has base two. We take $N\to\infty$ with
-$N\ge3t$ and $t/N\to\alpha\in(0,1/3]$. For $p\in\mathbb P^1(\mathbb C)$
+$N\ge3t$ and $t/N\to\alpha\in(0,1/3]$. A normalized spectral
+point $\phi$ assigns a nonnegative number to each tensor. The
+maximum of these numbers over $\phi$ is the asymptotic rank.
+We recall the defining properties in Section~\ref{sec:matrix}
+and the duality theorem in Section~\ref{sec:rankformula}.
+
+For $p\in\mathbb P^1(\mathbb C)$
 write $X_{p,i}^{N,t}$ for the order-$i$ Taylor coefficient of
 $V_{N,t}(u,v)=\sum_{j=0}^D u^{D-j}v^j F_j$ at $p$, with the
 charts specified in Section~\ref{sec:jets}. For each normalized
@@ -98,19 +114,22 @@ Our main result, Theorem~\ref{thm:variation}, gives
 Here $R$ is tensor rank. The error tends to zero uniformly over
 nonzero coefficient lists. The same is true for border and
 asymptotic rank. Each spectral point can choose its own recurrence.
-For the rank formula one may restrict to algebraic roots
-(Theorem~\ref{thm:algebraic}). The minimum is attained in the
-unrestricted problem by Theorem~\ref{thm:threshold}. In the
-restricted problem use $g_\phi$ if there is no such recurrence.
+Restricting $G$ to polynomials with algebraic roots changes
+the supremum over $\phi$ by $o(1)$ (Theorem~\ref{thm:algebraic}).
+We make no such assertion for an individual $\phi$. The unrestricted
+minimum is attained by Theorem~\ref{thm:threshold}. In the restricted
+problem use $g_\phi$ if there is no such recurrence.
 The right side still depends on the current $D$ and coefficient
 list. It does not require a limiting distribution of coefficients.
 
 \paragraph{Fixed centres.}
-Write $g=\sup_\phi g_\phi$. For any fixed $\delta>0$, all forms
-with normalized log rank at most $g-\delta$ eventually lie in
-the span of initial Taylor coefficients at the same finitely
-many algebraic points. The total number of terms is bounded by
-$(1-\eta)D$ for some $\eta>0$ independent of the input.
+Write $g=\sup_\phi g_\phi$. For each fixed $\delta>0$ one can
+choose finitely many algebraic centres $p$ and fractions
+$\sigma_p\ge0$ with $\sum_p\sigma_p<1$ before choosing the
+sizes or the coefficients. At each sufficiently large size,
+the first $\lfloor D\sigma_p\rfloor$ Taylor coefficients at
+these centres together span all forms with normalized log rank
+at most $g-\delta$.
 Corollary~\ref{cor:common} and Theorem~\ref{thm:algebraic} give
 this conclusion. For comparison, an annihilator of degree just
 above $D/2$ always exists by dimension. The common centres are
@@ -134,7 +153,7 @@ Figure~\ref{fig:strategy}.
  stage/.style={draw=ink,align=center,minimum width=4.8cm,minimum height=.96cm}]
 \node[stage] (a) at (0,1.8) {Finite inverse theorem\\Theorem~\ref{thm:finite}};
 \node[stage] (b) at (5.8,1.8) {Uniform Taylor profiles\\Theorem~\ref{thm:profile}};
-\node[stage] (c) at (0,0) {Formula at one point\\Theorem~\ref{thm:fixed}};
+\node[stage] (c) at (0,0) {Formula at fixed $\phi$\\Theorem~\ref{thm:fixed}};
 \node[stage] (d) at (5.8,0) {Finite spectral comparison\\Theorem~\ref{thm:net}};
 \node[stage] (e) at (2.9,-1.8) {Rank formula\\Theorem~\ref{thm:variation}};
 \draw[->,thick] (a)--(c);
@@ -272,6 +291,12 @@ at $p$. Then
  T\in\operatorname{span}\{X_{p,i}:G(p)=0,\ 0\le i<m_p(G)\}.
 \end{equation}
 \end{theorem}
+
+For $\ell\ne0$ and $k>0$, the dual statement in \eqref{eq:jet}
+is the binary case of the apolarity lemma for points with
+multiplicities \cite[Lemma~27]{BJMR}. We give a direct proof
+using the dual monomial coordinates of \eqref{eq:windows}.
+
 \begin{proof}
 Represent $G$ by the pair $(k,g)$ with $g(x)=G(1,x)$.
 At a finite point $[1:z]$ the multiplicity is the ordinary one
@@ -957,6 +982,11 @@ second whenever $md\le n$.
 \begin{proof}
 Choose $D$ large enough for Theorem~\ref{thm:min} and
 $d^2\le\rho D$. Thus $md+d\le D$. Suppose both conclusions fail.
+We first fix a list of violating Taylor coefficients over $\mathbb C$.
+For each valuation it will suffice to find one member of this
+list satisfying \eqref{eq:criterion}. The member may depend on
+the valuation.
+
 For each member $G$ of the list $\mathcal M$ in
 Theorem~\ref{thm:residue}, select a violating $Y_G=X_{p,i}$ from
 the second conclusion. If $\mathcal M$ is empty, take a single
@@ -1024,6 +1054,11 @@ with incorrect block sizes to zero. A completion term can be nonzero only when p
 is deficient by one. Summing over that block gives zero, so the
 result is harmonic \cite{flag}.
 
+The harmonic equations and intersection sums also define $V_{n,r}$
+on auxiliary blocks outside the range $3r\le n$. The product
+identity below uses only these formulas. In Section~\ref{sec:profile}
+we will use it on a block with $(n,r)=(4,2)$.
+
 \begin{lemma}\label{lem:join}
 For a split into $(n_1,t_1)$ and $(n_2,t_2)$ the grouped tensor
 restriction takes the form
@@ -1045,8 +1080,9 @@ $\lfloor(t_1+t_2)/2\rfloor-\lfloor t_1/2\rfloor-\lfloor t_2/2\rfloor$
 equals $\delta$.
 
 For the second claim use the degree-$2j$ construction on $6j$
-positions from \cite{flag}, where only $F_j$ survives and has
-value one. On each of $s-2j$ disjoint triples take $(1,1,-2)$
+positions from \cite[Proposition~2.3]{flag}. For each of its $3j$
+pairs, halve the vector on one of the two participating legs.
+Only $F_j$ survives and its value is now one. On each of $s-2j$ disjoint triples take $(1,1,-2)$
 in all three legs, of degree one. The only value is $F_0=-6$.
 Pad with degree zero and rescale one leg by $(-6)^{-(s-2j)}$.
 The restriction formula gives the asserted monomial.
@@ -1199,7 +1235,8 @@ If $3t\le N\le3a$, then
 \]
 \end{lemma}
 \begin{proof}
-Let $W_{N,t}(x,y,z)$ sum $x_A y_B z_C$ over disjoint $t$-sets.
+Let $W_{N,t}(x,y,z)$ sum $x_A y_B z_C$ over ordered triples
+$(A,B,C)$ of pairwise disjoint $t$-sets.
 Then
 \begin{equation}\label{eq:disjoint}
  W_{N,t}=\sum_j(-1)^j2^{t-2j}F_j
@@ -1590,9 +1627,9 @@ within $\epsilon$. The difference between the two finite maxima tends to zero by
 Theorem~\ref{thm:fixed} on the finite list.
 
 The binary extension preserves every spectral value, hence also
-asymptotic rank, as well as ordinary rank. The uniform comparison
-\cite[Theorem~1.3]{uniform} for simultaneously invariant arrays
-on a fixed alphabet gives $R(T)\le2^{\epsilon N}\widetilde R(T)$
+asymptotic rank, as well as ordinary rank. The fixed-field
+comparison \cite[Theorem~6.3]{uniform} over $\mathbb C$ for
+simultaneously invariant arrays on a fixed alphabet gives $R(T)\le2^{\epsilon N}\widetilde R(T)$
 for all sufficiently large $N$. This proves \eqref{eq:variation}
 by arbitrariness of $\epsilon$. Lemma~\ref{lem:border} includes
 border rank in the assertion.
@@ -1674,7 +1711,9 @@ $T$ with $a_N(T)\le g_\phi-\delta$ lies in the common span
  \operatorname{span}
  \{X_{p,i}^{N,t}:0\le i<l_p(D)\}.
 \]
-The data can be chosen before the sequence of sizes. The same
+The centres and fractions $\sigma_p$ in the rule
+$l_p(D)=\lfloor D\sigma_p\rfloor$ can be chosen before the
+sequence of sizes. The span itself depends on $N,t$. The same
 conclusion holds with $N^{-1}\log\widetilde R(T)$ and $g$ in
 place of $a_N(T)$ and $g_\phi$, hence also for border and
 ordinary rank.
@@ -1699,8 +1738,9 @@ Theorem~\ref{thm:threshold} gives a minimum.
 
 \begin{theorem}\label{thm:algebraic}
 The rank assertion of Corollary~\ref{cor:common} admits algebraic
-centres. Formula \eqref{eq:variation} holds also with
-$E^{\rm alg}_{\phi,D}$ in place of $E_{\phi,D}$.
+centres. Replacing $E_{\phi,D}$ by $E^{\rm alg}_{\phi,D}$
+in \eqref{eq:variation} changes the supremum over $\phi$
+by $o(1)$ uniformly over the nonzero inputs.
 \end{theorem}
 \begin{proof}
 First, ordinary rank is unchanged by any automorphism $\gamma$
@@ -1759,7 +1799,11 @@ the full profile. At any point $\phi$ of the list, all conjugate
 inputs have cost at most $x+\epsilon$ for large $N$ by
 \eqref{eq:variation}. If $g_\phi\le x+2\epsilon$, we already
 have $E^{\rm alg}_{\phi,D}\le x+2\epsilon$. Otherwise choose a
-multiple of $\epsilon$ between $x+\epsilon$ and $x+2\epsilon$.
+grid point
+\[
+ y=(\lfloor x/\epsilon\rfloor+2)\epsilon,\qquad
+ x+\epsilon\le y\le x+2\epsilon<g_\phi.
+\]
 Only finitely many such thresholds below $g_\phi\le1$ are
 needed. Applying the preceding argument at this threshold gives
 $E^{\rm alg}_{\phi,D}\le x+2\epsilon$. Consequently
@@ -1892,10 +1936,11 @@ Theorem~\ref{thm:fixed} instead.
 \section*{Formal proofs and scope}
 
 The Lean 4 library \texttt{SpechtRankExponents} works with the
-harmonic realization and explicit coefficient lists. The basis
-theorem and the identification with the Specht module are quoted
-from \cite{flag}. For the Taylor-span equivalence the required
-independence is proved in that library. The other external
+harmonic realization and explicit coefficient lists. We quote
+the identification with the Specht module and completeness of
+the invariant basis from \cite{flag}. The Taylor-span equivalence
+uses linear independence of the $F_j$, proved in the Lean
+sources of \cite{flag} and imported here. The other external
 input for the rank formula is Strassen's spectral theorem.
 The formal statements use a compact indexing space, continuity
 of evaluations on each fixed finite array and an attaining point
@@ -1906,7 +1951,8 @@ the three ranks. The main formal statements are
 \texttt{Net.algebraic\_transfer}.
 The formula is an existence result. It provides
 no enumeration procedure for the spectral points or the algebraic
-centres.
+centres. The source files and an index of the formal proofs
+are available at \url{https://github.com/ixixi/specht-rank-exponents}.
 
 \paragraph{Computational assistance.}
 OpenAI Codex assisted with the proofs, the Lean implementation,
@@ -1935,5 +1981,15 @@ Y.~Odagiri, \emph{Tensor Rank along the Invariant Flag of Two-Row
 Specht Modules}, preprint, 2026.
 GitHub \texttt{ixixi/specht-rank-separation}, commit
 \texttt{9f84c35d9bba97ce4b3c3e12afc9e03fd8b5d4c4}.
+
+\bibitem{KM}
+P.~Kaski and M.~Micha{\l}ek, \emph{A Universal Sequence of Tensors for
+the Asymptotic Rank Conjecture}, ITCS 2025, LIPIcs 325, Article 64.
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2025.64}{doi:10.4230/LIPIcs.ITCS.2025.64}.
+
+\bibitem{BJMR}
+A.~Bernardi, J.~Jelisiejew, P.~Macias Marques and K.~Ranestad,
+\emph{On polynomials with given Hilbert function and applications},
+\href{https://arxiv.org/abs/1211.7306v6}{arXiv:1211.7306v6}.
 \end{thebibliography}
 \end{document}
