@@ -52,7 +52,7 @@ $$
  b_\phi\bigl(\alpha,p,m_p(G)/D\bigr).
 $$
 
-Each $\phi$ can choose its own recurrence. For fixed $\phi$ and $y<g_\phi$, a single recurrence tests whether the minimum at $\phi$ is at most $y$ (Theorem 17.1). The error tends to zero uniformly over nonzero lists, and the formula holds for every quantity between the asymptotic and ordinary ranks. The approximating value may vary with size. Restricting to algebraic roots changes the supremum by $o(1)$, with cost $g_\phi$ when the restricted family is empty.
+Each $\phi$ can choose its own recurrence. For fixed $\phi$ and $y<g_\phi$, a single window test decides whether the minimum at $\phi$ is at most $y$ (Theorem 17.1). The test polynomial may have degree zero, in which case no nonzero list passes. The error tends to zero uniformly over nonzero lists, and the formula holds for every quantity between the asymptotic and ordinary ranks. The approximating value may vary with size. Restricting to algebraic roots changes the supremum by $o(1)$, with cost $g_\phi$ when the restricted family is empty.
 
 Two consequences distinguish what can be fixed across sizes from what can be fixed across inputs.
 

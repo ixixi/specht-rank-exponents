@@ -164,9 +164,9 @@ few roots, then use valuations to recover bounds on individual
 coefficients from restrictions to disjoint blocks. This gives
 the finite inverse theorem. Figure~\ref{fig:strategy} shows
 how we pass to the variational formula. For fixed $\phi$ and
-$y<g_\phi$, one recurrence tests whether the cost is at most $y$.
-A sharp restriction on the support of its solutions then reduces
-sparse inputs to the two endpoints. We finish with dense examples,
+$y<g_\phi$, a single window test, possibly of degree zero, decides
+whether the cost is at most $y$. A sharp support bound then
+reduces sparse inputs to the two endpoints. We finish with dense examples,
 including reciprocal and Catalan coefficients truncated at any index.
 
 \begin{figure}[ht]
@@ -1874,16 +1874,17 @@ $1-y/g_\phi\ge(\delta-\epsilon)/g$ as required.
 
 \section{Sparse coefficients and individual exponents}\label{sec:sparse}
 
-At $0$ and $\infty$ an initial Taylor span is a coordinate
-subspace. We will show that for sparse lists these two centres
-suffice below any fixed threshold short of the top.
-We first need a bound at finite degree.
-A related simple-root problem occurs in sparse polynomial
-interpolation. Kaltofen and Pernet \cite[Theorem~3]{KP} determine
-the minimum distance of a code obtained by evaluation at consecutive
-powers of a root of unity. Here we allow arbitrary complex centres
-with multiplicities. The number of distinct nonzero finite centres
-and the total length will play separate roles.
+For sparse lists, the Taylor spans at $0$ and $\infty$ suffice below
+any fixed threshold short of the top. The support bound
+\eqref{eq:support} also follows from linear independence of finite
+polynomial-exponential sequences over $\mathbb C$
+\cite[Lemma~5]{Sah}. For algebraic data, Bell et al.\
+\cite[Lemma~2.9]{BGNS} prove uniqueness if the two representation
+ranks sum to at most the sequence length. They count
+$1+\deg P_z$ per nonzero term $P_z(j)z^j$ with distinct $z\ne0$. Their Remark~2.13 on polynomial
+multiplication assumes input rank at most half that length.
+For codes on consecutive powers of a root of unity see Kaltofen and
+Pernet \cite[Theorem~3]{KP}. We prove \eqref{eq:support} by window tests.
 
 \begin{theorem}\label{thm:support}
 Choose finitely supported nonnegative integer lengths $l_p$ of
@@ -1933,11 +1934,11 @@ No test sees either endpoint interval, so
 \[
  [x^j]H=0\qquad(0\le j\le i,\quad i<j+D+1-k').
 \]
-This gap has length $D+1-k'\ge r$, counting negative indices
-as zero. Since $e\le i$, the gap argument of
-Section~\ref{sec:rising}, now using $AxH'$ divisible by $H$,
-gives $\deg H+D+1-k'\le i$. This contradicts $i+f\le D$.
-Finally, if $w=0$, the two endpoint families alone give membership.
+The gap has length $D+1-k'\ge\deg A=r$, counting negative
+indices as zero. Since $e\le i$, $A(0)\ne0$ and $H\mid AxH'$,
+the argument of Section~\ref{sec:rising} rules out later terms. Thus
+$\deg H+D+1-k'\le i$, contradicting $i+f\le D$.
+For $w=0$ the endpoint vectors suffice.
 \end{proof}
 
 \begin{figure}[ht]
@@ -2532,7 +2533,7 @@ OpenAI ChatGPT suggested extensions and proof arguments during
 revision. OpenAI Codex assisted with proof development, the Lean
 implementation and the preparation of the manuscript.
 
-\begin{thebibliography}{10}
+\begin{thebibliography}{12}
 \small\raggedright
 \bibitem{CVZ}
 M.~Christandl, P.~Vrana and J.~Zuiddam,
@@ -2583,5 +2584,16 @@ A.~Blatter, J.~Draisma and F.~Rupniewski,
 S.~Boucksom and D.~Eriksson, \emph{Spaces of norms, determinant of
 cohomology and Fekete points in non-Archimedean geometry},
 \href{https://arxiv.org/abs/1805.01016v3}{arXiv:1805.01016v3}.
+
+\bibitem{Sah}
+J.~Sahasrabudhe, \emph{Counting Zeros of Cosine Polynomials:
+On a Problem of Littlewood},
+\href{https://arxiv.org/abs/1610.07680v3}{arXiv:1610.07680v3}.
+
+\bibitem{BGNS}
+J.~P.~Bell, K.~Gunn, K.~D.~Nguyen and J.~C.~Saunders,
+\emph{A general criterion for the P\'olya--Carlson dichotomy
+and application},
+\href{https://arxiv.org/abs/2206.00862v1}{arXiv:2206.00862v1}.
 \end{thebibliography}
 \end{document}
