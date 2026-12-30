@@ -29,7 +29,7 @@ At $0=[1:0]$ the Taylor coefficients are $F_0,\ldots,F_D$. At $\infty=[0:1]$ the
 
 $$
 \lim\frac{1}{N}\log_2 R(F_i)
-=\sup_\phi\min\{b_\phi(\alpha,0,s),b_\phi(\alpha,\infty,1-s)\}.
+=\sup_\phi\min\lbrace b_\phi(\alpha,0,s),b_\phi(\alpha,\infty,1-s)\rbrace.
 $$
 
 The same point $\phi$ is used for both entries. Write $\tau_p$ for the first $s$ at which the profile at $p$ reaches $g_\phi$. For this fixed $\phi$ the minimum is concave in $s$ and takes its maximum precisely on $[\tau_0,1-\tau_\infty]$. It is strictly increasing on $[0,\tau_0]$ and strictly decreasing on $[1-\tau_\infty,1]$ (Corollary 18.5).
