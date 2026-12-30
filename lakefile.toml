@@ -1,0 +1,22 @@
+name = "specht-rank-exponents"
+version = "0.1.0"
+defaultTargets = ["SpechtRankExponents"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "SpechtRankExponents"
+
+[[lean_lib]]
+name = "SpechtRankSeparation"
+srcDir = "vendor"
+
+[[lean_lib]]
+name = "InvariantTensorRank"
+srcDir = "vendor"

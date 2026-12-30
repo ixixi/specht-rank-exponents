@@ -1,0 +1,1939 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{16476B}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+
+\newcommand{\PaperTitle}{A Variational Formula for Rank Exponents of Two-Row Specht Invariants}
+\newcommand{\VersionDate}{30 December 2026}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
+\title{\bfseries \PaperTitle}
+\author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
+\date{Preprint \enspace$\cdot$\enspace \VersionDate}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[1]
+
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+We study the tensor rank of arbitrary invariant trilinear forms on
+the complex two-row Specht module $[N-t,t]$, where $N\ge3t$ and
+$t/N\to\alpha\in(0,1/3]$. We give a variational formula for the
+base-two logarithm of rank divided by $N$, with an error tending
+to zero uniformly over all nonzero coefficient lists. The same
+formula holds for border rank and asymptotic rank. At each spectral
+point it optimizes over finite recurrences on the coefficients.
+The roots of a recurrence specify Taylor expansions, and their
+multiplicities determine how many terms to use. A fixed drop
+from the maximal exponent forces every such form into one common
+Taylor span with finitely many algebraic centres and a strict
+saving in total length. As an application, reciprocal and Catalan
+coefficients, truncated at any index, attain the maximal exponent
+available up to that index.
+\end{abstract}
+
+\section{The question and the answer}\label{sec:intro}
+
+How much can cancellation lower the tensor rank of a linear
+combination of invariant forms? Consider the complex Specht module
+$[N-t,t]$ of the symmetric group on $N$ letters. In the range
+$N\ge3t$, its invariant trilinear forms have an intersection
+basis $F_0,\ldots,F_D$ with $D=\lfloor t/2\rfloor$. The earlier
+work \cite{flag} studies rank along the flag cut out by this
+basis. Here the input is an arbitrary nonzero combination
+$T=\sum_{j=0}^D c_j F_j$, and both its coefficients and the
+location of the last nonzero one can change at every size.
+
+For instance, choose $J\le D$ and take the sum
+\[
+ F_0+\tfrac12 F_1+\cdots+\tfrac1{J+1}F_J .
+\]
+Its normalized log rank differs from that of the largest-rank
+member of $F_0,\ldots,F_J$ by $o(1)$, uniformly in $J$.
+This holds even if $J/D$ has no limit
+(Theorem~\ref{thm:risinglimit}). Our proof also gives a necessary
+condition for a fixed drop below the maximal exponent, in terms
+of the locations and multiplicities of roots of one polynomial.
+
+\paragraph{The variational problem.}
+Throughout, $\log$ has base two. We take $N\to\infty$ with
+$N\ge3t$ and $t/N\to\alpha\in(0,1/3]$. For $p\in\mathbb P^1(\mathbb C)$
+write $X_{p,i}^{N,t}$ for the order-$i$ Taylor coefficient of
+$V_{N,t}(u,v)=\sum_{j=0}^D u^{D-j}v^j F_j$ at $p$, with the
+charts specified in Section~\ref{sec:jets}. For each normalized
+spectral point $\phi$ we prove the existence of a continuous
+nondecreasing profile
+\[
+ b_\phi(\alpha,p,s)=
+ \lim_{k/D\to s}\frac1N\log\max_{0\le i\le k}\phi(X_{p,i}^{N,t}),
+ \qquad 0\le s\le1.
+\]
+Continuity here concerns $s$. At $s=1$ the value $g_\phi$ is
+independent of $p$. The approximation is uniform over all centres
+and orders (Theorem~\ref{thm:profile}).
+
+A nonzero form $G=\sum_{i=0}^a g_i u^{a-i}v^i$, $1\le a\le D$,
+qualifies for the optimization if
+$\sum_{i=0}^a g_i c_{i+j}=0$ for $0\le j\le D-a$.
+Let $m_p(G)$ be its root multiplicities, including at infinity.
+Our main result, Theorem~\ref{thm:variation}, gives
+\[
+ \frac{\log R(T)}N=
+ \sup_{\phi}\ \min_G\ \max_{p:G(p)=0}
+ b_\phi\big(\alpha,p,m_p(G)/D\big)+o(1).
+\]
+Here $R$ is tensor rank. The error tends to zero uniformly over
+nonzero coefficient lists. The same is true for border and
+asymptotic rank. Each spectral point can choose its own recurrence.
+For the rank formula one may restrict to algebraic roots
+(Theorem~\ref{thm:algebraic}). The minimum is attained in the
+unrestricted problem by Theorem~\ref{thm:threshold}. In the
+restricted problem use $g_\phi$ if there is no such recurrence.
+The right side still depends on the current $D$ and coefficient
+list. It does not require a limiting distribution of coefficients.
+
+\paragraph{Fixed centres.}
+Write $g=\sup_\phi g_\phi$. For any fixed $\delta>0$, all forms
+with normalized log rank at most $g-\delta$ eventually lie in
+the span of initial Taylor coefficients at the same finitely
+many algebraic points. The total number of terms is bounded by
+$(1-\eta)D$ for some $\eta>0$ independent of the input.
+Corollary~\ref{cor:common} and Theorem~\ref{thm:algebraic} give
+this conclusion. For comparison, an annihilator of degree just
+above $D/2$ always exists by dimension. The common centres are
+what make a fixed drop restrictive.
+
+\paragraph{Proof strategy.}
+The finite part links recurrences to Taylor coefficients.
+It bounds the number of minimal recurrences with few roots
+and proves a converse to restriction to disjoint blocks.
+The limiting argument then combines this inverse theorem with
+a uniform approximation to the initial segments. Finally, a
+finite approximation to spectral points, using the polynomial
+product theorem of \cite{uniform}, makes it possible to pass
+from one spectral point to rank. The two different finite
+approximations are used in the order shown in
+Figure~\ref{fig:strategy}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small},
+ stage/.style={draw=ink,align=center,minimum width=4.8cm,minimum height=.96cm}]
+\node[stage] (a) at (0,1.8) {Finite inverse theorem\\Theorem~\ref{thm:finite}};
+\node[stage] (b) at (5.8,1.8) {Uniform Taylor profiles\\Theorem~\ref{thm:profile}};
+\node[stage] (c) at (0,0) {Formula at one point\\Theorem~\ref{thm:fixed}};
+\node[stage] (d) at (5.8,0) {Finite spectral comparison\\Theorem~\ref{thm:net}};
+\node[stage] (e) at (2.9,-1.8) {Rank formula\\Theorem~\ref{thm:variation}};
+\draw[->,thick] (a)--(c);
+\draw[->,thick] (b.south west)--(c.north east);
+\draw[->,thick] (c.south)--(e.north west);
+\draw[->,thick] (d.south)--(e.north east);
+\end{tikzpicture}
+\caption{Two uniform estimates have separate roles. Taylor profiles
+control the errors for all centres at one spectral point. A finite
+list of spectral points then suffices to approximate both sides
+when taking the supremum.}
+\label{fig:strategy}
+\end{figure}
+
+\section{From coefficients to binary forms}\label{sec:coordinates}
+
+Fix $N\ge 3t\ge 0$ and put $D=\lfloor t/2\rfloor$.
+In the harmonic model of $[N-t,t]$ an input is a complex function
+$x$ on the $t$-subsets of $\{1,\ldots,N\}$ such that
+$\sum_{i\notin B}x_{B\cup\{i\}}=0$ for every $(t-1)$-subset $B$.
+When $t=0$ there is just one coordinate and no condition.
+For $0\le j\le D$ write
+\[
+  F_j(x,y,w)=\sum x_{Z\cup A\cup B}\,y_{Z\cup B\cup C}\,w_{Z\cup C\cup A}.
+\]
+The sum runs over ordered, pairwise disjoint $Z,A,B,C$ with
+$|Z|=t-2j$ and $|A|=|B|=|C|=j$.
+These forms are a basis of the invariant trilinear forms
+\cite[Proposition~2.3]{flag}. We require only their linear independence
+to treat a given expansion $T=\sum_{j=0}^D c_j F_j$.
+
+A single evaluation of the curve
+\[
+  V(u,v)=\sum_{j=0}^D u^{D-j}v^j F_j
+\]
+specifies all $D+1$ coefficients at once. To allow several centres
+and higher orders of contact we use the initial Taylor coefficients at
+each centre. We will test membership in such a span directly on the
+list $c_0,\ldots,c_D$.
+
+The finite recurrence of Lemma~\ref{lem:windows} has two useful consequences. First, even if all centres
+move, only a bounded number of minimal tests are needed when both
+the number of centres and the fraction of the available degree are
+bounded, the latter strictly below one
+(Theorem~\ref{thm:min}). Second, a differential identity for
+truncated rising factorials reduces the test to a single root
+multiplicity (Theorem~\ref{thm:truncated}).
+
+Our main application asks for a converse to the restriction of an
+invariant to disjoint blocks. If the original tensor has small
+value under a normalized spectral point, all its block restrictions
+do too. Can we deduce anything about the individual Taylor
+coefficients on a smaller block? A restriction gives a sum of
+products, where cancellation might conceal every large contribution.
+Theorem~\ref{thm:finite} shows that one can control a whole list
+of initial Taylor coefficients. The list can depend on the point
+of the spectrum. Theorem~\ref{thm:window} localizes cancellation,
+Theorem~\ref{thm:residue} selects roots from a fixed finite list,
+and Lemma~\ref{lem:replace} converts valuation bounds back into
+spectral bounds. Proposition~\ref{prop:blocks} identifies the
+measurements needed for this argument on the harmonic model.
+
+Write $S_k=\mathbb C[u,v]_k$ for the space of homogeneous polynomials
+of degree $k$. Let $\ell\in S_D^*$ have
+$\ell(u^{D-j}v^j)=c_j$. For $0\le k\le D$ a nonzero $G\in S_k$
+is an \emph{annihilator} if $\ell(GQ)=0$ for every $Q\in S_{D-k}$.
+We allow degree zero, which requires $\ell=0$.
+
+\begin{lemma}\label{lem:windows}
+For $G=\sum_{i=0}^k g_i u^{k-i}v^i$ the annihilation equations are
+\begin{equation}\label{eq:windows}
+ \sum_{i=0}^k g_i c_{i+j}=0 \qquad (0\le j\le D-k).
+\end{equation}
+If $D\ge1$, there is always a degree-$D$ annihilator.
+\end{lemma}
+\begin{proof}
+Take $Q=u^{D-k-j}v^j$. These monomials form a basis, so the
+tests are sufficient as well as necessary. For $k=D$ there is just
+one test. If $c_0=0$ take $u^D$, and otherwise take
+$c_0u^{D-1}v-c_1u^D$.
+\end{proof}
+
+Figure~\ref{fig:window} shows how to apply the tests, retaining
+the entire window even if $g_0$ or $g_k$ vanishes.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.09cm,y=0.61cm]
+ \foreach \x in {0,...,6} {\node at (\x,0) {$c_{\x}$};}
+ \foreach \y/\j in {1/0,2/1,3/2,4/3} {
+   \node[anchor=east] at (-.67,-\y) {$j=\j$};
+   \draw[ink,rounded corners=2pt] (\j-.44,-\y-.42) rectangle (\j+3.44,-\y+.42);
+   \foreach \i in {0,...,3} {\node at (\j+\i,-\y) {$g_{\i}$};}
+ }
+\end{tikzpicture}
+\caption{The four tests for $D=6$ and $k=3$. Multiply each entry
+in a box by the coefficient above its column and sum the products.
+Only the first box meets $c_0$ and only the last meets $c_6$.}
+\label{fig:window}
+\end{figure}
+
+For arbitrary coefficients there is an annihilator in every degree
+$k$ with $D/2<k\le D$. Indeed, the linear map
+$S_k\to S_{D-k}^*$ taking $G$ to $[Q\mapsto\ell(GQ)]$ has a larger
+domain than codomain, since $k+1>D-k+1$.
+\label{par:half}
+
+\begin{proposition}\label{prop:central}
+Let $n=\lfloor D/2\rfloor$ and let $c_n=1$ be the only nonzero coefficient.
+For $0\le k\le D$ an annihilator of degree $k$ exists exactly when
+$k>n$.
+\end{proposition}
+\begin{proof}
+If $k\le n$, each $0\le i\le k$ admits the shift $j=n-i$ in
+\eqref{eq:windows}. Its test gives $g_i=0$. For $k>n$, use
+the dimension argument above.
+\end{proof}
+
+\section{Taylor coefficients at prescribed centres}\label{sec:jets}
+
+For $p=[1:z]$, let $X_{p,i}=[w^i]V(1,z+w)$. At $p=\infty=[0:1]$
+take $X_{\infty,i}=[w^i]V(w,1)$. Use the same conventions on $S_D$
+to define the functionals $J_{p,i}$. For a finite set $S$ of
+projective points and integers $l_p\ge0$, the family at these
+centres consists of the orders $0\le i<l_p$ for each $p\in S$.
+
+\begin{theorem}\label{thm:jets}
+If $\sum_{p\in S}l_p\le D+1$, the corresponding $X_{p,i}$ are
+independent. If $\sum_{p\in S}l_p\ge D+1$, they span every $T$.
+For $0\ne G\in S_k$ with $k\le D$, write $m_p(G)$ for the multiplicity
+at $p$. Then
+\begin{equation}\label{eq:jet}
+ \ell(G S_{D-k})=0
+ \quad\Longleftrightarrow\quad
+ T\in\operatorname{span}\{X_{p,i}:G(p)=0,\ 0\le i<m_p(G)\}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Represent $G$ by the pair $(k,g)$ with $g(x)=G(1,x)$.
+At a finite point $[1:z]$ the multiplicity is the ordinary one
+at $z$. At infinity it is $k-\deg g$. Thus the sum over all
+projective points equals $k$.
+
+For a nonzero $H\in S_D$, all the indicated $J_{p,i}(H)$ vanish
+exactly when $m_p(H)\ge l_p$ at every centre. Indeed, at a finite
+point this is divisibility of $H(1,z+w)$ by $w^{l_p}$.
+At infinity the test reads the coefficients of $H(1,x)$
+from degree $D$ downwards. Total length at least $D+1$ therefore
+forces the common kernel to be zero, so the functionals span $S_D^*$.
+At length $D+1$ they form a basis. Any shorter nonempty family extends
+to one of this length by increasing a single $l_p$.
+
+For the multiplicities of $G$, the finite conditions give
+$g\mid H(1,x)$. The condition at infinity says precisely that the
+quotient has degree at most $D-k$. Hence the common kernel is
+$G S_{D-k}$. Its annihilator in $S_D^*$ is the span of the indicated
+functionals. Finally the map
+\[
+  S_D^*\longrightarrow\operatorname{span}\{F_0,\ldots,F_D\},\qquad
+  L\longmapsto \sum_{j=0}^D L(u^{D-j}v^j)F_j
+\]
+is injective by independence of the $F_j$. It takes $\ell$ to $T$
+and $J_{p,i}$ to $X_{p,i}$, which gives the claims.
+\end{proof}
+
+\begin{proposition}\label{prop:frame}
+At a fixed point $p$, replace the standard representative and direction
+by any representative $a$ and any direction $b$ independent of $a$.
+For $0\le k\le D$, the first $k+1$ coefficients of $V(a+wb)$ span the
+same space as $X_{p,0},\ldots,X_{p,k}$. If $\phi$ is a normalized
+spectral point, the maximum of $\phi$ on either list is at most $k+1$
+times its maximum on the other. For $k=D$ the same bound holds for
+the standard lists at any two points.
+\end{proposition}
+\begin{proof}
+Write the pair $a,b$ in the standard frame $e,f$ as
+$a=r e$, $b=s e+t' f$ with $r t'\ne0$.
+Here $e=(1,z)$ and $f=(0,1)$ at $[1:z]$, and $e=(0,1)$
+and $f=(1,0)$ at infinity. Homogeneity gives
+\[
+  V(a+wb)=\sum_{j=0}^D (r+sw)^{D-j}(t'w)^j X_{p,j}.
+\]
+Indeed, this is the binomial expansion on each monomial in the first
+chart, and a reversal of the monomials in the second. The coefficient
+of order $i$ involves only $j\le i$, with diagonal entry
+$r^{D-i}(t')^i\ne0$. Solving in increasing order proves the span equality.
+
+We use only the spectral point laws of subadditivity and
+$\phi(\lambda U)\le\phi(U)$, in the form given in \cite{flag}.
+Each member of either list is a sum of at most $k+1$ scalar multiples
+of members of the other. At full length Theorem~\ref{thm:jets}
+makes the two spans equal even at different points.
+\end{proof}
+
+\section{Common divisors}\label{sec:gcd}
+
+Call an annihilator minimal if none of its proper homogeneous divisors
+annihilates. We identify nonzero scalar multiples. A representative
+is normalized by making its affine polynomial monic and retaining
+the homogeneous degree.
+
+\begin{lemma}\label{lem:gcd}
+Let $A\in S_a$ and $B\in S_b$ be annihilators. Put $H=\gcd(A,B)$
+and $e=\deg H$, counting the common multiplicity at infinity.
+If $a+b\le D+1+e$, then $H$ is an annihilator.
+\end{lemma}
+\begin{proof}
+Write $f=A(1,x)$, $h=B(1,x)$ and $g=\gcd(f,h)$. Interchange $A,B$
+if necessary so that $\delta=b-\deg h\le a-\deg f$.
+Then $H(1,x)=g$ up to scaling and $e=\deg g+\delta$.
+
+For any polynomial $q$ of degree at most $D-e$, use B\'ezout's
+identity to write $gq=fr+hs$. Reducing $r$ modulo $h/g$ and adjusting
+$s$ preserves this equality. Now $r=0$ or
+\[
+  \deg r<\deg h-\deg g=b-e\le D-a+1.
+\]
+Also $hs=gq-fr$ has degree at most $D-\delta$, so $s=0$ or
+$\deg s\le D-b$. Homogenizing the identity to degree $D$ puts
+$H S_{D-e}$ inside $A S_{D-a}+B S_{D-b}$. Applying $\ell$ finishes
+the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:minimal}
+Each annihilator has a minimal annihilating divisor.
+There is at most one minimal annihilator of degree at most $(D+1)/2$,
+up to scaling.
+\end{corollary}
+\begin{proof}
+Choose an annihilating divisor of least degree. Its roots are among
+the original roots, and its degree is positive if $\ell\ne0$.
+For any two minimal annihilators in the indicated range,
+Lemma~\ref{lem:gcd} gives a common annihilating divisor.
+Minimality makes both proportional to this divisor.
+\end{proof}
+
+\begin{proposition}\label{prop:pure}
+Assume $\ell\ne0$. For any finite set $\mathcal M_1$ of distinct normalized
+minimal annihilators with a single projective root, we have
+\[
+ \sum_{G\in\mathcal M_1}(D-\deg G+1)\le D .
+\]
+In particular, for $0<\rho<1$, at most $\lfloor 1/\rho\rfloor$
+such annihilators have degree at most $(1-\rho)D$.
+If $1/\rho$ is nonintegral, this bound is attained for arbitrarily
+large $D$.
+\end{proposition}
+\begin{proof}
+Consider the polynomial
+\[
+ P(x)=\ell((xu+v)^D)=\sum_{i=0}^D\binom Di c_{D-i}x^i ,
+\]
+viewed as a form of degree $D$. Since $\ell\ne0$ this form is nonzero.
+For $p=[1:z]$ let $L_p=v-zu$, and set $L_\infty=u$.
+Put $p^*=[1:-z]$ for finite $p$ and $\infty^*=\infty$.
+We claim that for $1\le k\le D$,
+\[
+  L_p^k\ \text{annihilates}\quad\Longleftrightarrow\quad
+     m_{p^*}(P)\ge D-k+1 .
+\]
+For finite $p$ expand $P(-z+w)$. For $0\le i\le D-k$ the coefficient
+of $w^i$ is $\binom Di\ell(u^i L_p^{D-i})$. After removing $L_p^k$,
+the remaining monomials in $u,L_p$ form a basis of $S_{D-k}$.
+At infinity the condition reads $c_0=\cdots=c_{D-k}=0$, as required.
+
+Every divisor of a power of $L_p$ is proportional to a power of
+$L_p$. Hence minimality is equivalent to equality in the order bound.
+Distinct normalized minimal powers use different roots of $P$.
+Summing their orders gives the first bound. If $k\le(1-\rho)D$,
+each order is at least $\rho(D+1)$, proving the count.
+
+Take $H=\lfloor1/\rho\rfloor$ with $H\rho<1$ and $D=Hq$. Choose
+$H$ distinct complex numbers $z_j$ and prescribe
+$P(x)=\prod_{j=1}^H(x+z_j)^q$ by coefficient comparison.
+Then $c_0=1$ and each $(v-z_ju)^{D-q+1}$ is minimal.
+For all sufficiently large $q$, the inequality $q(1-H\rho)\ge1$
+puts all these powers in the required degree range.
+\end{proof}
+
+\section{A uniform bound for several roots}\label{sec:many}
+
+One can still bound the number of minimal annihilators when the
+roots are allowed to move and their number is bounded. The bound is
+independent of the number of roots. Our size threshold depends on it.
+
+\begin{theorem}\label{thm:min}
+Fix $0<\rho<1$ and a positive integer $d$. There is a threshold depending
+only on $\rho,d$ such that, for every $D$ above it and every $\ell$,
+at most $\lfloor1/\rho\rfloor$ normalized minimal annihilators have
+degree at most $(1-\rho)D$ and at most $d$ distinct projective roots.
+At any smaller degree cutoff the resulting list contains a divisor
+of every annihilator satisfying both bounds.
+\end{theorem}
+
+Proposition~\ref{prop:pure} shows sharpness for nonintegral $1/\rho$.
+We prove the theorem by showing that in any oversized family, the
+multiples of some subfamily span all multiples of its common divisor.
+The proof needs two dimension estimates.
+
+\begin{lemma}\label{lem:direct}
+Let $C_i$ be nonzero binary forms of degrees $b_i\le j$, indexed by
+at most $h$ indices, each with at most $e$ distinct projective roots.
+Suppose that for each subset $I$ of size $q\ge2$,
+\[
+ \sum_{i\in I} b_i >
+ (q-1)j+\deg\gcd_{i\in I} C_i+h^3e .
+\]
+Then the spaces $C_i S_{j-b_i}$ are in direct sum.
+\end{lemma}
+\begin{proof}
+Otherwise, choose a relation $\sum_{i\in I}Y_i=0$ of minimal
+nonempty support with $0\ne Y_i\in C_i S_{j-b_i}$. Omitting any one
+term leaves $n=q-1$ independent vectors, since a dependence among
+them could be absorbed into the $Y_i$ to shorten the relation.
+
+In the chart $u=1$, form a determinant $W$ from these $n$
+columns by applying $1,E,\ldots,E^{n-1}$ as rows, where
+$E=x\,d/dx$. This Euler operator preserves the degree bound.
+The determinant is nonzero. Indeed, whenever two columns have the
+same degree, subtract a scalar multiple of one from the other to
+cancel the leading term. Independence is preserved and the sum
+of degrees decreases. Once the degrees are distinct, the coefficient
+at their sum is the product of the leading coefficients times the
+Vandermonde determinant in those degrees, up to sign. Changing
+the omitted column changes $W$ at most by a sign, since the
+omitted column is the negative sum of the others.
+
+View $W$ as a form of degree $nj$. At a finite point row $r$ loses
+at most $r$ orders of vanishing. At infinity the determinant loses
+none, since its affine degree is at most the sum of the affine
+degrees of its columns. At each root $p$ in the union of the root
+sets, omit a column minimizing $m_p(C_i)$. Term by term in the determinant,
+\[
+  \sum_{i\in I}m_p(C_i)\le m_p(W)+m_p\bigl(\gcd_{i\in I}C_i\bigr)
+                       +n(n-1)/2.
+\]
+Summing over at most $he$ points gives
+$\sum_{i\in I} b_i\le nj+\deg\gcd_{i\in I} C_i+h^3e$,
+a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:growth}
+Let $(A_i)$ be a nonempty finite family of nonzero binary forms
+of degrees at most $j$, with no common nonconstant homogeneous divisor. For $l\ge j$
+write $U_l=\sum_i A_i S_{l-\deg A_i}$. If $c\ge j$ and
+$\operatorname{codim}_{S_j}U_j\le c-j$, then $U_c=S_c$.
+\end{lemma}
+\begin{proof}
+In affine coordinates $U_l$ contains a polynomial of degree $l$
+and has no common nonconstant divisor. Indeed, one generator has
+no factor at infinity, and every affine generator belongs to $U_l$.
+
+For any subspace $U$ of the polynomials of degree at most $l$ with
+these two properties, $U+xU$ gains at least one dimension, by
+multiplying a degree-$l$ polynomial by $x$. We claim that if $U$ is
+proper the gain is at least two. Suppose the gain is one and put
+$r=\dim U$. If $r=1$, its generator divides every member and hence is
+constant, forcing $l=0$ and contradicting properness. Otherwise
+$V=\{f\in U:xf\in U\}$ has dimension $r-1$ by the dimension formula.
+It lies in degree at most $l-1$, and $V+xV\subseteq U$ has dimension
+at least $r$ by using a member of $V$ of maximal degree. Thus
+$U=V+xV$. It follows that $V$ reaches degree $l-1$ and has no common
+nonconstant divisor. It too is proper and gains exactly one dimension,
+contradicting descent on $l$.
+
+Since $U_{l+1}$ contains $U_l+xU_l$, the codimension drops by at least
+one at each step until it is zero, and stays zero thereafter.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:min}]
+Suppose there are $h=\lfloor1/\rho\rfloor+1$ such distinct forms
+$G_i$, and set $K=h^3(d+1)+1$, $L=3K$. Put $k_i=\deg G_i$,
+$w_i=D-k_i-L$. As $h\rho>1$, for all sufficiently large $D$
+the $w_i$ are positive and $\sum_i w_i>D$. These conditions depend
+only on $\rho,d$.
+
+\paragraph{Allocating dimensions.}\label{par:allocation}
+For a nonempty subset $I$ let $m_I=\deg\gcd_{i\in I}G_i$.
+Take an inclusion-minimal nonempty $J$ with
+$\sum_{i\in J}w_i+m_J+L>D$. A singleton gives equality, so $|J|\ge2$.
+Write $G=\gcd_{i\in J}G_i$, $A_i=G_i/G$ and $c=D-m_J>L$.
+Choose integers $0\le a_i\le w_i$ summing to $c-L$, possible since
+the sum of the capacities exceeds $c-L$. For every nonempty
+$I\subseteq J$ we have
+\begin{equation}\label{eq:allocation}
+ \sum_{i\in I} a_i+\deg\gcd_{i\in I} A_i \le c-L .
+\end{equation}
+For $I=J$ this is equality. Otherwise use minimality of $J$
+and $\deg\gcd_{i\in I} A_i=m_I-m_J$.
+
+\paragraph{Adding one root per positive allocation.}
+Take $j=c-2K$. For the indices with $a_i>0$, adjoin distinct
+finite roots not used by any of the $A_i$, one per index. Write
+$C_i=A_i L_i^{b_i-\deg A_i}$, where $L_i$ vanishes at the new root
+and $b_i=j-a_i+1$. Then $b_i-\deg A_i=D-k_i-a_i+1-2K\ge K+1$.
+On any subset $I$ of $q\ge2$ of these indices the gcd is unchanged.
+By \eqref{eq:allocation},
+\[
+  \sum_{i\in I} b_i=q(j+1)-\sum_{i\in I}a_i
+  \ge (q-1)j+\deg\gcd_{i\in I}C_i+K+q .
+\]
+Lemma~\ref{lem:direct} with $e=d+1$ gives a direct sum of dimension
+$\sum_{i\in J}a_i=c-3K$ inside $U_j=\sum_{i\in J}A_i S_{j-\deg A_i}$. Thus $U_j$ has codimension at most $K+1$.
+All $\deg A_i$ are at most $j$ and the $A_i$ have no common
+nonconstant divisor. Since $c-j=2K\ge K+1$, Lemma~\ref{lem:growth}
+gives $U_c=S_c$.
+
+Multiplying by $G$ and applying $\ell$ shows that $G$ annihilates.
+Minimality forces every $G_i$ in $J$ to be proportional to $G$,
+contradicting distinctness. For the assertion about a smaller cutoff,
+apply Corollary~\ref{cor:minimal} and note that taking a divisor
+cannot introduce a new root.
+\end{proof}
+
+\section{Truncated ratios of rising factorials}\label{sec:rising}
+
+Suppose $0\le J\le D$, $c_J\ne0$ and $c_i=0$ for $J<i\le D$.
+Write $e$ for the order of $g(x)=G(1,x)$ at zero. If $e>J$,
+then every test in \eqref{eq:windows} vanishes. Conversely, if
+$G$ annihilates and $e\le J$, then
+\begin{equation}\label{eq:width}
+  k-e>D-J .
+\end{equation}
+Indeed, otherwise the shift $J-e$ would be available and its only
+nonzero contribution would be $g_e c_J$. For the following family,
+we can rule out this second case under a restriction on the number
+of distinct roots.
+
+Write $(a)_j=\prod_{i=0}^{j-1}(a+i)$, with $(a)_0=1$.
+\begin{theorem}\label{thm:truncated}
+Let $0\le J\le D$, and let $\lambda,a,b\in\mathbb C$ satisfy
+$\lambda(a)_{J+1}(b)_J(b-a)_J\ne0$. Set
+\[
+ c_j=\lambda^j\frac{(a)_j}{(b)_j}\quad(0\le j\le J),
+ \qquad c_j=0\quad(j>J).
+\]
+For $0\ne G\in S_k$ with $k\le D$, let $r$ count the distinct
+roots of $g(x)=G(1,x)$ other than $0$ and $\lambda$.
+If $D-k\ge2r+1$, the following conditions are equivalent.
+\begin{enumerate}
+\item $G$ annihilates.
+\item The order of $g$ at zero exceeds $J$.
+\item $T$ lies in the Taylor span on the right of \eqref{eq:jet}.
+\end{enumerate}
+\end{theorem}
+
+The choices $(a,b,\lambda)=(1,2,1)$ and $(1/2,2,4)$ give
+$1/(j+1)$ and $\binom{2j}{j}/(j+1)$ respectively through $J$.
+Both satisfy the nonvanishing condition. To check the coefficients,
+start with $c_0=1$ and apply
+$(j+b)c_{j+1}=\lambda(j+a)c_j$ for $j<J$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:truncated}]
+It remains to prove that every annihilator in this range has order
+greater than $J$ at zero. Suppose otherwise and take a counterexample
+of least homogeneous degree $k$. Write $n=D-k$. In the chart $u=1$
+extend $\ell$ by $\ell(x^j)=c_j$ in all degrees. Put $P=x(x-\lambda)$.
+The coefficient recurrence, including the cutoff at $J$, gives
+\begin{equation}\label{eq:differential}
+ \ell\big(PF'+(bx-\lambda a)F\big)
+   =-\lambda(a+J)c_J[x^J]F
+ \qquad(F\in\mathbb C[x]).
+\end{equation}
+For $F=x^j$ the left side is
+$(j+b)c_{j+1}-\lambda(j+a)c_j$. Only $j=J$ contributes.
+
+Let $B$ be the product of the $r$ distinct factors $x-z$ corresponding
+to the roots counted in the theorem. The polynomial $PBg'$ is a
+multiple of $g$ with quotient of degree at most $r+1$, since a
+derivative loses at most one order at each root.
+Use $F=gBx^i$ in \eqref{eq:differential} for $0\le i<n-r$.
+The expression on the left is $\ell$ applied to $g$ times a polynomial
+of degree at most $n$, so it vanishes. The factor $\lambda(a+J)c_J$
+is nonzero. Hence for $U=gB$ we have
+\[
+   [x^j]U=0 \qquad (0\le j\le J,\ j>J-n+r).
+\]
+
+To see why this gap forces a degree bound, set $A=(x-\lambda)B$.
+It vanishes at every nonzero root of $U$, and $A(0)\ne0$.
+Thus $AxU'=HU$ for a polynomial $H$ of degree at most $\deg A=r+1$.
+At any nonzero coefficient of index $j$ preceded by $\deg A$ zeros,
+comparison of coefficients gives $jA(0)=H(0)$, with negative indices
+read as zero. This equality holds at the first nonzero coefficient,
+so it cannot hold at a later index. Now $U$ starts by index $J$ and
+$n-r\ge r+1$. No nonzero coefficient can follow the displayed gap.
+We conclude that $\deg U+n-r\le J$, or
+\begin{equation}\label{eq:degree}
+  \deg g+n\le J.
+\end{equation}
+
+If $r>0$, apply \eqref{eq:differential} to $F=gQ$ with $\deg Q<n$.
+The right side vanishes by \eqref{eq:degree}, and all the terms
+containing $g$ without differentiation vanish by annihilation.
+Thus $Pg'$ homogenized to degree $k+1$ annihilates.
+Its order at infinity equals that of $G$, since
+$\deg(Pg')=\deg g+1$. At every finite root other than $0,\lambda$
+differentiation lowers the order by exactly one. At $0,\lambda$
+the factor $P$ offsets the loss. The homogeneous gcd has degree
+$k-r$, and $k+1+r\le D+1$.
+Lemma~\ref{lem:gcd} gives an annihilator of strictly smaller degree,
+with no increase in $r$ or in the order at zero. This contradicts
+the choice of $k$.
+
+If $r=0$ then $g$ is proportional to $x^e(x-\lambda)^h$ with
+$e+h\le J$. In this case
+\[
+  \ell\big(x^e(x-\lambda)^h\big)=
+   \lambda^e(-\lambda)^h\frac{(a)_e(b-a)_h}{(b)_{e+h}}\ne0 .
+\]
+The formula starts with $h=0$. For $h+1$ subtract $\lambda$ times
+the expression for $(e,h)$ from that for $(e+1,h)$.
+This contradicts the test with $Q=1$.
+\end{proof}
+
+\section{Large coefficients near a prescribed index}\label{sec:window}
+
+We look for a coefficient of a power within a bounded distance of
+the predicted index. Its value will be at least the predicted size.
+
+Write $v$ multiplicatively for a valuation on a field of residue
+characteristic zero, with values in a totally ordered commutative
+group with zero. Thus $v(x+y)\le\max(v(x),v(y))$, and every nonzero
+integer has value one.
+\begin{theorem}\label{thm:window}
+Let $P=\sum_{j=0}^d a_j z^j$, $a_i\ne0$, and write
+$P^m=\sum C_h z^h$ for $m\ge0$. Some $0\le h\le md$ satisfies
+\[
+   |h-mi|\le d,\qquad v(C_h)\ge v(a_i)^m.
+\]
+If $v(a_j)<1$ for all $j\le i$ and $v(a_q)\ge1$ for some $q$,
+we can take $mi\le h\le mi+d$. No upper bound on the later
+coefficients is needed.
+\end{theorem}
+\begin{proof}
+When $i=\deg P$ take $h=mi$. Otherwise put $M=d!$ and give
+the $j$th coefficient weight $v(a_j)^M t^j$, where
+\[
+ t=\max_{j\le i}\min_{q>i}
+       \left(\frac{v(a_j)}{v(a_q)}\right)^{M/(q-j)}
+\]
+uses only nonzero coefficients. All powers here are integral.
+For a pair $j,q$, the two weights agree at the indicated ratio
+raised to $M/(q-j)$, and the right weight dominates above it.
+Choose a maximizing $j$ and a minimizing $q$ for it.
+The weight at $j$ is at least every right weight and equals that
+at $q$. Every other left weight is bounded by some right weight.
+Thus the extreme indices $l,r$ of maximum weight $A$ satisfy
+$l\le i<r$.
+
+For products the maximum weights multiply, and their extreme
+indices add. Indeed, the valuation inequality gives the upper bound.
+At each predicted extreme, exactly one product attains it in the
+coefficient sum. Consequently $U=P^m$ has maximum weight $A^m$
+with extremes $ml,mr$.
+
+Let $h>ml$ attain this maximum. Some earlier maximizer lies at
+distance at most $\deg P$. To see this, compare coefficients in
+$PzU'=mzP'U$ at degree $l+h$ to obtain
+\[
+  \sum_{j+b=l+h}(b-mj)a_j C_b=0.
+\]
+The term at $(l,h)$ has weight $A^{m+1}$, since $h-ml$ is a unit.
+Another term must attain the same weight. Its two indices must
+both be maximizers, so $j>l$ and $h-\deg P\le b<h$.
+
+We now have maximizing indices of $U$ bracketing $mi$, with gap
+at most $d$, allowing coincident endpoints. Take the right one
+when $t\le1$ and the left one otherwise. In either case
+\[
+ v(C_h)^M t^h=A^m\ge v(a_i)^{Mm} t^{mi},\qquad t^h\le t^{mi}.
+\]
+This proves the bound. Under the additional hypotheses a maximum
+on the left is impossible with $t>1$, proving the last assertion.
+\end{proof}
+
+\section{How small measurements constrain a polynomial}\label{sec:residue}
+
+We now turn the bound on the number of annihilators into a test
+for small Taylor coefficients. The main point is to fix a short list
+over $\mathbb C$ before introducing a valued field. The same list
+will work for all the valuations in Section~\ref{sec:inverse}.
+
+Let $K$ be an extension of $\mathbb C$ with a multiplicative valuation
+$\nu$ trivial on $\mathbb C$. Write $\mathcal O$ for its valuation
+ring and use a bar for reduction modulo its maximal ideal. For an
+array of coefficients write $\nu$ for their maximum value. We
+extend $\ell$ by linearity to coefficients in $K$. The standard
+charts and $J_{p,i}$ of Section~\ref{sec:jets} apply in any degree.
+
+\begin{theorem}\label{thm:residue}
+Fix $0<\rho<1$ and $d\ge1$. Take $D$ sufficiently large for
+Theorem~\ref{thm:min} and let $r=md\le (1-\rho)D$, $m\ge1$,
+$r+d\le D+1$. Let $\mathcal M$ list the normalized minimal
+annihilators of degree at most $r$ with at most $d$ distinct roots.
+Suppose $f\in\mathcal O[u,v]_d$, $\nu(f)=1$, and for some $b<1$,
+\begin{equation}\label{eq:measure}
+ \nu\big(\ell(f^m Q)\big)\le b
+ \qquad\text{for every monomial $Q$ of degree $D-r$.}
+\end{equation}
+Some $G\in\mathcal M$ divides $\bar f^m$. For every such $G$,
+\begin{equation}\label{eq:low}
+  \nu\big(J_{p,i}(f^m)\big)\le b
+  \qquad (p\in\mathbb P^1(\mathbb C),\ 0\le i<m_p(G)).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We use the following elementary specialization twice. Given a finite
+set of elements of $\mathcal O$, adjoin them to $\mathbb C$, along
+with the inverses of all listed elements of value one. In this
+finitely generated algebra $A$ the elements of value less than one
+form a proper ideal. A maximal ideal containing it gives a map
+$A\to\mathbb C$ by the weak Nullstellensatz \cite{null}. The listed
+units have nonzero image. Extend the map to a $\mathbb C$-linear
+map $L:K\to\mathbb C$. We only use its multiplicativity on $A$.
+
+First list the coefficients of $f$ and all the Taylor coefficients
+of $f^m$ indexed in \eqref{eq:low} for every $G\in\mathcal M$.
+The specialization $F=L(f)$ is nonzero, and $F^m$ is an
+annihilator by \eqref{eq:measure}. It has at most $d$ distinct roots,
+so some $G\in\mathcal M$ divides it. For this $G$ every listed
+Taylor coefficient in \eqref{eq:low} maps to zero. Each therefore
+has value less than one. Equivalently $G$ divides $\bar f^m$,
+by testing its linear factors in their charts, including at infinity.
+This argument also rules out an empty list.
+
+Fix any such $G$, of degree $k$. Suppose some coefficient in \eqref{eq:low}
+has value greater than $b$. Choose $\pi$ of maximal value among
+the coefficients in \eqref{eq:low} and put $B=f^m/\pi$. Now list the coefficients
+of $f$, the Taylor coefficients $J_{p,i}(B)$ for $i<m_p(G)$, and
+the values $\ell(BQ)$ for the monomials in \eqref{eq:measure}.
+They are integral, and the last group has values strictly less
+than one. Use a new specialization and put
+\[
+ F=L(f),\qquad B_0=L(B).
+\]
+Then $F\ne0$ and $G\mid F^m$, since the relevant Taylor
+coefficients of $f^m$ have value less than one. By linearity
+$B_0$ is an annihilator, and one of its listed Taylor coefficients
+equals one. This step allows the unlisted coefficients of $B$ to
+lie outside $\mathcal O$.
+
+At a root $p$ write $l=m_p(G)$, $e=m_p(F)$, $j=m_p(B_0)$.
+We claim $e+j\ge l$. In the local variable $z$,
+\[
+ f\,zB'-m zf'B=0.
+\]
+The coefficients of degrees below $l$ involve only the listed
+Taylor coefficients of $B$ and elements of the algebra generated
+by the coefficients of $f$. The identity therefore holds in these
+degrees for $F,B_0$. If $e+j<l$, the term of degree $e+j$ is the
+product of their leading coefficients times $j-me\ne0$, since
+$j<l\le me$. This proves the claim.
+
+Summing the resulting bounds
+$l-\min(l,j)\le e$ gives
+$k-\deg\gcd(G,B_0)\le d$. Thus their least common multiple has
+degree at most $r+d\le D+1$. By Lemma~\ref{lem:gcd} the gcd is an
+annihilator. Minimality forces $G\mid B_0$, contrary to the listed
+coefficient equal to one.
+\end{proof}
+
+\begin{corollary}\label{cor:residue}
+Under the hypotheses of Theorem~\ref{thm:residue}, assume also
+$d^2\le\rho D$. For a divisor $G$ obtained there and $l=m_p(G)$,
+\[
+  0\le i<dl/D\quad\Longrightarrow\quad
+  \nu\big(J_{p,i}(f)\big)^m\le b.
+\]
+\end{corollary}
+\begin{proof}
+For $i=0$ use the constant term in \eqref{eq:low}.
+For $i\ge1$ we have $l>D/d$, $mi<(1-\rho)l$, hence $mi+d<l$.
+If $J_{p,i}(f)\ne0$, Theorem~\ref{thm:window} in this chart
+supplies an index $h$ with $h\le mi+d$ and
+$\nu(J_{p,i}(f))^m\le\nu(J_{p,h}(f^m))$. Apply \eqref{eq:low}.
+\end{proof}
+
+\section{Replacing one factor in a product}\label{sec:matrix}
+
+A normalized spectral point $\phi$ on complex three-leg tensors
+takes nonnegative values, vanishes at zero, and takes value $n$
+on the diagonal tensor of size $n$. It is monotone under linear
+maps on the three legs, additive on direct sums and multiplicative
+on products $\boxtimes$ with corresponding legs grouped. We use
+the resulting subadditivity on ordinary sums as in \cite{flag}.
+Every nonzero tensor has value at least one, by restriction to
+a nonzero entry. All logarithms below have base two.
+
+Let $W$ be a $w$-dimensional subspace of a three-leg tensor space,
+with a chosen basis, $w\ge1$. On $W^{\otimes j}$ we evaluate $\phi$
+after grouping corresponding legs. Let $g$ be the $w\times w$
+matrix of independent variables over $\mathbb C$, and put
+$B=\mathbb C[g_{ij}]$. For $Z\in W^{\otimes j}$ write
+$\|Z\|_\nu$ for the largest value of a coordinate of $g^{\otimes j}Z$
+under a valuation $\nu$ of $\operatorname{Frac}(B)$ bounded by one
+on $B$. Such a valuation is trivial on $\mathbb C$. The matrix $g$
+acts on coefficient vectors in $W$. We never apply monotonicity of
+$\phi$ to this action.
+
+\begin{lemma}\label{lem:replace}
+Take $m\ge1$, a finite family $B_\lambda\in W^{\otimes m}$
+containing a nonzero member, and nonzero $Y_1,\ldots,Y_a\in W$,
+$a\ge1$. Suppose $\phi(B_\lambda)\le 2^M$ for all $\lambda$.
+If every valuation as above satisfies
+\begin{equation}\label{eq:criterion}
+   \min_{1\le i\le a}\|Y_i\|_\nu^m
+     \le \max_\lambda\|B_\lambda\|_\nu ,
+\end{equation}
+then $\min_i\log\phi(Y_i)\le M/m+a\log w$.
+\end{lemma}
+
+\begin{proof}
+Write $A=\bigotimes_i Y_i^{\otimes m}$ and $L=am$.
+Let $\mathcal S$ consist of all tensors obtained from $A$ by
+replacing one group $Y_i^{\otimes m}$ by one $B_\lambda$.
+Write $J\subseteq B$ for the ideal generated by the coordinates of
+$g^{\otimes L}Z$, $Z\in\mathcal S$. It is nonzero by evaluating
+at the identity. Under each valuation every coordinate $x$ of
+$g^{\otimes L}A$ is bounded in value by a generator of $J$.
+Indeed, take $i,\lambda$ and a coordinate realizing the comparison
+in \eqref{eq:criterion} and keep all other factors unchanged.
+
+\paragraph{From valuation bounds to a homogeneous span.}
+For a new variable $T$, the element $xT$ is integral over the
+Rees algebra $B[JT]$. A valuation of $\operatorname{Frac}(B[T])$
+bounded by one on this algebra restricts to one of the valuations
+used above. For the corresponding generator $y$ we obtain
+$\nu(xT)\le\nu(yT)\le1$, so the valuative criterion for integrality
+applies. Use the uniform loss for the normalization of a Rees
+algebra and the homogeneous product decomposition from
+\cite[Lemma~3.3 and Section~3.2]{uniform}. These give an integer $c\ge0$, independent
+of $k$, such that any product of $k+c$ of the coordinates $x$
+belongs to $J^k$. Indeed the product times $T^{k+c}$ is integral
+over $B[JT]$, and the uniform loss drops the exponent by at most
+$c$. Taking homogeneous degree $(k+c)L$, we get a linear
+combination of products of $k$ generators of $J$ times monomials
+of degree $cL$.
+
+\paragraph{From coordinates to tensors.}
+Put $n=(k+c)L$. Each remaining monomial is a coordinate of
+$g^{\otimes cL}$ on a basis word. Thus every coordinate polynomial
+of $g^{\otimes n} A^{\otimes(k+c)}$ lies in the span of the
+coordinate polynomials of $g^{\otimes n}Z$ for $Z$ formed from
+$k$ members of $\mathcal S$ and a basis word of length $cL$.
+
+Let $U$ be the span of these $Z$ and all their permutations of
+the $n$ positions. Take a projection $P$ onto a complement along
+$U$, and put $H=\sum_{\sigma\in S_n}\sigma P\sigma^{-1}$.
+The entries $H_{r,s}$ are constant on simultaneous permutation
+orbits of row and column words. Pairs of words with the same counts of every letter pair lie in
+one orbit, by matching positions of each type. These counts are the exponents in
+$\prod_i g_{r_i s_i}$. Consequently a single linear functional on
+polynomials sends each such monomial to $H_{r,s}$. Applied
+coordinatewise it sends $g^{\otimes n}Z$ to $HZ=0$, so the span
+inclusion gives $H A^{\otimes(k+c)}=0$. Since $H$ acts modulo
+$U$ as $n!$ times the identity, $A^{\otimes(k+c)}\in U$.
+
+\paragraph{Taking prices.}
+At most $w^n$ spanning tensors are needed by dimension.
+Permutations of positions are invertible maps on the grouped legs.
+With $p=\phi(A)$ and $q=\max_{Z\in\mathcal S}\phi(Z)$,
+multiplicativity and subadditivity now give
+\[
+ p^{k+c}\le w^{(k+c)L} R q^k,
+\]
+where $R$ is the sum of the values on the basis words of length
+$cL$. As $p>0$, this forces $p\le w^L q$ by taking arbitrarily
+large $k$. Each replacement has value at most
+$p\,2^M/\min_i\phi(Y_i)^m$. Cancel $p$ and take logarithms.
+\end{proof}
+
+\section{A finite inverse theorem for spectral values}\label{sec:inverse}
+
+Let $X_0,\ldots,X_d$ be any independent three-leg tensors.
+Set $W=\operatorname{span}\{X_0,\ldots,X_d\}$ and form the curve
+\[
+ P(u,v)=\sum_{j=0}^d u^{d-j}v^j X_j .
+\]
+In this section $X_{p,i}$ denotes its Taylor coefficients in the
+standard charts. For $m\ge1$, $md\le D$ and $0\ne\ell\in S_D^*$,
+the measurements
+\[
+ B_Q=\ell(P^{\otimes m}Q),\qquad Q=u^{D-md-q}v^q
+ \quad(0\le q\le D-md)
+\]
+are tensors. On a word $j_1,\ldots,j_m$ the coefficient is
+$c_{q+j_1+\cdots+j_m}$. Every sum between zero and $md$ occurs,
+by choosing each next letter to be the minimum of $d$ and the
+remaining total.
+In particular some measurement has a nonzero coefficient. Dual
+functionals on the span of the $X_i$ recover the coefficients
+of each product word, so this measurement is nonzero.
+
+\begin{theorem}\label{thm:finite}
+Fix $0<\rho<1$ and $d\ge1$. For all sufficiently large $D$
+depending only on $\rho,d$, assume $md\le(1-\rho)D$.
+For any normalized spectral point $\phi$ put
+\[
+ M=\log\max_Q\phi(B_Q),\qquad
+ B_*=\frac{M}{m}+\lfloor1/\rho\rfloor\log(d+1).
+\]
+Then at least one of the following conclusions holds.
+\begin{enumerate}
+\item For all $p$ and $0\le i\le d$, $\log\phi(X_{p,i})\le B_*$.
+\item There is an annihilator $G$ of degree at most $md$ with at
+most $d$ distinct roots such that
+\[
+ \log\phi(X_{p,i})\le B_*
+ \qquad\text{whenever}\qquad 0\le i<d\,m_p(G)/D.
+\]
+\end{enumerate}
+\end{theorem}
+
+The first alternative is essential. For the middle coefficient
+of degree $D=2n$, Proposition~\ref{prop:central} rules out the
+second whenever $md\le n$.
+
+\begin{proof}
+Choose $D$ large enough for Theorem~\ref{thm:min} and
+$d^2\le\rho D$. Thus $md+d\le D$. Suppose both conclusions fail.
+For each member $G$ of the list $\mathcal M$ in
+Theorem~\ref{thm:residue}, select a violating $Y_G=X_{p,i}$ from
+the second conclusion. If $\mathcal M$ is empty, take a single
+violation of the first conclusion. These are nonzero by independence.
+The coefficient of order $i$ has entry one on $X_i$ in the finite
+chart and on $X_{d-i}$ at infinity. We now have a fixed
+list of $a$ nonzero tensors with $1\le a\le\lfloor1/\rho\rfloor$.
+We check \eqref{eq:criterion} with candidates $B_Q$.
+
+For each valuation $\nu$ choose a complex row $\xi$ such that
+$\nu(\xi gY)\ge\|Y\|_\nu$ for every selected $Y$ and every $X_j$.
+To see this, combine the rows of $g$ successively. For two
+scalars $u,z$ in the valued field, at most one complex number
+$\lambda$ can make $\nu(u+\lambda z)<\max(\nu(u),\nu(z))$.
+Indeed, two such choices would give the same strict bound for
+their difference, forcing first $\nu(z)$ and then $\nu(u)$
+below the maximum. Avoid the finitely many excluded scalars at
+each step.
+
+Let $\tau$ be an entry of $\xi g$ of largest value. It is nonzero
+since the columns of $g$ have nonzero entries. Put
+$f=\xi g P/\tau$, so $\nu(f)=1$, and set
+\[
+ b=\max_Q \nu\big(\ell(f^m Q)\big).
+\]
+Contracting $g^{\otimes m}B_Q$ by $\xi^{\otimes m}$ shows that
+$b\,\nu(\tau)^m\le\max_Q\|B_Q\|_\nu$.
+If $b\ge1$, every selected $Y=X_{p,i}$ satisfies
+$\nu(J_{p,i}(f))\le1\le b$. If $b<1$, Theorem~\ref{thm:residue}
+gives a member $G$ of $\mathcal M$, and Corollary~\ref{cor:residue}
+gives $\nu(J_{p,i}(f))^m\le b$ for its selected $Y_G$.
+In both cases some selected tensor satisfies
+\[
+ \|Y\|_\nu^m\le\nu(\tau)^m\nu(J_{p,i}(f))^m
+     \le\max_Q\|B_Q\|_\nu .
+\]
+The tensor can depend on the valuation. The list cannot.
+Lemma~\ref{lem:replace} yields a member of the list of logarithmic
+value at most $B_*$, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:transfer}
+Let $C_h=[z^h]P(1,z)^{\otimes m}$. For each $0\le i\le d$,
+\begin{equation}\label{eq:transfer}
+ m\big(\log\phi(X_i)-\log(d+1)\big)
+ \le \log\max_{\substack{0\le h\le md\\|h-mi|\le d}}\phi(C_h).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The word consisting entirely of $i$ occurs in $C_{mi}$.
+For each $\nu$ select a row $\xi$ preserving the largest coordinate
+value of $gX_i$. Apply Theorem~\ref{thm:window} to $\xi gP(1,z)$.
+A coefficient of its $m$th power in the indicated window has value
+at least $\|X_i\|_\nu^m$. This coefficient is the contraction of
+$g^{\otimes m}C_h$ by $\xi^{\otimes m}$, so its value is at most
+$\|C_h\|_\nu$. Use Lemma~\ref{lem:replace} with $a=1$.
+\end{proof}
+
+\section{Harmonic blocks}\label{sec:blocks}
+
+We return to $V_{N,t}=V$ from Section~\ref{sec:coordinates}.
+To compare sizes, split the ground set into blocks and multiply
+the input functions on their separate blocks. Set all coordinates
+with incorrect block sizes to zero. A completion term can be nonzero only when precisely one block
+is deficient by one. Summing over that block gives zero, so the
+result is harmonic \cite{flag}.
+
+\begin{lemma}\label{lem:join}
+For a split into $(n_1,t_1)$ and $(n_2,t_2)$ the grouped tensor
+restriction takes the form
+\[
+ V_{n_1+n_2,t_1+t_2}(u,v)
+ \longmapsto u^\delta V_{n_1,t_1}(u,v)\boxtimes V_{n_2,t_2}(u,v),
+ \qquad \delta=(t_1\bmod 2)(t_2\bmod 2).
+\]
+For a remaining block $(r,s)$ with $r\ge3s$ and
+$e=\lfloor s/2\rfloor$, every monomial $u^{e-j}v^j$ can be
+obtained from $V_{r,s}$ by evaluating at a single triple of inputs.
+\end{lemma}
+\begin{proof}
+In each block the equal sizes of the three input subsets force
+the three pairwise-only intersections to have equal sizes.
+Those sizes add between blocks, so the $F_j$ combine by convolution.
+The difference
+$\lfloor(t_1+t_2)/2\rfloor-\lfloor t_1/2\rfloor-\lfloor t_2/2\rfloor$
+equals $\delta$.
+
+For the second claim use the degree-$2j$ construction on $6j$
+positions from \cite{flag}, where only $F_j$ survives and has
+value one. On each of $s-2j$ disjoint triples take $(1,1,-2)$
+in all three legs, of degree one. The only value is $F_0=-6$.
+Pad with degree zero and rescale one leg by $(-6)^{-(s-2j)}$.
+The restriction formula gives the asserted monomial.
+\end{proof}
+
+\begin{proposition}\label{prop:blocks}
+Let $N=mn+r$, $t=2md+s$, $n\ge6d$ and $r\ge3s$. Put
+$e=\lfloor s/2\rfloor$. For $P=V_{n,2d}$ the measurements of
+Section~\ref{sec:inverse} satisfy
+\[
+ \phi(B_Q)\le\phi(T),\qquad T=\sum_{j=0}^D c_jF_j^{N,t}.
+\]
+Fix $p$, write $X_{p,i}^{n,2d}$ for the small-block Taylor
+coefficients, and put
+$C_h=[z^h](\sum_i z^i X_{p,i}^{n,2d})^{\otimes m}$.
+Then for $h\ge0$, $0\le j\le e$,
+\begin{equation}\label{eq:blocks}
+ \phi(C_h)\le(e+1)\phi(X_{p,h+j}^{N,t}),\qquad
+ \phi(X_{p,0}^{n,2d})^m\le \phi(X_{p,0}^{N,t}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Join $m$ even blocks and the remainder. There is no extra power
+of $u$. On the remainder choose the triple giving $Q$ and apply
+$\ell$ to obtain the first bound by monotonicity. In the local
+variable a polynomial of degree at most $e$ is the sum of at most
+$e+1$ specialized monomials with complex coefficients, by the
+inverse chart change. Choose $z^j$ in this manner and extract the
+coefficient of $z^{h+j}$ to obtain $C_h$. Subadditivity gives the
+factor $e+1$. For order zero it suffices to take $u^e$ at finite
+points and $v^e$ at infinity, by their values at the chosen
+representatives. This needs only one contraction.
+\end{proof}
+
+\paragraph{A binary extension.}\label{par:binary}
+Identify subsets with binary words and extend harmonic functions
+by zero off the required weight. Let $E$ be this embedding and
+choose a linear left inverse. Averaging its conjugates over $S_N$
+gives an equivariant left inverse $P$. On each leg precompose
+$T$ with $P$, obtaining a simultaneously permutation-invariant
+array on three binary words. Indeed each $F_j$ is invariant, and
+$P$ intertwines the permutations. Restriction along $E$ on all
+three legs recovers $T$. Both ordinary tensor rank and $\phi$
+agree on the array and the original form, since each direction
+uses only linear substitutions. For rank each substitution acts
+on the individual factors of a rank-one decomposition.
+
+\section{The limit for a positive fraction of the Taylor coefficients}\label{sec:profile}
+
+Fix $\phi$ and $0<\alpha\le1/3$. All limits below run over
+$N\to\infty$, $N\ge 3t$, $t/N\to\alpha$. Put
+\[
+ H_p(N,t,k)=\log\max_{0\le i\le k}\phi(X_{p,i}^{N,t}),
+ \qquad A_p(n,d,i)=\log\phi(X_{p,i}^{n,2d}).
+\]
+These logarithms lie between zero and the number of positions.
+Indeed, the relevant Taylor coefficients are nonzero. For the
+upper bound use the flag description in \cite[Proposition~2.3]{flag}.
+The span through $F_k$ is generated by sums of cubes of the linear
+forms $x\mapsto\sum_{B\subseteq S,\ |B|=t}x_B$, grouped according to
+$|S|=t,\ldots,t+k$. A member of this span therefore uses at most
+$\sum_{j=0}^k\binom N{t+j}\le2^N$ rank-one terms.
+
+\paragraph{Finite blocks.}
+For $0\le s\le1$, call $n,d,i,x$ admissible if $d\ge1$, $n\ge6d$,
+$0\le i\le d$, $x>0$ and
+\begin{equation}\label{eq:capacity}
+  xd\le\alpha/2,\qquad x(n-6d)\le1-3\alpha,\qquad xi\le s\alpha/2.
+\end{equation}
+The variables $n,d,i$ are integers. Here $x$ represents the number
+of copies of a fixed block per position. Equivalently the largest
+allowed $x$ is the minimum of $\alpha/(2d)$,
+$(1-3\alpha)/(n-6d)$ and $s\alpha/(2i)$, omitting ratios with zero
+denominator and discarding blocks with zero minimum. In particular
+$xn\le1$, and $\alpha=1/3$ requires $n=6d$.
+
+Put $f_s(d)=\log(d+1)$ for $s>0$ and $f_0(d)=0$. Define
+\begin{equation}\label{eq:blockformula}
+ b_\phi(\alpha,p,s)=\sup\big(\{0\}\cup
+ \{x(A_p(n,d,i)-f_s(d)): n,d,i,x\text{ admissible}\}\big).
+\end{equation}
+Write $b_p(s)$ when $\phi,\alpha$ are understood. The function
+takes values in $[0,1]$. At $s=0$ only $i=0$ can occur.
+
+\begin{proposition}\label{prop:positive}
+If $0\le k\le D$ and $k/D\to s>0$, then
+$H_p(N,t,k)/N\to b_p(s)$. When $k=0$ the same assertion with
+$s=0$ holds on the even-$t$ sequences that satisfy $N=3t$
+eventually if $\alpha=1/3$.
+\end{proposition}
+\begin{proof}
+Fix an admissible block, choose $0<y<x$ and use $m=\lfloor yN\rfloor$
+copies. Eventually $D-md\ge2d$ and $N-3t\ge m(n-6d)$. The latter
+condition is automatic if $n=6d$. When $s>0$, eventually $k\ge mi+d$,
+including when $i=0$. The remaining block meets the size condition of
+Proposition~\ref{prop:blocks}. Apply \eqref{eq:transfer} to the
+independent local coefficients of the small block. For the resulting
+$h$ we have $0\le mi+d-h\le2d$, so \eqref{eq:blocks} with
+$j=mi+d-h$ gives
+\[
+ H_p(N,t,k)\ge m\big(A_p(n,d,i)-\log(d+1)\big)-\log(D+1).
+\]
+When $s=0$, the second bound in \eqref{eq:blocks} gives the lower
+bound $m A_p(n,d,0)$ even for arbitrary $k$. Divide by $N$ and let
+$y$ increase to $x$. This proves the lower bound in all cases.
+
+For the upper bound first take even $t$, requiring $N=3t$ eventually
+if $\alpha=1/3$.
+Use the size itself as a block, with $n=N$, $d=D$ and a maximizing
+$i\le k$. For any fixed $0<y<1$, $x=y/N$ satisfies
+\eqref{eq:capacity} eventually. For the second constraint this uses
+$N-6D=0$ on the limiting face, and for the last one we use $k=0$
+if $s=0$. Thus
+$y(H_p(N,t,k)-\log(D+1))/N\le b_p(s)$.
+Let $y$ increase to one.
+
+It remains to pass from general sizes to these even sequences
+for $s>0$. For odd $t$ append a $(3,1)$ block, yielding a
+restriction from $V_{N+3,t+1}$ to a nonzero multiple of
+$uV_{N,t}$. For $\alpha=1/3$ also pad with at most one empty
+position so that the excess of positions over three times the new
+degree equals $2l$. Here $l=o(N)$. Append $l$ copies of $(4,2)$.
+On each copy put weight $-2$ on the edges $14,23$ and weight
+$1$ on the other four edges, in all three legs. The incident
+weights sum to zero. Direct substitution gives $F_0=-12$ and
+$F_1=-48$. Thus this step contributes a nonzero multiple of
+$(u+4v)^l$, while reducing the excess to zero.
+
+Each factor is a local unit except at its own root.
+Multiplication by a polynomial of local order $j$ recovers the
+first $k+1$ original coefficients from the first $k+j+1$
+product coefficients by triangular substitution. In our two steps
+the total shift is at most $1+l$, and the two sums in the substitutions
+cost at most $2\log N$ in the logarithm for large $N$.
+The new size divided by $N$ tends to one and the new relative
+order still tends to $s$. Apply the even upper bound.
+\end{proof}
+
+\section{Evaluations and short initial segments}\label{sec:endpoint}
+
+For $k=0$ the preceding upper comparison has no shift away from
+$\infty$ and $p_W=[-4:1]$. At those two points a shift would
+require control over a vanishing fraction of the orders. We first
+compare evaluations directly.
+
+\begin{lemma}\label{lem:boundary}
+If $3t\le N\le3a$, then
+\[
+ H_{p_W}(N,t,0)\le H_{p_W}\big(3(2a-t),2a-t,0\big).
+\]
+\end{lemma}
+\begin{proof}
+Let $W_{N,t}(x,y,z)$ sum $x_A y_B z_C$ over disjoint $t$-sets.
+Then
+\begin{equation}\label{eq:disjoint}
+ W_{N,t}=\sum_j(-1)^j2^{t-2j}F_j
+    =2^t(-4)^{-D} V_{N,t}(-4,1).
+\end{equation}
+For the first identity consider the generating polynomial over
+subsets $S$, weighting by $X^{|S|}$ the product of the three
+subset sums on $S$ from Section~\ref{sec:profile}. Expanding it
+by unions and by harmonicity as in \cite[equation (4) and the proof of (21)]{flag} and cancelling the
+common factor $(1+X)^{N-3t}$ gives
+\[
+ \sum_{A,B,C} x_A y_B z_C X^{q}(1+X)^{3t-q}
+   =\sum_j F_j(x,y,z) (1-X)^{t-2j}X^{t+j},
+ \qquad q=|A\cup B\cup C|.
+\]
+Here the sets on the left have size $t$ without disjointness
+assumed. Evaluating at $-1$ after cancellation proves
+\eqref{eq:disjoint} throughout the stable range.
+
+Pad with empty positions to $3a$ and put $l=a-t$.
+We specialize the harmonic lift of \cite[Lemma~2.1 and equation (22)]{flag}. Write $U$ for
+the raising operator that sums over immediate subsets, and
+$\partial$ for its lowering counterpart. For a harmonic vector
+$x$ of degree $q$ on $n$ positions with $2q\le n$,
+$\partial U^j x=j(n-2q-j+1)U^{j-1}x$ for $j\ge1$.
+For $x$ of degree $t$ on $3a$ positions and $y$ of degree $l$
+on $3l$ positions, both harmonic, take
+\[
+ \sum_{j=0}^l b_j U^{l-j}x\otimes U^j y,\qquad
+ b_0=1,\qquad
+ b_{j+1}=-b_j\frac{(l-j)(3a-2t-l+j+1)}{(j+1)(l-j)}
+ \quad(0\le j<l).
+\]
+The adjacent terms cancel under lowering. The lift has degree
+$a+l$ on $3(a+l)$ positions. In a disjoint triple of that size
+the auxiliary block can supply only $3l$ positions, so all three
+indices $j$ must be zero. In the main block the three original
+sets leave $3l$ positions to distribute, $l$ per leg. Including the
+orders of raising gives the factor $(3l)!$. The auxiliary
+inputs can be chosen with evaluation $(-12)^l$ by using
+$(1,1,-2)$ on each triple of positions. This yields a nonzero
+multiple of $W_{N,t}$ by restriction, as required.
+\end{proof}
+
+For even $t$ at $\alpha=1/3$ use $a=\lceil N/3\rceil$.
+The new degree $2a-t$ is still even and the change in size is
+$o(N)$. Odd degree can first be padded by $(3,1)$ since $u$
+does not vanish at $p_W$. In the interior there is no need for
+the four-position blocks. This proves convergence of the
+evaluations at $p_W$.
+
+\paragraph{Marking the common intersection.}
+For $p\ne p_0=[1:0]$, put
+\[
+ P_t(q,w)=\sum_i q^{t-2i}w^i F_i^{N,t}
+          =q^{t\bmod 2}V_{N,t}(q^2,w).
+\]
+Given a $j$-set $S$, put $x^S_B=x_{S\cup B}$ if $B\cap S$ is
+empty and zero otherwise. The function $x^S$ is harmonic of degree
+$t-j$ on the same $N$ positions. Indeed the completion sum is
+either zero termwise or a completion sum for $x$.
+For $j\le t$,
+\begin{equation}\label{eq:marks}
+ [z^j]P_t(q+z,w)(x,y,v)
+ =\sum_{|S|=j}P_{t-j}(q,w)(x^S,y^S,v^S).
+\end{equation}
+In the term of index $i$ the $j$ marked elements can be selected
+from the triple intersection in $\binom{t-2i}{j}$ ways.
+
+At $p=[1:w]$ with $w\ne0$ use $q=1$. In the expression
+$(1+z)^t V_{N,t}(1,w/(1+z)^2)$, the change of local variable
+$w/(1+z)^2-w$ starts with $-2wz$. Therefore the coefficients
+through order $k$ span the original initial segment, by a triangular
+change with diagonal $(-2w)^i$. At infinity use $q=0,w=1$.
+Order $i$ there is exactly order $j=2i+(t\bmod 2)$ on the left
+of \eqref{eq:marks}. Now $t-j$ is even. In particular the odd
+degree evaluation at infinity is controlled by the even degree
+one with $j=1$.
+
+Subadditivity and a maximizing order on the right yield, for
+some $0\le j\le\min(2k+1,t)$,
+\[
+ H_p(N,t,k)\le \log(k+1)+\log\binom Nj+H_p(N,t-j,0),
+\]
+with $t-j$ even at infinity. When $k=o(D)$, $j/N\to0$.
+The entropy bound for the binomial coefficient gives
+$\log\binom Nj=o(N)$. The remaining density tends to $\alpha$,
+so the evaluations already treated give the upper bound $b_p(0)$.
+The lower bound follows from the first paragraph of the proof of Proposition~\ref{prop:positive}.
+
+\paragraph{The origin.}\label{par:origin}
+Write $h_2$ for binary entropy in bits. For $p=p_0$ we have
+$X_{p_0,i}^{N,t}=F_i^{N,t}$. The flag bound gives
+\[
+ \phi(F_0)\le 2^{H_{p_0}(N,t,k)}
+ \le \sum_{j=0}^k\binom N{t+j}\le 2^{N h_2((t+k)/N)} ,
+\]
+since $t+k\le N/2$. For the reverse estimate use the common
+pivots of \cite[Lemma~5.1]{flag}, applicable since $20t\le7N$.
+They give $a\ge\binom Nt/25$ forward and reverse harmonic vectors
+$U_i,V_i$ with distinct integer labels $f(i)$. The entry
+$F_0(U_i,V_j,U_l)$ can be nonzero only when
+$f(i),f(l)\le f(j)$, and equals one for $i=j=l$.
+Apply the weights $-f(i),2f(j),-f(l)$ as exponents of a parameter.
+The resulting array is polynomial with constant coefficient the
+diagonal of size $a$. The polynomial restriction argument of
+\cite[Section~3]{flag} gives $a\le\phi(F_0)$. Indeed, on the
+$b$th tensor power interpolation at nonzero parameters takes at
+most $1+bL$ terms for original degree $L$, a factor
+whose $b$th root tends to one.
+Thus when $k=o(D)$, the normalized logarithm tends to
+$h_2(\alpha)$ by the binomial entropy estimates. Comparing with
+the even sequences at $k=0$ gives $b_{p_0}(0)=h_2(\alpha)$.
+
+\begin{theorem}\label{thm:profile}
+For every fixed $\phi$ the limit of $H_p(N,t,k)/N$ whenever
+$k/D\to s\in[0,1]$ is $b_p(s)$ from \eqref{eq:blockformula}.
+Each $b_p$ is continuous and nondecreasing. The value
+$g_\phi=b_p(1)$ is independent of $p$. For every $y<g_\phi$
+there are only finitely many $p$ with $b_p(0)\le y$.
+Moreover
+\begin{equation}\label{eq:uniform}
+ \sup_{p,\ 0\le k\le D}
+ \left|\frac{H_p(N,t,k)}N-b_p(k/D)\right|\longrightarrow0 .
+\end{equation}
+The continuity in $s$ is uniform over $p$.
+\end{theorem}
+\begin{proof}
+We have proved convergence along every indicated sequence.
+Monotonicity follows by taking the two orders on a common
+sequence. For continuity, given $s_j\to s$, approximate each
+$b_p(s_j)$ on an even sequence to within $1/j$, choosing sizes
+at least $j$, with densities within $1/j$ of $\alpha$ and
+relative orders within $1/j$ of $s_j$. The diagonal sequence
+converges to $b_p(s)$. At a fixed $p$, failure of uniformity in
+$k$ would produce a counterexample with $k/D$ convergent by
+compactness. At $k=D$ Proposition~\ref{prop:frame} makes the
+difference of logarithms for any two centres at most $\log(D+1)$.
+This proves the common endpoint and a uniform upper bound
+$g_\phi+o(1)$ for all normalized logarithms.
+
+For $0\le y<g_\phi$ choose an admissible block at $s=1$ with
+$x(A_p(n,d,i)-\log(d+1))>y$. At most $d$ points $q$ have
+\[
+ A_q(n,d,0)<A_p(n,d,i)-\log(d+1).
+\]
+Indeed, evaluations at any $d+1$ distinct points span the small
+block by Theorem~\ref{thm:jets}. Outside this finite set the same
+$x$ is admissible at $s=0$ with index zero and gives $b_q(0)>y$.
+Repeat the block at a rate just below $x$ still giving a strict
+bound above $y$. The evaluation inequality \eqref{eq:blocks}
+gives $H_q(N,t,0)/N>y$ eventually, uniformly outside the set.
+Negative $y$ needs no exception. Taking $y$ arbitrarily close to
+$g_\phi$ proves \eqref{eq:uniform} since the remaining set is finite.
+It also proves uniform continuity in $s$ because the entire
+oscillation outside the set is at most $g_\phi-y$. No continuity
+in the projective point is needed.
+\end{proof}
+
+The same limit and uniform estimate hold for any choices of local
+frames. By Proposition~\ref{prop:frame}, a change of frame alters
+the normalized logarithm by at most $\log(k+1)/N$.
+
+
+\section{Optimizing at one spectral point}\label{sec:fixed}
+
+For $D\ge1$ let $G$ run over the positive-degree annihilators of
+$\ell$ of degree at most $D$, and write
+\begin{equation}\label{eq:cost}
+ E_{\phi,D}(\ell)
+  =\inf_G \max_{p:G(p)=0} b_\phi\big(\alpha,p,m_p(G)/D\big).
+\end{equation}
+The candidate set is nonempty by Lemma~\ref{lem:windows}. We
+keep the dependence on the fixed density implicit in $E$.
+
+\begin{theorem}\label{thm:fixed}
+For each fixed $\phi$,
+\[
+ a_N(T):=\frac{\log\phi(T)}N=E_{\phi,D}(\ell)+o(1)
+\]
+uniformly over all nonzero coefficient lists.
+\end{theorem}
+\begin{proof}
+For any annihilator $G$, \eqref{eq:jet} uses at most $D$ terms.
+At each root the largest order used is $m_p(G)-1$. By monotonicity
+of the profile and the uniform convergence in Theorem~\ref{thm:profile},
+\[
+ a_N(T)\le\frac{\log D}N+
+   \max_{p:G(p)=0}b_p(m_p(G)/D)+o(1),
+\]
+with an error independent of $T,G$. Take the infimum.
+
+For the reverse inequality fix $\epsilon>0$ and set
+$\rho=\epsilon/(6(1+\epsilon))$. Then $3\rho<1$ and
+$(1+\epsilon)(1-3\rho)>1$. Take a large even-degree block
+$(n,2d)$ of density close to $\alpha$, on the face $n=6d$ if
+$\alpha=1/3$. Make the following choices before taking the ambient
+size large.
+\begin{itemize}
+\item The constraints \eqref{eq:capacity} hold for $s=1$, $i=0$,
+$x=(1-\rho)/n$. This is possible since $2d/n\to\alpha$, with
+the second constraint automatic on the face.
+\item The uniform error in Theorem~\ref{thm:profile} for this block
+is below $\epsilon$. Whenever $|s-s'|\le 1/d$ in $[0,1]$,
+$|b_p(s)-b_p(s')|<\epsilon$ for all $p$.
+\item $\lfloor1/\rho\rfloor\log(d+1)/n<\epsilon$.
+\end{itemize}
+For large $N$ use $m=\lfloor(1-3\rho)N/n\rfloor$.
+The strict slack between $1-3\rho$ and $1-\rho$ gives
+$md\le(1-\rho)D$, since $(1-3\rho)/(1-\rho)<1-\rho$.
+It also gives $m(n-6d)\le N-3t$, automatically if $n=6d$.
+Finally $N<(1+\epsilon)mn$.
+
+Apply Theorem~\ref{thm:finite} with $P=V_{n,2d}$.
+By Proposition~\ref{prop:blocks}, $M\le\log\phi(T)$.
+If the second conclusion of Theorem~\ref{thm:finite} holds,
+take the indicated $G$. In the first case take any degree-$D$
+annihilator. In either case put $s_p=m_p(G)/D$ at each root
+and $k_p=\lceil d s_p\rceil-1$. Then $0<s_p-k_p/d\le1/d$ and
+\[
+ b_p(s_p)\le 2\epsilon+\frac{H_p(n,2d,k_p)}{n}
+ \le 2\epsilon+\frac{\log\phi(T)}{mn}
+       +\frac{\lfloor1/\rho\rfloor\log(d+1)}n
+ \le a_N(T)+4\epsilon .
+\]
+The last step uses $0\le a_N(T)\le1$. The chosen block and the
+threshold for $N$ work for every nonzero $T$. This proves the claim.
+\end{proof}
+
+\section{Approximating a family of spectral points}\label{sec:net}
+
+Theorem~\ref{thm:fixed} fixes the spectral point before the size
+begins to grow. We need a uniform argument when the maximizing
+point can change with the tensor. A one-sided estimate suffices.
+
+\begin{theorem}\label{thm:net}
+Let $\Omega$ be compact and let $\phi_x$, $x\in\Omega$, be normalized
+spectral points such that $x\mapsto\phi_x(X)$ is continuous for every
+fixed finite array $X$. Fix a finite alphabet $I$ and $\epsilon>0$.
+There are a finite set $S\subseteq\Omega$ and a threshold $M$
+such that for every $y\in\Omega$ there is $x\in S$ satisfying
+\begin{equation}\label{eq:net}
+ \frac{\log\phi_y(Y)}N\le\frac{\log\phi_x(Y)}N+\epsilon
+\end{equation}
+for every $N\ge M$ and every nonzero three-leg array $Y$ on
+words of length $N$ over $I$, invariant under simultaneous
+permutations of the positions.
+\end{theorem}
+
+\begin{proof}
+Fix $x$. We prove the inequality in a neighborhood of $x$.
+Write $B=|I|^3$. The empty alphabet gives no nonzero inputs for
+positive $N$, so take $B\ge1$. Put $u=2^{\epsilon/6}$ and choose
+$h\ge1$ so that the number of joint frequency tables on a block
+of length $h$ satisfies
+\[
+ w=\binom{h+B-1}{h}\le u^h=:\delta .
+\]
+This is possible by polynomial growth. Fix an integer $t\ge1$
+with $B^h\le\delta^t$.
+
+\paragraph{Symmetric coefficient lists.}
+For $N=hm$, each block of three words is determined up to a
+simultaneous permutation by its table in a set $\mathcal A$ of
+size $w$. Write $p$ for the resulting symmetric list on
+$\mathcal A^m$ and associate to it
+\[
+ F_p(X)=\sum_{a\in\mathcal A^m}p(a)\prod_{j=1}^m X_{a_j}.
+\]
+The correspondence is injective on symmetric lists since the
+coefficient of each monomial is the common entry on its orbit
+times the size of the orbit. A Taylor coefficient
+$[Z^\beta]F_p(X+Z)$ of order $r=|\beta|$ is the polynomial for
+the list obtained by fixing $r$ letters with counts $\beta$,
+times $\binom mr$ times the number of ordered $r$-letter words with counts $\beta$. Indeed, one chooses the
+positions and then assigns these letters. Fix one representative
+of each table. The corresponding operation on the original array
+is a restriction in each leg, so it does not increase $\phi_x$.
+
+\paragraph{A finite list for every level.}
+For $z=\delta^j$, $0\le j\le t$, consider the nonzero symmetric
+lists of every positive degree $m$ whose arrays have
+$\phi_x(Y)\le z^m$. Skip empty families. Apply the product
+approximation theorem \cite[Theorem~3.1]{uniform} to the homogeneous
+polynomials $F_p$ in this family, with integer parameters $t,t+1$.
+It selects finitely many nonzero Taylor coefficients, each from
+a degree $m_0$ with order $r$ satisfying $(t+1)r\le m_0$.
+Every $F_p$ lies in the span of products of the selected polynomials
+and a residual monomial of degree at most $m/t+C$.
+The constant is independent of $m,p$. The theorem permits powers
+of the selected polynomials of a common positive degree, which
+we regard as repeated factors.
+
+Write $s=m_0-r>0$ for the degree of a selected polynomial.
+The associated restricted array has $\phi_x$ at most
+$z^{m_0}\le(z\delta)^s$, because $tr\le s$ and $z\le\delta^t$.
+There are only finitely many choices over all levels, so on one
+neighborhood of $x$ the corresponding $\phi_y$ are at most
+$(z\delta^2)^s$.
+
+\paragraph{Returning to arrays.}
+A product of polynomials comes from the tensor product of their
+ordered lists. Symmetrizing the lists preserves the polynomial.
+By injectivity on symmetric lists, the original $p$ therefore
+belongs to the span of permutations of the ordered product lists.
+The permutations are invertible on the three grouped legs.
+At most $w^m$ terms suffice by dimension. A residual letter has
+value at most $B^h$ by the number of entries in the block, so the
+residual monomial costs at most
+$(B^h)^{m/t+C}\le\delta^m(B^h)^C$.
+Using also $w^m\le\delta^m$, we obtain
+\[
+  \phi_y(Y)\le C_1(z\delta^4)^m
+\]
+with a common constant over the finite grid. Round $\phi_x(Y)^{1/m}$
+up to the next grid value, using $1\le\phi_x(Y)\le B^{hm}$.
+This gives $\phi_y(Y)\le C_1\delta^{5m}\phi_x(Y)$.
+
+For $N=hm+r$ with $0\le r<h$, fix the final $r$ positions in all
+legs. There are at most $B^r$ slices, each invariant in the
+first $hm$ positions and of $\phi_x$ at most $\phi_x(Y)$.
+Returning a slice to its coordinates uses local maps. Summing gives
+$\phi_y(Y)\le C_2 u^{5N}\phi_x(Y)$ for $N\ge h$, with a constant
+independent of $N,Y,y$ in this neighborhood. Absorb $C_2$ into
+$u^N$ for large $N$. A finite subcover and the maximum of its
+thresholds prove \eqref{eq:net}.
+\end{proof}
+
+\section{The rank formula}\label{sec:rankformula}
+
+Write $R$ for ordinary complex tensor rank,
+$\underline R$ for border rank in the usual complex topology,
+and $\widetilde R(X)=\inf_{j\ge1}R(X^{\boxtimes j})^{1/j}$ for
+asymptotic rank. We use Strassen's spectral theorem in its
+pointwise topology \cite[Theorem~1.1, Definition~1.5 and
+Proposition~1.6]{CVZ}. The spectrum is compact, evaluation on
+a fixed array is continuous, and
+$\widetilde R(X)=\max_\phi\phi(X)$. The inequality
+$\phi(X)\le \widetilde R(X)$ also follows directly by bounding
+the spectral value of each power by its rank.
+
+\begin{lemma}\label{lem:border}
+For a three-leg array $X$ on $I\times I\times I$, with $M=|I|^3$,
+\[
+ R(X^{\boxtimes j})\le\binom{M+j-1}{j}\underline R(X)^j
+ \quad(j\ge1),\qquad
+ \widetilde R(X)\le\underline R(X)\le R(X).
+\]
+\end{lemma}
+\begin{proof}
+Put $r=\underline R(X)$. Before regrouping legs the power belongs
+to the symmetric power of the tensor space. The map into this
+space is polynomial, so the image of $X$ lies in the closure of
+the images of arrays of rank at most $r$. Their span is closed by
+finite dimensionality. A basis of the span selected from these
+images has at most $\binom{M+j-1}j$ members. Each has rank at most
+$r^j$ after regrouping, proving the first bound. Take $j$th roots
+and use polynomial growth in $j$ for fixed $M$. The remaining
+inequality follows by inclusion in the closure.
+\end{proof}
+
+\begin{theorem}\label{thm:variation}
+Uniformly for nonzero invariant forms $T$ and all numbers $r$
+with $\widetilde R(T)\le r\le R(T)$,
+\begin{equation}\label{eq:variation}
+ \boxed{\displaystyle\frac{\log r}{N}=\sup_\phi E_{\phi,D}(\ell)+o(1).}
+\end{equation}
+The supremum of the normalized logarithms over the nonzero
+coefficient lists tends to $g=\sup_\phi g_\phi$, for every choice
+of $r$ in this range on each input.
+\end{theorem}
+
+\begin{proof}
+Apply Theorem~\ref{thm:net} to the binary extension from
+Section~\ref{sec:blocks}. The chosen point $\phi_x$ works
+simultaneously for all the Taylor coefficients and for $T$.
+Taking maxima through any order and passing to the limit along
+an even sequence at density $\alpha$ gives
+\[
+ b_{\phi_y}(\alpha,p,s)\le b_{\phi_x}(\alpha,p,s)+\epsilon
+ \qquad\text{for every $p,s$.}
+\]
+Taking the maximum over roots and the infimum over the same
+annihilators gives $E_{\phi_y,D}(\ell)\le E_{\phi_x,D}(\ell)+\epsilon$.
+Hence the maxima over this finite list approximate from below
+both $\sup_\phi E_{\phi,D}(\ell)$ and $N^{-1}\log\widetilde R(T)$
+within $\epsilon$. The difference between the two finite maxima tends to zero by
+Theorem~\ref{thm:fixed} on the finite list.
+
+The binary extension preserves every spectral value, hence also
+asymptotic rank, as well as ordinary rank. The uniform comparison
+\cite[Theorem~1.3]{uniform} for simultaneously invariant arrays
+on a fixed alphabet gives $R(T)\le2^{\epsilon N}\widetilde R(T)$
+for all sufficiently large $N$. This proves \eqref{eq:variation}
+by arbitrariness of $\epsilon$. Lemma~\ref{lem:border} includes
+border rank in the assertion.
+
+Finally $E_{\phi,D}(\ell)\le g_\phi$ bounds the supremum in the
+last assertion from above in the limit. For the lower bound use
+any fixed $\phi$ and take the largest $\phi(F_j)$ over $0\le j\le D$.
+Its normalized logarithm tends to $g_\phi$. Now take the supremum
+over $\phi$.
+\end{proof}
+
+For each prescribed error, the estimates in
+Theorems~\ref{thm:fixed} and~\ref{thm:variation} hold throughout
+some range $N\ge N_0$, $3t\le N$, $|t/N-\alpha|<\delta$ with
+$\delta>0$. Otherwise taking counterexamples with $N\ge j$ and
+$|t/N-\alpha|<1/j$ would contradict the corresponding sequential
+estimate.
+
+\section{One test for all inputs below a threshold}\label{sec:threshold}
+
+For a fixed $\phi$, choose $y<g_\phi$ and put
+\[
+ \mathcal S_\phi(y)=\{p:b_p(0)\le y\},\qquad
+ \sigma_p(y)=\max\{s\in[0,1]:b_p(s)\le y\}
+ \quad (p\in\mathcal S_\phi(y)).
+\]
+The set of centres is finite and each maximum exists and is less
+than one by Theorem~\ref{thm:profile}.
+
+\begin{theorem}\label{thm:threshold}
+We have
+\begin{equation}\label{eq:shares}
+ \sum_{p\in\mathcal S_\phi(y)}\sigma_p(y)<1 .
+\end{equation}
+Write $L_p=v-zu$ for $p=[1:z]$ and $L_\infty=u$. Define
+\[
+ C_{\phi,y,D}=\prod_{p\in\mathcal S_\phi(y)}
+ L_p^{\lfloor D\sigma_p(y)\rfloor},\qquad a=\deg C_{\phi,y,D}.
+\]
+For every $D\ge1$ and nonzero $\ell$ the infimum in
+\eqref{eq:cost} is attained, and
+\begin{equation}\label{eq:threshold}
+ \boxed{\displaystyle E_{\phi,D}(\ell)\le y
+  \quad\Longleftrightarrow\quad
+  \ell(C_{\phi,y,D} S_{D-a})=0 .}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Suppose the sum in \eqref{eq:shares} is at least one.
+Take $\lfloor D\sigma_p(y)\rfloor+1$ coefficients at each centre.
+The total is strictly greater than $D$, since the set is then
+nonempty. All selected orders have normalized logarithm at most
+$y+o(1)$ uniformly by \eqref{eq:uniform}. Yet these coefficients span
+the whole space by Theorem~\ref{thm:jets}. There are at most
+$|\mathcal S_\phi(y)|(D+1)$ of them, so the full initial segment
+at any point has normalized logarithm at most $y+o(1)$. This
+contradicts the limit $g_\phi$.
+
+At any fixed $D$ the candidates of cost at most any $z<g_\phi$
+form a finite set up to scaling. Their roots lie in
+$\mathcal S_\phi(z)$ and their multiplicities are bounded by $D$.
+If there is one candidate of cost below $g_\phi$, apply finiteness
+with its cost as $z$. Otherwise all candidates have cost exactly
+$g_\phi$. This proves attainment in both cases.
+
+An annihilator of cost at most $y$ divides $C_{\phi,y,D}$,
+by the definition of each $\sigma_p$. Its multiples of degree
+at most $D$ still annihilate. Conversely, if $C_{\phi,y,D}$
+annihilates, it has positive degree because $\ell\ne0$, and
+monotonicity gives cost at most $y$. This proves \eqref{eq:threshold}.
+\end{proof}
+
+\begin{corollary}\label{cor:common}
+Fix $\alpha,\phi$ and $\delta>0$. There are a finite set of
+centres, lengths $l_p(D)$ and a number $\eta>0$ with
+$\sum_p l_p(D)\le(1-\eta)D$ such that eventually every nonzero
+$T$ with $a_N(T)\le g_\phi-\delta$ lies in the common span
+\[
+ \operatorname{span}
+ \{X_{p,i}^{N,t}:0\le i<l_p(D)\}.
+\]
+The data can be chosen before the sequence of sizes. The same
+conclusion holds with $N^{-1}\log\widetilde R(T)$ and $g$ in
+place of $a_N(T)$ and $g_\phi$, hence also for border and
+ordinary rank.
+\end{corollary}
+\begin{proof}
+Use $y=g_\phi-\delta/2$. Theorem~\ref{thm:fixed} gives
+$E_{\phi,D}(\ell)\le y$ simultaneously for the indicated inputs.
+Use \eqref{eq:threshold} and \eqref{eq:jet} with
+$l_p(D)=\lfloor D\sigma_p(y)\rfloor$ and
+$\eta=1-\sum_p\sigma_p(y)$. For rank choose one $\phi$ with
+$g_\phi>g-\delta/2$ and use $\phi(T)\le\widetilde R(T)$.
+\end{proof}
+
+\section{Algebraic centres}\label{sec:algebraic}
+
+Call a projective point algebraic if it belongs to
+$\mathbb P^1(\overline{\mathbb Q})$. Let $E^{\rm alg}_{\phi,D}$
+denote \eqref{eq:cost} restricted to annihilators with algebraic
+roots, assigning $g_\phi$ if the restricted family is empty.
+When the family is nonempty, the same finiteness argument as in
+Theorem~\ref{thm:threshold} gives a minimum.
+
+\begin{theorem}\label{thm:algebraic}
+The rank assertion of Corollary~\ref{cor:common} admits algebraic
+centres. Formula \eqref{eq:variation} holds also with
+$E^{\rm alg}_{\phi,D}$ in place of $E_{\phi,D}$.
+\end{theorem}
+\begin{proof}
+First, ordinary rank is unchanged by any automorphism $\gamma$
+of $\mathbb C$ fixing $\overline{\mathbb Q}$. The harmonic equations
+and the $F_j$ have rational coefficients. Evaluate the original
+form on the inverse images of the chosen basis under $\gamma$.
+This sampling cannot increase rank. Applying $\gamma$ to each
+summand of a rank decomposition gives a decomposition of the
+conjugated form in the chosen basis.
+Apply the inverse automorphism for equality. We use no such law
+for an individual spectral point.
+
+\paragraph{Removing transcendental roots.}
+Fix $\phi,y$ as in Theorem~\ref{thm:threshold}. For large $D$
+suppose every conjugate coefficient list has cost at most $y$ at
+this point. Then every conjugate of $C=C_{\phi,y,D}$ annihilates
+$\ell$, by \eqref{eq:windows} and \eqref{eq:threshold} applied to
+the inversely conjugated list. By \eqref{eq:shares} these forms
+have at most a fixed number of distinct roots and degree at most
+$(1-\eta)D$ for a fixed $\eta>0$. If necessary decrease $\eta$ to
+make it less than one. Theorem~\ref{thm:min} gives a finite list
+of minimal divisors for this $\ell$ covering every conjugate.
+Let $A$ be the union of the roots in the list.
+
+An automorphism fixing $\overline{\mathbb Q}$ can move all the
+transcendental roots of $C$ outside $A$ at once. A single
+transcendental number belongs to a transcendence basis and can
+be moved outside any finite set by permuting that infinite basis
+and extending to the algebraic closure. For the induction step,
+keep one root $p$ aside. For each transcendental $q\in A$ choose
+$\tau_q$ sending $q$ outside $A$. First move the other roots
+outside $A\cup\bigcup_q\tau_q^{-1}(A)$ by induction. If $p$
+has landed in $A$, say at $q$, compose with $\tau_q$.
+
+Some minimal annihilator in the list divides the resulting
+conjugate. All its roots are algebraic, so it divides the product
+$C^{\rm alg}$ obtained from $C$ by retaining just the algebraic
+factors with their multiplicities. Thus this single product
+annihilates $\ell$. The size threshold depends on $\phi,y$ and
+$\alpha$, independently of $\ell$.
+
+For ordinary rank below $g-\delta$ in normalized logarithm,
+choose $\phi$ close enough to the supremum and $y<g_\phi$ strictly
+above $g-\delta$. By \eqref{eq:variation} and rank invariance
+all conjugate lists have cost at most $y$ for large sizes.
+Hence the centres from $C^{\rm alg}$ work simultaneously.
+The uniform comparison between ordinary and asymptotic rank
+allows one to start with the same drop for asymptotic rank by
+using half of the drop for ordinary rank.
+
+\paragraph{The restricted cost.}
+Let $x=N^{-1}\log R(T)$. Fix $\epsilon>0$ and take the finite list
+in Theorem~\ref{thm:net}. Its profile comparison applies also
+to the restricted infimum, including the empty case by evaluating
+the full profile. At any point $\phi$ of the list, all conjugate
+inputs have cost at most $x+\epsilon$ for large $N$ by
+\eqref{eq:variation}. If $g_\phi\le x+2\epsilon$, we already
+have $E^{\rm alg}_{\phi,D}\le x+2\epsilon$. Otherwise choose a
+multiple of $\epsilon$ between $x+\epsilon$ and $x+2\epsilon$.
+Only finitely many such thresholds below $g_\phi\le1$ are
+needed. Applying the preceding argument at this threshold gives
+$E^{\rm alg}_{\phi,D}\le x+2\epsilon$. Consequently
+\[
+ \sup_\phi E_{\phi,D}(\ell)
+ \le \sup_\phi E^{\rm alg}_{\phi,D}(\ell)
+ \le x+3\epsilon .
+\]
+Use \eqref{eq:variation} and let $\epsilon$ tend to zero.
+\end{proof}
+
+\begin{corollary}\label{cor:moving}
+Suppose that $p_N$ eventually leaves every fixed finite set.
+Then for $T=V_{N,t}(p_N)$ and each fixed $\phi$,
+\[
+  N^{-1}\log\phi(T)\to g_\phi,\qquad N^{-1}\log R(T)\to g .
+\]
+The rank conclusion holds also when
+$p_N$ is eventually transcendental, including at a fixed
+transcendental point.
+\end{corollary}
+\begin{proof}
+An evaluation at $p_N$ cannot annihilate all degree-$D$ multiples of
+a form nonzero there. Multiply by a power of a coordinate nonzero at
+$p_N$. For a moving point, \eqref{eq:threshold} therefore forces each
+fixed-point cost to tend to its full value, since each strict
+threshold uses only finitely many centres. Take the supremum for
+the rank lower bound and use the full profiles for the upper bound.
+At a transcendental point no annihilator with only algebraic roots
+exists. The restricted cost equals the full value for every point
+of the spectrum, so Theorem~\ref{thm:algebraic} gives the result.
+\end{proof}
+
+\section{Explicit coefficients with maximal initial exponent}\label{sec:application}
+
+For $0\le J\le D$ put
+\[
+ s_J=\frac{\min(J+1,D)}D,\qquad
+ \Gamma(\alpha,s)=\sup_\phi b_\phi(\alpha,p_0,s),
+\]
+where $D\ge1$. Write $e_i$ for the functional selecting coefficient
+$i$. A first consequence of the common test is an exact finite
+identity for the variational costs.
+
+\begin{proposition}\label{prop:prefix}
+For each fixed $\phi$,
+\[
+ \max_{0\le i\le J} E_{\phi,D}(e_i)=b_\phi(\alpha,p_0,s_J).
+\]
+Taking the supremum over $\phi$ inside the maximum on the left
+gives $\Gamma(\alpha,s_J)$ on the right.
+\end{proposition}
+\begin{proof}
+For $J<D$ the form $v^{J+1}$ annihilates every list supported
+in $0,\ldots,J$. When $J=D$ use the common endpoint bound.
+Conversely let $y$ be the maximum on the left. If $y<g_\phi$,
+Theorem~\ref{thm:threshold} supplies the same annihilator
+$C_{\phi,y,D}$ for every $e_i$, $0\le i\le J$. Its first
+$J+1$ coefficients vanish, taking coefficients past the degree
+to be zero. Indeed use the pure $u$-power for the remaining degree.
+Thus its order at the origin exceeds $J$, and
+$b_\phi(\alpha,p_0,s_J)\le y$. The case $y=g_\phi$ is immediate.
+A maximum over finitely many indices commutes with this supremum.
+\end{proof}
+
+\begin{theorem}\label{thm:risinglimit}
+Let $\lambda,a,b$ satisfy $\lambda(a)_{J+1}(b)_J(b-a)_J\ne0$
+and put
+\[
+ T_J=\sum_{j=0}^J \lambda^j\frac{(a)_j}{(b)_j}\,F_j.
+\]
+Uniformly over $J$ and all such parameters,
+\begin{equation}\label{eq:risingrank}
+ \frac{\log R(T_J)}N
+   = \frac1N\log\max_{i\le J}R(F_i)+o(1)
+   = \Gamma(\alpha,s_J)+o(1).
+\end{equation}
+The supremum of normalized log rank over all nonzero forms in
+the span of $F_0,\ldots,F_J$ also equals $\Gamma(\alpha,s_J)+o(1)$,
+uniformly in $J$. The same assertions hold for each fixed $\phi$
+in place of $R$ with $b_\phi(\alpha,p_0,s_J)$ in place of
+$\Gamma(\alpha,s_J)$. If $J/D\to s$, the respective limits are
+$\Gamma(\alpha,s)$ and $b_\phi(\alpha,p_0,s)$.
+\end{theorem}
+\begin{proof}
+Fix $\phi$ and $\epsilon>0$, and take $y=g_\phi-\epsilon$.
+Write $E$ for the cost of this truncated list. The same upper
+bound as in Proposition~\ref{prop:prefix} gives $E\le b_{p_0}(s_J)$.
+If $E>y$, the gap is below $\epsilon$. Otherwise an annihilator
+attaining $E$ divides $C_{\phi,y,D}$. It has boundedly many roots
+and degree $k\le(1-\eta)D$ for some fixed $\eta>0$. Thus for large
+$D$ it satisfies the degree condition of Theorem~\ref{thm:truncated}
+uniformly in $J$ and the parameters. Its order at the origin
+exceeds $J$, giving $E\ge b_{p_0}(s_J)$.
+
+The fixed-point conclusion follows from Theorem~\ref{thm:fixed}
+and Proposition~\ref{prop:prefix}. For rank apply this argument to
+the finite list in Theorem~\ref{thm:net}. The same list approximates
+the suprema of both the costs and the profiles within $\epsilon$,
+so \eqref{eq:variation} proves \eqref{eq:risingrank}. The upper
+bound used for the costs applies to every list supported through
+$J$, which gives the assertion for the span. Finally $\Gamma$
+is continuous in $s$ by uniform approximation by finite maxima of
+continuous profiles, and $s_J\to s$ if $J/D\to s$.
+\end{proof}
+
+Thus the reciprocal coefficients $1/(j+1)$ and the Catalan
+coefficients $\binom{2j}{j}/(j+1)$ from
+Theorem~\ref{thm:truncated} both attain the maximal exponent
+of their initial span. For $J=D$ this is $g$ for rank.
+
+\paragraph{A constraint on smaller exponents.}\label{par:drop}
+Suppose $J/D\to s$ and the last nonzero coefficient is $c_J$.
+Fix $z<\Gamma(\alpha,s)$ and consider all such lists with
+$N^{-1}\log R(T)\le z$. Choose $\phi,y$ with
+$z<y<b_\phi(\alpha,p_0,s)$. By \eqref{eq:variation} all those
+lists eventually share $G=C_{\phi,y,D}$ as an annihilator.
+Its degree $k$ is bounded by $(1-\eta)D$ for some $\eta>0$
+and the number of roots is bounded. At each sufficiently large size
+admitting such a list we have
+\[
+ m_{p_0}(G)\le J,\qquad k-m_{p_0}(G)>D-J.
+\]
+Indeed $b_\phi(\alpha,p_0,J/D)>y$ eventually, forcing the first
+bound. The second is \eqref{eq:width}. For fixed $\phi$ replace
+$\Gamma$ by $b_\phi(\alpha,p_0,\cdot)$ and invoke
+Theorem~\ref{thm:fixed} instead.
+
+
+\section*{Formal proofs and scope}
+
+The Lean 4 library \texttt{SpechtRankExponents} works with the
+harmonic realization and explicit coefficient lists. The basis
+theorem and the identification with the Specht module are quoted
+from \cite{flag}. For the Taylor-span equivalence the required
+independence is proved in that library. The other external
+input for the rank formula is Strassen's spectral theorem.
+The formal statements use a compact indexing space, continuity
+of evaluations on each fixed finite array and an attaining point
+for asymptotic rank. They derive the reverse inequality for every
+point and prove the uniform estimates and their application to
+the three ranks. The main formal statements are
+\texttt{Block.point\_limit}, \texttt{Net.variational} and
+\texttt{Net.algebraic\_transfer}.
+The formula is an existence result. It provides
+no enumeration procedure for the spectral points or the algebraic
+centres.
+
+\paragraph{Computational assistance.}
+OpenAI Codex assisted with the proofs, the Lean implementation,
+and the preparation of the manuscript.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{CVZ}
+M.~Christandl, P.~Vrana and J.~Zuiddam,
+\emph{Universal points in the asymptotic spectrum of tensors},
+\href{https://arxiv.org/abs/1709.07851v3}{arXiv:1709.07851v3}.
+
+\bibitem{uniform}
+Y.~Odagiri, \emph{Uniform Rank Bounds and Common Rank-One Bases
+for Permutation-Invariant Tensors}, preprint, 2026.
+GitHub \texttt{ixixi/invariant-tensor-rank}, commit
+\texttt{5a7ea1e71389302c3848f686ccb649dfc99b677a}.
+
+\bibitem{null}
+The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/00FS}{Tag 00FS},
+Hilbert's Nullstellensatz.
+
+\bibitem{flag}
+Y.~Odagiri, \emph{Tensor Rank along the Invariant Flag of Two-Row
+Specht Modules}, preprint, 2026.
+GitHub \texttt{ixixi/specht-rank-separation}, commit
+\texttt{9f84c35d9bba97ce4b3c3e12afc9e03fd8b5d4c4}.
+\end{thebibliography}
+\end{document}

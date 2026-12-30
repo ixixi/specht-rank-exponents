@@ -1,0 +1,54 @@
+module
+import all SpechtRankExponents.MinimalFresh
+import all SpechtRankExponents.MinimalGcd
+import all SpechtRankExponents.MinimalPolar
+import all SpechtRankExponents.MinimalSelection
+import all SpechtRankExponents.MinimalSharp
+import all SpechtRankExponents.Rising
+import all SpechtRankExponents.RisingExamples
+import all SpechtRankExponents.RisingGap
+
+#check SpechtRankExponents.formGcd_mul_decomp_aux
+#print SpechtRankExponents.formGcd_mul_decomp_aux
+#print axioms SpechtRankExponents.formGcd_mul_decomp_aux
+
+#check SpechtRankExponents.pair_binomial
+#print SpechtRankExponents.pair_binomial
+#print axioms SpechtRankExponents.pair_binomial
+
+#check SpechtRankExponents.shifted_annihilates_iff
+#print SpechtRankExponents.shifted_annihilates_iff
+#print axioms SpechtRankExponents.shifted_annihilates_iff
+
+#check SpechtRankExponents.prescribed_polar_order
+#print SpechtRankExponents.prescribed_polar_order
+#print axioms SpechtRankExponents.prescribed_polar_order
+
+#check SpechtRankExponents.allocate_le_sum
+#print SpechtRankExponents.allocate_le_sum
+#print axioms SpechtRankExponents.allocate_le_sum
+
+#check SpechtRankExponents.choose_outside
+#print SpechtRankExponents.choose_outside
+#print axioms SpechtRankExponents.choose_outside
+
+#check SpechtRankExponents.coeff_after_gap
+#print SpechtRankExponents.coeff_after_gap
+#print axioms SpechtRankExponents.coeff_after_gap
+
+#check SpechtRankExponents.isolated_index
+#print SpechtRankExponents.isolated_index
+#print axioms SpechtRankExponents.isolated_index
+
+#check SpechtRankExponents.two_root_product
+#print SpechtRankExponents.two_root_product
+#print axioms SpechtRankExponents.two_root_product
+
+#check SpechtRankExponents.rising_re_pos
+#print SpechtRankExponents.rising_re_pos
+#print axioms SpechtRankExponents.rising_re_pos
+
+#check SpechtRankExponents.risingSeq_two_step
+#print SpechtRankExponents.risingSeq_two_step
+#print axioms SpechtRankExponents.risingSeq_two_step
+
