@@ -7,7 +7,7 @@
 \definecolor{ink}{HTML}{16476B}
 \usepackage[colorlinks,allcolors=ink]{hyperref}
 
-\newcommand{\PaperTitle}{A Variational Formula for Rank Exponents of Two-Row Specht Invariants}
+\newcommand{\PaperTitle}{Cancellation and Rank Exponents of Two-Row Specht Invariants}
 \newcommand{\VersionDate}{30 December 2026}
 \hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
 \title{\bfseries \PaperTitle}
@@ -29,123 +29,145 @@
 \maketitle
 \vspace{-1em}
 \begin{abstract}
-We study the tensor rank of arbitrary invariant trilinear forms on
-the complex two-row Specht module $[N-t,t]$, where $N\ge3t$ and
-$t/N\to\alpha\in(0,1/3]$. We give a variational formula for the
-base-two logarithm of rank divided by $N$, with an error tending
-to zero uniformly over all nonzero coefficient lists. The same
-formula holds for border rank and asymptotic rank. At each spectral
-point it optimizes over finite recurrences on the coefficients.
-The roots of a recurrence specify Taylor expansions, and their
-multiplicities determine how many terms to use. For a fixed
-drop below the maximal rank exponent, the same finite set of
-algebraic centres works at all sufficiently large sizes.
-At each size one Taylor span contains all inputs exhibiting
-that drop, with a strict saving in total length. As an application, reciprocal and Catalan
-coefficients, truncated at any index, attain the maximal exponent
-available up to that index.
+We study invariant trilinear forms on the complex Specht module
+$[N-t,t]$ for $N\ge3t$ and $t/N\to\alpha\in(0,1/3]$.
+In the intersection basis, a fixed drop in normalized log rank
+relative to the largest rank among the occupied basis elements
+requires a positive fraction of the coefficients to be nonzero. We determine the exponent of each
+basis element using Taylor expansions at just two points.
+For arbitrary combinations a variational formula approximates
+normalized log rank uniformly, also for border and asymptotic rank.
+At each spectral point we optimize over recurrences on the
+coefficients. Root multiplicities prescribe lengths of Taylor
+expansions whose limiting profiles are concave. A bound on the
+total length and a sharp support inequality explain the sparse case.
+At each positive degree the variational sublevels, with zero
+adjoined, are linear spaces defined over the rationals. A single list of spectral points
+suffices for all inputs, with length bounded by the dimension
+of the coefficient space.
 \end{abstract}
 
-\section{The question and the answer}\label{sec:intro}
+\section{How much cancellation is possible?}\label{sec:intro}
 
-How much can cancellation lower the tensor rank of a linear
-combination of invariant forms? Consider the complex Specht module
-$[N-t,t]$ of the symmetric group on $N$ letters. In the range
-$N\ge3t$, its invariant trilinear forms have an intersection
-basis $F_0,\ldots,F_D$ with $D=\lfloor t/2\rfloor$. We study
-nonzero combinations $T=\sum_{j=0}^D c_j F_j$.
-
-Kaski and Micha{\l}ek \cite[Corollary~38]{KM} connect the
-asymptotic rank problem to the largest rank of an invariant
-Specht tensor over triples of partitions with a bounded number
-of rows. For three equal two-row shapes, \cite[Theorem~1.1]{flag}
-bounds the rank of an arbitrary combination in terms of its
-last nonzero index, using a spectral point with a prescribed
-lower bound on matrix multiplication for the lower estimate.
-Here we use the full coefficient list to approximate the normalized
-log rank with an error tending to zero uniformly in that list.
-The coefficients can change at each size. Our formula requires
-no bound on the spectral value of matrix multiplication.
-
-For instance, choose $J\le D$ and take the sum
+Take the complex Specht module $[N-t,t]$ of the symmetric group
+on $N$ letters. For $N\ge3t$ the invariant trilinear forms have
+an intersection basis $F_0,\ldots,F_D$, where $D=\lfloor t/2\rfloor$.
+Write $R$ for tensor rank and take
 \[
- F_0+\tfrac12 F_1+\cdots+\tfrac1{J+1}F_J .
+ T=\sum_{i=0}^D c_i F_i,\qquad S=\{i:c_i\ne0\}\ne\varnothing .
 \]
-Its normalized log rank differs from that of the largest-rank
-member of $F_0,\ldots,F_J$ by $o(1)$, uniformly in $J$.
-This holds even if $J/D$ has no limit
-(Theorem~\ref{thm:risinglimit}). Our proof also gives a necessary
-condition for a fixed drop below the maximal exponent, in terms
-of the locations and multiplicities of roots of one polynomial.
+How far below the largest $R(F_i)$ for $i\in S$ can $R(T)$ fall?
+We measure the difference on the scale of $\log R/N$, with
+logarithms to base two. Throughout the asymptotic statements
+$N\to\infty$ and $t/N\to\alpha\in(0,1/3]$ within $N\ge3t$.
 
-\paragraph{The variational problem.}
-Throughout, $\log$ has base two. We take $N\to\infty$ with
-$N\ge3t$ and $t/N\to\alpha\in(0,1/3]$. A normalized spectral
-point $\phi$ assigns a nonnegative number to each tensor. The
-maximum of these numbers over $\phi$ is the asymptotic rank.
-We recall the defining properties in Section~\ref{sec:matrix}
-and the duality theorem in Section~\ref{sec:rankformula}.
+\paragraph{Sparse combinations.}
+Our first answer is independent of the coefficient values.
+For any prescribed upper bound $w_D=o(D)$, uniformly for
+$1\le |S|\le w_D$,
+\[
+ \frac{\log R(T)}{N}
+   =\frac1N\log\max_{i\in S}R(F_i)+o(1).
+\]
+In fact, for each $\delta>0$ a loss of at least $\delta$ on
+this scale eventually requires $|S|>\kappa_\delta D$ for some
+$\kappa_\delta>0$ depending only on $\alpha,\delta$
+(Theorem~\ref{thm:sparse}). We also obtain an exponent for
+each individual $F_i$, including when $i/D$ tends to either endpoint.
 
-For $p\in\mathbb P^1(\mathbb C)$
-write $X_{p,i}^{N,t}$ for the order-$i$ Taylor coefficient of
-$V_{N,t}(u,v)=\sum_{j=0}^D u^{D-j}v^j F_j$ at $p$, with the
-charts specified in Section~\ref{sec:jets}. For each normalized
-spectral point $\phi$ we prove the existence of a continuous
-nondecreasing profile
+Kaski and Micha{\l}ek \cite[Corollary~38]{KM} relate the asymptotic
+rank problem to the largest rank of an invariant Specht tensor over
+triples of partitions with a bounded number of rows. For three equal
+two-row shapes, \cite[Theorem~1.1]{flag} bounds the rank of an
+arbitrary combination in terms of its last nonzero index, using
+a spectral point with a prescribed lower bound on matrix
+multiplication for the lower estimate. Here we use the full
+coefficient list. We need no bound on the spectral value of
+matrix multiplication.
+
+\paragraph{Two endpoints.}
+A normalized spectral point $\phi$ assigns a nonnegative number
+to each tensor. The maximum over such points is the asymptotic
+rank. We recall the laws in Section~\ref{sec:matrix} and duality
+in Section~\ref{sec:rankformula}.
+For $p\in\mathbb P^1(\mathbb C)$ let $X_{p,i}^{N,t}$ be the
+order-$i$ Taylor coefficient of
+$V_{N,t}(u,v)=\sum_{j=0}^D u^{D-j}v^j F_j$ at $p$, in the
+charts of Section~\ref{sec:jets}. For each $\phi$ we establish
+the limit
 \[
  b_\phi(\alpha,p,s)=
  \lim_{k/D\to s}\frac1N\log\max_{0\le i\le k}\phi(X_{p,i}^{N,t}),
  \qquad 0\le s\le1.
 \]
-Continuity here concerns $s$. At $s=1$ the value $g_\phi$ is
-independent of $p$. The approximation is uniform over all centres
-and orders (Theorem~\ref{thm:profile}).
-
-A nonzero form $G=\sum_{i=0}^a g_i u^{a-i}v^i$, $1\le a\le D$,
-qualifies for the optimization if
-$\sum_{i=0}^a g_i c_{i+j}=0$ for $0\le j\le D-a$.
-Let $m_p(G)$ be its root multiplicities, including at infinity.
-Our main result, Theorem~\ref{thm:variation}, gives
+The approximation is uniform over $p,k$. Each profile is
+continuous, nondecreasing and concave in $s$, with a common
+value $g_\phi$ at $s=1$
+(Theorems~\ref{thm:profile} and~\ref{thm:concave}).
+At $0=[1:0]$ the Taylor coefficients are the basis elements in
+order, and at $\infty=[0:1]$ they occur in reverse order.
+For $i/D\to s$, Theorem~\ref{thm:sparse} gives
 \[
- \frac{\log R(T)}N=
- \sup_{\phi}\ \min_G\ \max_{p:G(p)=0}
- b_\phi\big(\alpha,p,m_p(G)/D\big)+o(1).
+ \lim\frac{\log R(F_i)}N
+ =L(s):=\sup_\phi\min\{b_\phi(\alpha,0,s),
+                          b_\phi(\alpha,\infty,1-s)\}.
 \]
-Here $R$ is tensor rank. The error tends to zero uniformly over
-nonzero coefficient lists. The same is true for border and
-asymptotic rank. Each spectral point can choose its own recurrence.
-Restricting $G$ to polynomials with algebraic roots changes
-the supremum over $\phi$ by $o(1)$ (Theorem~\ref{thm:algebraic}).
-We make no such assertion for an individual $\phi$. The unrestricted
-minimum is attained by Theorem~\ref{thm:threshold}. In the restricted
-problem use $g_\phi$ if there is no such recurrence.
-The right side still depends on the current $D$ and coefficient
-list. It does not require a limiting distribution of coefficients.
+Both entries of the minimum use the same $\phi$.
 
-\paragraph{Fixed centres.}
-Write $g=\sup_\phi g_\phi$. For each fixed $\delta>0$ one can
-choose finitely many algebraic centres $p$ and fractions
-$\sigma_p\ge0$ with $\sum_p\sigma_p<1$ before choosing the
-sizes or the coefficients. At each sufficiently large size,
-the first $\lfloor D\sigma_p\rfloor$ Taylor coefficients at
-these centres together span all forms with normalized log rank
-at most $g-\delta$.
-Corollary~\ref{cor:common} and Theorem~\ref{thm:algebraic} give
-this conclusion. For comparison, an annihilator of degree just
-above $D/2$ always exists by dimension. The common centres are
-what make a fixed drop restrictive.
+\paragraph{Arbitrary combinations.}
+For $1\le a\le D$ take a nonzero form $G=\sum_{i=0}^a g_i u^{a-i}v^i$.
+Call it an annihilator if
+$\sum_{i=0}^a g_i c_{i+j}=0$ for every $0\le j\le D-a$.
+Write $m_p(G)$ for the root multiplicity at $p$, including at
+infinity. Our variational formula (Theorem~\ref{thm:variation}) is
+\[
+ \frac{\log R(T)}N=\mathcal E_D(c)+o(1),\qquad
+ \mathcal E_D(c)=\sup_{\phi}\ \min_G\ \max_{p:G(p)=0}
+ b_\phi\big(\alpha,p,m_p(G)/D\big).
+\]
+The density $\alpha$ is fixed. The error tends to zero uniformly
+over nonzero lists, even when $\mathcal E_D(c)$ varies with size.
+The sparse, individual and general formulas also hold for border
+and asymptotic rank.
+Each $\phi$ can choose its own recurrence. The minimum is attained
+by Theorem~\ref{thm:threshold}. Restricting to algebraic roots
+changes the supremum by $o(1)$, with cost $g_\phi$ if no such
+recurrence exists (Theorem~\ref{thm:algebraic}). We make no such
+claim for an individual $\phi$.
+
+\paragraph{Two kinds of common data.}
+Write $g=\sup_\phi g_\phi$. A fixed drop below $g$ constrains
+all inputs at once. For $0<\epsilon<\delta\le g$, there are
+finitely many algebraic centres and fractions $\sigma_p\ge0$ with
+\[
+  \sum_p\lfloor D\sigma_p\rfloor\le
+   \big(1-(\delta-\epsilon)/g\big)D \qquad\text{for every } D .
+\]
+At each sufficiently large size the span of the first
+$\lfloor D\sigma_p\rfloor$ Taylor coefficients at these centres,
+taken together, contains
+every nonzero form with normalized log rank at most $g-\delta$.
+The centres and fractions work across sizes
+(Corollary~\ref{cor:common} and Theorem~\ref{thm:algebraic}).
+
+For fixed $D\ge1$ we can instead retain all thresholds at once.
+At most $D+1$ spectral points determine $\mathcal E_D$ exactly
+for every input. Its sublevel sets, with zero adjoined, form a
+flag of complex subspaces defined over $\mathbb Q$
+(Theorem~\ref{thm:flag}). The flag and points can depend on $D$.
+The passage to actual tensor ranks still carries the uniform error.
 
 \paragraph{Proof strategy.}
-The finite part links recurrences to Taylor coefficients.
-It bounds the number of minimal recurrences with few roots
-and proves a converse to restriction to disjoint blocks.
-The limiting argument then combines this inverse theorem with
-a uniform approximation to the initial segments. Finally, a
-finite approximation to spectral points, using the polynomial
-product theorem of \cite{uniform}, makes it possible to pass
-from one spectral point to rank. The two different finite
-approximations are used in the order shown in
-Figure~\ref{fig:strategy}.
+A recurrence encodes precisely a span of initial Taylor
+coefficients. We bound the number of minimal recurrences with
+few roots, then use valuations to recover bounds on individual
+coefficients from restrictions to disjoint blocks. This gives
+the finite inverse theorem. Figure~\ref{fig:strategy} shows
+how we pass to the variational formula. A threshold on the cost
+at a fixed spectral point yields a single common recurrence.
+A sharp restriction on the support of its solutions then reduces
+sparse inputs to the two endpoints. We finish with dense examples,
+including reciprocal and Catalan coefficients truncated at any index.
 
 \begin{figure}[ht]
 \centering
@@ -450,8 +472,9 @@ Fix $0<\rho<1$ and a positive integer $d$. There is a threshold depending
 only on $\rho,d$ such that, for every $D$ above it and every $\ell$,
 at most $\lfloor1/\rho\rfloor$ normalized minimal annihilators have
 degree at most $(1-\rho)D$ and at most $d$ distinct projective roots.
-At any smaller degree cutoff the resulting list contains a divisor
-of every annihilator satisfying both bounds.
+For every integer $0\le r\le(1-\rho)D$, the sublist of degree
+at most $r$ contains a divisor of each annihilator of degree
+at most $r$ with at most $d$ distinct projective roots.
 \end{theorem}
 
 Proposition~\ref{prop:pure} shows sharpness for nonintegral $1/\rho$.
@@ -685,33 +708,40 @@ characteristic zero, with values in a totally ordered commutative
 group with zero. Thus $v(x+y)\le\max(v(x),v(y))$, and every nonzero
 integer has value one.
 \begin{theorem}\label{thm:window}
-Let $P=\sum_{j=0}^d a_j z^j$, $a_i\ne0$, and write
-$P^m=\sum C_h z^h$ for $m\ge0$. Some $0\le h\le md$ satisfies
+Let $P=\sum_{j=0}^d a_j z^j$ and $P^m=\sum_h C_h z^h$.
+For $m\ge1$ choose indices $i_1,\ldots,i_m$ of nonzero
+coefficients and put $H=\sum_b i_b$. Some $0\le h\le md$ satisfies
 \[
-   |h-mi|\le d,\qquad v(C_h)\ge v(a_i)^m.
+   |h-H|\le d,\qquad v(C_h)\ge\prod_{b=1}^m v(a_{i_b}).
 \]
-If $v(a_j)<1$ for all $j\le i$ and $v(a_q)\ge1$ for some $q$,
-we can take $mi\le h\le mi+d$. No upper bound on the later
-coefficients is needed.
+If $v(a_j)<1$ for all $j\le\lfloor H/m\rfloor$ and $v(a_q)\ge1$
+for some $q$, we can take $H\le h\le H+d$. No upper bound on the
+later coefficients is needed.
 \end{theorem}
+
+With every $i_b=i$ the lower bound is $v(a_i)^m$ in a window
+about $mi$. This also holds for $m=0$ by taking $h=0$.
+
 \begin{proof}
-When $i=\deg P$ take $h=mi$. Otherwise put $M=d!$ and give
-the $j$th coefficient weight $v(a_j)^M t^j$, where
+At $H=m\deg P$ take $h=H$. Otherwise put $i=\lfloor H/m\rfloor$.
+There are nonzero coefficients on both sides of the cut
+$j\le i<q$, since $\min_b i_b\le i<\deg P$. We allow $a_i=0$.
+Set $M=d!$ and give coefficient $j$ weight $v(a_j)^M t^j$, where
 \[
  t=\max_{j\le i}\min_{q>i}
        \left(\frac{v(a_j)}{v(a_q)}\right)^{M/(q-j)}
 \]
-uses only nonzero coefficients. All powers here are integral.
+uses only nonzero coefficients. All exponents are integral.
 For a pair $j,q$, the two weights agree at the indicated ratio
 raised to $M/(q-j)$, and the right weight dominates above it.
 Choose a maximizing $j$ and a minimizing $q$ for it.
 The weight at $j$ is at least every right weight and equals that
 at $q$. Every other left weight is bounded by some right weight.
 Thus the extreme indices $l,r$ of maximum weight $A$ satisfy
-$l\le i<r$.
+$l\le i<r$, so $ml\le H\le mr$.
 
 For products the maximum weights multiply, and their extreme
-indices add. Indeed, the valuation inequality gives the upper bound.
+indices add. The valuation inequality gives the upper bound.
 At each predicted extreme, exactly one product attains it in the
 coefficient sum. Consequently $U=P^m$ has maximum weight $A^m$
 with extremes $ml,mr$.
@@ -726,14 +756,16 @@ The term at $(l,h)$ has weight $A^{m+1}$, since $h-ml$ is a unit.
 Another term must attain the same weight. Its two indices must
 both be maximizers, so $j>l$ and $h-\deg P\le b<h$.
 
-We now have maximizing indices of $U$ bracketing $mi$, with gap
+We now have maximizing indices of $U$ bracketing $H$, with gap
 at most $d$, allowing coincident endpoints. Take the right one
 when $t\le1$ and the left one otherwise. In either case
 \[
- v(C_h)^M t^h=A^m\ge v(a_i)^{Mm} t^{mi},\qquad t^h\le t^{mi}.
+ v(C_h)^M t^h=A^m\ge t^H\prod_{b=1}^m v(a_{i_b})^M,
+ \qquad t^h\le t^H .
 \]
-This proves the bound. Under the additional hypotheses a maximum
-on the left is impossible with $t>1$, proving the last assertion.
+Cancel and compare $M$th powers. Under the additional hypotheses
+a maximum on the left is impossible with $t>1$, proving the last
+assertion.
 \end{proof}
 
 \section{How small measurements constrain a polynomial}\label{sec:residue}
@@ -850,9 +882,11 @@ the resulting subadditivity on ordinary sums as in \cite{flag}.
 Every nonzero tensor has value at least one, by restriction to
 a nonzero entry. All logarithms below have base two.
 
-Let $W$ be a $w$-dimensional subspace of a three-leg tensor space,
-with a chosen basis, $w\ge1$. On $W^{\otimes j}$ we evaluate $\phi$
-after grouping corresponding legs. Let $g$ be the $w\times w$
+Let $W$ have dimension $w\ge1$ with a chosen basis. Fix a linear map
+from $W$ to a three-leg tensor space. On $W^{\otimes j}$ evaluate
+$\phi$ after applying the map in each position and grouping
+corresponding legs. This convention allows the images of basis
+vectors to be dependent. Let $g$ be the $w\times w$
 matrix of independent variables over $\mathbb C$, and put
 $B=\mathbb C[g_{ij}]$. For $Z\in W^{\otimes j}$ write
 $\|Z\|_\nu$ for the largest value of a coordinate of $g^{\otimes j}Z$
@@ -863,8 +897,8 @@ $\phi$ to this action.
 
 \begin{lemma}\label{lem:replace}
 Take $m\ge1$, a finite family $B_\lambda\in W^{\otimes m}$
-containing a nonzero member, and nonzero $Y_1,\ldots,Y_a\in W$,
-$a\ge1$. Suppose $\phi(B_\lambda)\le 2^M$ for all $\lambda$.
+containing a nonzero member in the coefficient space, and
+$Y_1,\ldots,Y_a\in W$ with nonzero tensor images, $a\ge1$. Suppose $\phi(B_\lambda)\le 2^M$ for all $\lambda$.
 If every valuation as above satisfies
 \begin{equation}\label{eq:criterion}
    \min_{1\le i\le a}\|Y_i\|_\nu^m
@@ -883,6 +917,15 @@ at the identity. Under each valuation every coordinate $x$ of
 $g^{\otimes L}A$ is bounded in value by a generator of $J$.
 Indeed, take $i,\lambda$ and a coordinate realizing the comparison
 in \eqref{eq:criterion} and keep all other factors unchanged.
+
+For later use, the next three steps apply to any $A\in W^{\otimes L}$
+with nonzero tensor image and any finite $\mathcal S\subset W^{\otimes L}$
+containing a nonzero coefficient vector. They prove
+\begin{equation}\label{eq:packet}
+  \Big(\forall\nu,\ \|A\|_\nu\le\max_{Z\in\mathcal S}\|Z\|_\nu\Big)
+  \quad\Longrightarrow\quad
+  \phi(A)\le w^L\max_{Z\in\mathcal S}\phi(Z).
+\end{equation}
 
 \paragraph{From valuation bounds to a homogeneous span.}
 For a new variable $T$, the element $xT$ is integral over the
@@ -1006,8 +1049,11 @@ their difference, forcing first $\nu(z)$ and then $\nu(u)$
 below the maximum. Avoid the finitely many excluded scalars at
 each step.
 
-Let $\tau$ be an entry of $\xi g$ of largest value. It is nonzero
-since the columns of $g$ have nonzero entries. Put
+Use the basis $X_0,\ldots,X_d$ of $W$. The generic matrix $g$ is
+invertible over its fraction field, so each column has a nonzero
+entry. The chosen row preserves the largest coordinate value of
+every column. Thus $\xi g\ne0$. Let $\tau$ be an entry of
+$\xi g$ of largest value. Put
 $f=\xi g P/\tau$, so $\nu(f)=1$, and set
 \[
  b=\max_Q \nu\big(\ell(f^m Q)\big).
@@ -1029,20 +1075,31 @@ value at most $B_*$, a contradiction.
 \end{proof}
 
 \begin{proposition}\label{prop:transfer}
-Let $C_h=[z^h]P(1,z)^{\otimes m}$. For each $0\le i\le d$,
+Let $X_0,\ldots,X_d$ now be arbitrary tensors in a common format.
+Put $C_h=[z^h](\sum_i z^i X_i)^{\otimes m}$ for $m\ge1$.
+Choose indices $i_1,\ldots,i_m$ with $X_{i_b}\ne0$, and write
+$H=\sum_b i_b$. Then
 \begin{equation}\label{eq:transfer}
- m\big(\log\phi(X_i)-\log(d+1)\big)
- \le \log\max_{\substack{0\le h\le md\\|h-mi|\le d}}\phi(C_h).
+ \sum_{b=1}^m\log\phi(X_{i_b})-m\log(d+1)
+ \le \log\max_{\substack{0\le h\le md\\|h-H|\le d}}\phi(C_h).
 \end{equation}
+The maximum is positive. Only the selected tensors need to be nonzero.
 \end{proposition}
 \begin{proof}
-The word consisting entirely of $i$ occurs in $C_{mi}$.
-For each $\nu$ select a row $\xi$ preserving the largest coordinate
-value of $gX_i$. Apply Theorem~\ref{thm:window} to $\xi gP(1,z)$.
-A coefficient of its $m$th power in the indicated window has value
-at least $\|X_i\|_\nu^m$. This coefficient is the contraction of
-$g^{\otimes m}C_h$ by $\xi^{\otimes m}$, so its value is at most
-$\|C_h\|_\nu$. Use Lemma~\ref{lem:replace} with $a=1$.
+Take $W$ with basis $e_0,\ldots,e_d$ mapping to the $X_i$.
+Apply \eqref{eq:packet} to the word $A=e_{i_1}\otimes\cdots\otimes e_{i_m}$
+and to the coefficients of $(\sum_i z^i e_i)^{\otimes m}$ in the
+indicated window. The coefficient at $H$ has coordinate one along the word $A$.
+For each valuation choose a single row $\xi$ preserving the
+largest coordinate value of every $ge_i$, as in the proof of
+Theorem~\ref{thm:finite}. Apply Theorem~\ref{thm:window} to
+$\sum_i z^i\xi ge_i$. A coefficient of its $m$th power in the
+window has value at least $\prod_b\|e_{i_b}\|_\nu=\|A\|_\nu$.
+This coefficient is the contraction by $\xi^{\otimes m}$ of the
+corresponding coefficient after applying $g^{\otimes m}$, so
+its value is bounded by the latter's largest coordinate value.
+This proves the hypothesis of \eqref{eq:packet}. The image of
+$A$ has positive value $\prod_b\phi(X_{i_b})$, giving both claims.
 \end{proof}
 
 \section{Harmonic blocks}\label{sec:blocks}
@@ -1401,6 +1458,42 @@ frames. By Proposition~\ref{prop:frame}, a change of frame alters
 the normalized logarithm by at most $\log(k+1)/N$.
 
 
+\paragraph{Mixing two orders.}
+The window estimate also compares initial segments taken at
+different fractions of the same block. This is where allowing
+a mixed word in \eqref{eq:transfer} matters.
+
+\begin{theorem}\label{thm:concave}
+For each $\alpha,\phi,p$ the profile $b_p$ is concave on $[0,1]$.
+If $\tau_p=\min\{s\in[0,1]:b_p(s)=g_\phi\}$, then $b_p$
+increases strictly on $[0,\tau_p]$ and equals $g_\phi$ thereafter.
+\end{theorem}
+\begin{proof}
+On a block $(n,2d)$ with $n\ge6d$ pick orders attaining the
+maxima through $k$ and $l$, where $0\le k,l\le d$.
+Use the first order $a$ times and the second $m-a$ times in
+Proposition~\ref{prop:transfer}, where $m\ge1$, $0\le a\le m$.
+Each index in the resulting window is at most
+$K=ak+(m-a)l+d\le(m+1)d$.
+Join the $m$ copies with one more block $(n,2d)$ as remainder.
+Taking $j=0$ in \eqref{eq:blocks} costs another factor $d+1$, so
+\[
+ \begin{aligned}
+ H_p((m+1)n,2(m+1)d,K)
+ &\ge aH_p(n,2d,k)+(m-a)H_p(n,2d,l)\\
+ &\quad -(m+1)\log(d+1).
+ \end{aligned}
+\]
+For $s,t',\theta\in[0,1]$ take $n$ a growing multiple of six,
+$d=\lfloor\alpha n/2\rfloor$, $m=d$, $a=\lfloor m\theta\rfloor$,
+$k=\lfloor ds\rfloor$, $l=\lfloor dt'\rfloor$. Both densities
+tend to $\alpha$ and $K/((m+1)d)\to\theta s+(1-\theta)t'$.
+Divide by $(m+1)n$ and use Theorem~\ref{thm:profile}. The loss
+$\log(d+1)/n$ vanishes, proving concavity. A constant interval
+would force all later secant slopes to be nonpositive, hence zero.
+Continuity and monotonicity give the assertion about $\tau_p$.
+\end{proof}
+
 \section{Optimizing at one spectral point}\label{sec:fixed}
 
 For $D\ge1$ let $G$ run over the positive-degree annihilators of
@@ -1578,6 +1671,9 @@ $\widetilde R(X)=\max_\phi\phi(X)$. The inequality
 $\phi(X)\le \widetilde R(X)$ also follows directly by bounding
 the spectral value of each power by its rank.
 
+For the analogous span argument with Zariski closure see
+\cite[Lemma~2.3]{CHNVZ}. We give the short proof in the usual topology.
+
 \begin{lemma}\label{lem:border}
 For a three-leg array $X$ on $I\times I\times I$, with $M=|I|^3$,
 \[
@@ -1702,6 +1798,43 @@ annihilates, it has positive degree because $\ell\ne0$, and
 monotonicity gives cost at most $y$. This proves \eqref{eq:threshold}.
 \end{proof}
 
+\begin{proposition}\label{prop:length}
+If $0\le y<g_\phi$, then
+\begin{equation}\label{eq:length}
+ \sum_{p\in\mathcal S_\phi(y)}\sigma_p(y)\le y/g_\phi .
+\end{equation}
+For any finite set $A$ of centres, $\sum_{p\in A}\tau_p\le1$.
+For every $y<g_\phi$ one also has
+\[
+ \sum_{p:\,b_p(0)<y}\sigma_p(y)
+      \frac{g_\phi-b_p(0)}{y-b_p(0)}\le1 .
+\]
+Centres with $b_p(0)=y<g_\phi$ have zero share.
+\end{proposition}
+\begin{proof}
+The first bound uses only the block formula and \eqref{eq:shares}.
+For $0<s\le t'\le1$, multiplying the rate $x$ at $t'$ by $s/t'$
+preserves admissibility at $s$ in \eqref{eq:capacity}, with the
+same fee. Thus $b_p(s)\ge(s/t')b_p(t')$.
+If the sum $B$ in \eqref{eq:length} exceeded $y/g_\phi$,
+then $0<B<1$ and $y\le z=y/B<g_\phi$.
+For each eligible $p$ take $s=\sigma_p(y)$ and $t'=s/B\le1$.
+We have $b_p(t')\le z$ by scaling for $s>0$ and directly for $s=0$.
+The shares at $z$ would sum to at least one, a contradiction.
+
+Likewise, if $T_0=\sum_{p\in A}\tau_p>1$, take $s_p=\tau_p/T_0$
+at the centres of positive $\tau_p$. The largest $b_p(s_p)$
+among them is below $g_\phi$, yet the corresponding shares sum
+to at least one. Finally, for $b_p(0)\le y<g_\phi$ we have
+$\tau_p>0$. Concavity gives
+\[
+ b_p(s)\ge b_p(0)+(g_\phi-b_p(0))s/\tau_p
+ \qquad(0\le s\le\tau_p).
+\]
+Set $s=\sigma_p(y)$. Each summand of the weighted bound is
+at most $\tau_p$, and equality $b_p(0)=y$ forces $s=0$.
+\end{proof}
+
 \begin{corollary}\label{cor:common}
 Fix $\alpha,\phi$ and $\delta>0$. There are a finite set of
 centres, lengths $l_p(D)$ and a number $\eta>0$ with
@@ -1716,16 +1849,256 @@ $l_p(D)=\lfloor D\sigma_p\rfloor$ can be chosen before the
 sequence of sizes. The span itself depends on $N,t$. The same
 conclusion holds with $N^{-1}\log\widetilde R(T)$ and $g$ in
 place of $a_N(T)$ and $g_\phi$, hence also for border and
-ordinary rank.
+ordinary rank. In either assertion, writing $g_*$ for the relevant
+top value, for any $0<\epsilon<\delta\le g_*$ one may take
+$\eta=(\delta-\epsilon)/g_*$.
 \end{corollary}
 \begin{proof}
-Use $y=g_\phi-\delta/2$. Theorem~\ref{thm:fixed} gives
-$E_{\phi,D}(\ell)\le y$ simultaneously for the indicated inputs.
+A drop larger than the top value gives no inputs. Otherwise fix
+$0<\epsilon<\delta$. For the fixed point take $y=g_\phi-\delta+\epsilon$.
+Theorem~\ref{thm:fixed} bounds every indicated cost by $y$ eventually.
 Use \eqref{eq:threshold} and \eqref{eq:jet} with
-$l_p(D)=\lfloor D\sigma_p(y)\rfloor$ and
-$\eta=1-\sum_p\sigma_p(y)$. For rank choose one $\phi$ with
-$g_\phi>g-\delta/2$ and use $\phi(T)\le\widetilde R(T)$.
+$l_p(D)=\lfloor D\sigma_p(y)\rfloor$. Equation~\eqref{eq:length}
+gives the stated saving.
+
+For rank take one $\phi$ with $g_\phi>g-\epsilon/2$. Every input
+in question satisfies $a_N(T)\le g-\delta$, since
+$\phi(T)\le\widetilde R(T)$. Its drop at this point is at least
+$g_\phi-(g-\delta)>\delta-\epsilon/2$.
+With fixed-point error at most $\epsilon/2$ we can use
+$y=g-\delta+\epsilon/2<g_\phi$. Now
+$1-y/g_\phi\ge(\delta-\epsilon)/g$ as required.
 \end{proof}
+
+\section{Sparse coefficients and individual exponents}\label{sec:sparse}
+
+At $0$ and $\infty$ an initial Taylor span is a coordinate
+subspace. We will show that for sparse lists these two centres
+suffice below any fixed threshold short of the top.
+We first need a bound at finite degree.
+A related simple-root problem occurs in sparse polynomial
+interpolation. Kaltofen and Pernet \cite[Theorem~3]{KP} determine
+the minimum distance of a code obtained by evaluation at consecutive
+powers of a root of unity. Here we allow arbitrary complex centres
+with multiplicities. The number of distinct nonzero finite centres
+and the total length will play separate roles.
+
+\begin{theorem}\label{thm:support}
+Choose finitely supported nonnegative integer lengths $l_p$ of
+total $k\le D+1$. Let $U(l)$ be the span of the indicated initial
+Taylor functionals on $S_D$. Put
+\[
+ e=l_0,\quad f=l_\infty,\quad
+ r=\#\{p\notin\{0,\infty\}:l_p>0\},\qquad
+ I=\{i:0\le i\le D,\ e\le i,\ i+f\le D\}.
+\]
+If $c\in U(l)$ and $w=\#\{i\in I:c_i\ne0\}$, then
+\begin{equation}\label{eq:support}
+  w=0\qquad\text{or}\qquad rw>D+1-k .
+\end{equation}
+In particular, if $k+r|S|\le D+1$ for $S=\{i:c_i\ne0\}$,
+then $c\in U(l)$ exactly when $S$ is contained in the two
+endpoint intervals $i<e$ or $i+f>D$.
+\end{theorem}
+\begin{proof}
+Write $G=\prod_p L_p^{l_p}$, $g(x)=G(1,x)$, and let $A(x)$
+be the product of the distinct monic linear factors of $g$
+away from zero. Thus $\deg A=r$, $\deg g=k-f$, and
+$g$ starts in degree $e$. By Theorem~\ref{thm:jets} membership
+in $U(l)$ is equivalent to the windows of $G$ with shifts
+$j\ge0$, $j+k\le D$. For $k=D+1$ this is the empty test.
+When $r=0$ the span uses only endpoint vectors, so $w=0$.
+
+Assume $r,w>0$ and $k+rw\le D+1$. In particular $k\le D$.
+For any index $a$, multiplication of the entries $c_i$ by $i-a$
+allows us to replace $g$ by $gA$ at the cost of $r$ degrees.
+Indeed, the test at shift $j$ on the new list is the original
+functional applied to
+\[
+  x^j\big(x(gA)' +(j-a)gA\big).
+\]
+Here $g$ divides $xAg'$ by multiplicity at each finite root.
+The quotient of the displayed polynomial by $g$ has degree at most
+$j+r\le D-k$ for any new shift. The same argument repeats with
+the same $A$, because the set of nonzero roots does not change.
+
+The elimination step is illustrated in Figure~\ref{fig:sparse}.
+Fix an occupied $i\in I$ and eliminate the other $w-1$ occupied
+indices in $I$ one by one. The remaining value at $i$ is nonzero.
+The final polynomial $H=gA^{w-1}$ has formal degree
+$k'=k+(w-1)r$, degree $k'-f$ and order $e$ at zero.
+No test sees either endpoint interval, so
+\[
+ [x^j]H=0\qquad(0\le j\le i,\quad i<j+D+1-k').
+\]
+This gap has length $D+1-k'\ge r$, counting negative indices
+as zero. Since $e\le i$, the gap argument of
+Section~\ref{sec:rising}, now using $AxH'$ divisible by $H$,
+gives $\deg H+D+1-k'\le i$. This contradicts $i+f\le D$.
+Finally, if $w=0$, the two endpoint families alone give membership.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.72cm,y=.72cm,every node/.style={font=\small}]
+\foreach \y in {0,-1.6} {
+ \fill[black!12] (0,\y) rectangle (3,\y+.7);
+ \fill[black!12] (13,\y) rectangle (15,\y+.7);
+ \draw[ink] (0,\y) rectangle (15,\y+.7);
+ \foreach \j in {1,...,14} \draw[ink!65] (\j,\y)--(\j,\y+.7);
+ \foreach \j in {0,2,8,11,14} \fill[ink] (\j+.5,\y+.35) circle (2pt);
+}
+\fill[ink] (4.5,.35) circle (2pt);
+\draw (4.5,-1.25) circle (2pt);
+\node at (1.5,1.15) {$e$};
+\node at (8,1.15) {interior $I$};
+\node at (14,1.15) {$f$};
+\draw[->] (4.5,-.08)--(4.5,-.82);
+\node[right] at (4.65,-.45) {remove index $a$};
+\node[right] at (15.25,.35) {$k$};
+\node[right] at (15.25,-1.25) {$k+r$};
+\node[left] at (-.2,.35) {$c_i$};
+\node[left] at (-.2,-1.25) {$(i-a)c_i$};
+\end{tikzpicture}
+\caption{One elimination in the proof of Theorem~\ref{thm:support}
+(schematic). Filled dots mark nonzero coefficients. The open circle
+marks the eliminated entry. The two shaded endpoint intervals
+stay fixed while the formal degree at right increases by $r$.}
+\label{fig:sparse}
+\end{figure}
+
+\begin{example}[Sharpness]\label{ex:sharp}
+Fix integers $r,m\ge1$, $n\ge rm+1$, $e,f\ge0$. Put
+$D=n+e+f-1$ and $G=v^eu^f(v^r-u^r)^m$ of degree $k=e+f+rm$.
+Its nonzero finite roots are the $r$ distinct $r$th roots of unity.
+Pad a list of length $n$ with $e$ initial and $f$ final zeros.
+In the unpadded list, indexed from zero, put
+$\binom{a}{m-1}$ at $ra+r-1$ for $a\ge0$ and zero elsewhere.
+The windows of $G$ take $m$ forward differences of step $r$
+in this list. They vanish by Pascal's identity on the indicated
+residue class and trivially on the others. In the indicated class
+precisely the entries with $a<m-1$ vanish, so
+\[
+ w=\lfloor n/r\rfloor-m+1=\lfloor(D+1-k)/r\rfloor+1 .
+\]
+Thus the integer lower bound is attained, with $rw=D+2-k$
+exactly when $n\equiv r-1\pmod r$. This concerns the finite
+support bound alone.
+\end{example}
+
+\paragraph{Endpoint costs.}
+Fix $\phi$ and $D\ge1$. Abbreviate $b_\phi(\alpha,p,s)$ by
+$b_p(s)$. To include coordinate $i$ at zero takes $i+1$
+coefficients. With the analogous convention at infinity put
+\[
+ u_j=\min\{(j+1)/D,1\},\qquad
+ M_i=\min\{b_0(u_i),b_\infty(u_{D-i})\},\qquad M=\max_{i\in S}M_i.
+\]
+We use $c$ also for the functional $\ell$ in \eqref{eq:cost}.
+
+\begin{proposition}\label{prop:sparsecost}
+For $c\ne0$, $E_{\phi,D}(c)\le M$. For each $\epsilon>0$ there is
+a $\kappa>0$, depending only on $\alpha,\phi,\epsilon$, such that
+\[
+  |S|\le\kappa D,\quad E_{\phi,D}(c)\le g_\phi-\epsilon
+      \quad\Longrightarrow\quad E_{\phi,D}(c)=M .
+\]
+\end{proposition}
+\begin{proof}
+At a threshold $z<g_\phi$ write $l_p(z)=\lfloor D\sigma_p(z)\rfloor$
+on the eligible set, zero elsewhere. We have
+\[
+ i<l_0(z)\ \Longleftrightarrow\ b_0(u_i)\le z,\qquad
+ D-i<l_\infty(z)\ \Longleftrightarrow\ b_\infty(u_{D-i})\le z.
+\]
+For $i<D$ the first test at an eligible centre is
+$i+1\le D\sigma_0(z)$. For $i=D$ both sides are false, and
+the same holds for ineligible centres. The second test reverses
+the order. If $M<g_\phi$, use $z=M$ in \eqref{eq:threshold}.
+The endpoints contain all occupied coordinates, giving the
+upper bound. At $M=g_\phi$ it is automatic.
+
+Take $y=g_\phi-\epsilon$. By \eqref{eq:shares},
+$\eta=1-\sum_p\sigma_p(y)>0$, extending shares by zero.
+Let $r_y$ count the eligible centres at $y$ other than $0,\infty$.
+Choose $\kappa=\eta/\max\{1,r_y\}$.
+For $z=E_{\phi,D}(c)\le y$ the eligible sets and shares at $z$
+are bounded by those at $y$. Thus $k=\sum_p l_p(z)\le(1-\eta)D$
+and $r\le r_y$. For $|S|\le\kappa D$ this gives
+$k+r|S|\le D$. By \eqref{eq:threshold} we have membership at
+$z$ itself. Theorem~\ref{thm:support} forces all occupied indices
+into its endpoint intervals, proving $M\le z$.
+\end{proof}
+
+\begin{theorem}\label{thm:sparse}
+Put
+\[
+ L_\phi(s)=\min\{b_\phi(\alpha,0,s),b_\phi(\alpha,\infty,1-s)\},
+ \qquad L(s)=\sup_\phi L_\phi(s).
+\]
+These functions are continuous on $[0,1]$.
+For ordinary, border or asymptotic rank $r$, if $S$ is nonempty
+and $|S|=o(D)$, then
+\begin{equation}\label{eq:sparse}
+ \frac{\log r(T)}N
+ =\max_{i\in S}L(i/D)+o(1)
+ =\frac1N\log\max_{i\in S}r(F_i)+o(1).
+\end{equation}
+For every $\delta>0$ there is $\kappa_\delta>0$ such that both
+approximations to $\log r(T)/N$ have error less than $\delta$
+eventually for all $1\le|S|\le\kappa_\delta D$.
+In particular $\log r(F_i)/N\to L(s)$ whenever $i/D\to s$.
+All statements hold at any fixed spectral point with
+$r=\phi$, $L=L_\phi$ and its own constants.
+\end{theorem}
+\begin{proof}
+For fixed $\phi$ the two shifts from $i/D$ and $1-i/D$ to
+$u_i$ and $u_{D-i}$ are at most $1/D$. Thus
+$\max_i|M_i-L_\phi(i/D)|\to0$ by uniform continuity.
+Proposition~\ref{prop:sparsecost} gives $0\le M-E_{\phi,D}(c)<\epsilon$
+for $|S|\le\kappa D$, since $M\le g_\phi$. Apply
+Theorem~\ref{thm:fixed} to obtain the first approximation at $\phi$.
+
+For rank choose the finite list $A$ of Theorem~\ref{thm:net}
+with tolerance $\epsilon$. As in Theorem~\ref{thm:variation},
+for each $\psi$ one and the same $\phi\in A$ gives
+\[
+ L_\psi(s)\le L_\phi(s)+\epsilon,\qquad
+ E_{\psi,D}(c)\le E_{\phi,D}(c)+\epsilon
+\]
+for every $s\in[0,1]$, $D\ge1$ and $c\ne0$. In particular $L$ is uniformly approximated
+by finite maxima of continuous functions. Take the minimum of
+the positive support fractions over $A$. At each point in $A$
+the cost and the maximum of $L_\phi(i/D)$ over $S$ then differ
+by at most $\epsilon+o(1)$ uniformly. Comparing each supremum
+with this finite maximum, and commuting the two finite maxima,
+bounds the difference between $\mathcal E_D(c)$ and
+$\max_{i\in S}L(i/D)$ by $2\epsilon+o(1)$.
+Use \eqref{eq:variation}.
+
+In both arguments choose $\epsilon$ small enough to put the
+first error below $\delta/2$. The same estimate on every
+singleton gives the second error below $\delta$. The fractions
+were chosen before the sequence of sizes. This proves uniformity
+under any bound $w_D=o(D)$, and continuity gives the individual limits.
+\end{proof}
+
+\begin{corollary}\label{cor:plateau}
+The function $L_\phi$ is concave and attains $g_\phi$ precisely on
+$[\tau_0,1-\tau_\infty]$. It increases strictly to the left and
+decreases strictly to the right. Moreover $\max_s L(s)=g$.
+\end{corollary}
+\begin{proof}
+The minimum of two concave functions is concave, as their
+hypographs intersect. Proposition~\ref{prop:length} gives
+$\tau_0+\tau_\infty\le1$. Both entries of the minimum equal
+$g_\phi$ exactly on the indicated interval. To its left
+$L_\phi=b_0$, and to its right $L_\phi(s)=b_\infty(1-s)$.
+Use Theorem~\ref{thm:concave}. The continuous $L$ has a maximum
+bounded by $g$ and at least $g_\phi$ for every $\phi$.
+\end{proof}
+
+The supremum argument gives no concavity assertion for $L$.
 
 \section{Algebraic centres}\label{sec:algebraic}
 
@@ -1782,14 +2155,15 @@ factors with their multiplicities. Thus this single product
 annihilates $\ell$. The size threshold depends on $\phi,y$ and
 $\alpha$, independently of $\ell$.
 
-For ordinary rank below $g-\delta$ in normalized logarithm,
-choose $\phi$ close enough to the supremum and $y<g_\phi$ strictly
-above $g-\delta$. By \eqref{eq:variation} and rank invariance
-all conjugate lists have cost at most $y$ for large sizes.
-Hence the centres from $C^{\rm alg}$ work simultaneously.
-The uniform comparison between ordinary and asymptotic rank
-allows one to start with the same drop for asymptotic rank by
-using half of the drop for ordinary rank.
+For the quantitative rank assertion choose $\phi,y$ as in
+Corollary~\ref{cor:common}. For large sizes the normalized
+logarithm of ordinary rank is at most $g-\delta+\epsilon/4$
+for every input in the assertion, by the uniform comparison with
+asymptotic rank. The same bound holds on all its conjugates.
+It therefore bounds $a_N$ on these conjugates. Apply
+Theorem~\ref{thm:fixed} with error $\epsilon/4$ to bound
+all their costs by $y$. Retaining the algebraic factors only
+decreases the total length, so the saving is unchanged.
 
 \paragraph{The restricted cost.}
 Let $x=N^{-1}\log R(T)$. Fix $\epsilon>0$ and take the finite list
@@ -1837,6 +2211,177 @@ exists. The restricted cost equals the full value for every point
 of the spectrum, so Theorem~\ref{thm:algebraic} gives the result.
 \end{proof}
 
+\section{A rational flag and a finite set of spectral points}\label{sec:flag}
+
+For fixed $\alpha,D$ write $V=S_D^*=\mathbb C^{D+1}$ in dual
+monomial coordinates. We give two finite descriptions of the
+same variational value $\mathcal E_D(c)=\sup_\phi E_{\phi,D}(c)$
+from \eqref{eq:variation}. Here we take the full complex spectrum.
+
+\begin{theorem}\label{thm:flag}
+For $D\ge1$ there are a set $A_D$ of at most $D+1$ spectral
+points, a basis $v_1,\ldots,v_{D+1}$ of $V$ with rational
+coordinates and real weights $\lambda_1\le\cdots\le\lambda_{D+1}=g$
+such that, simultaneously for every nonzero $c=\sum_j a_jv_j$,
+\begin{equation}\label{eq:flag}
+ \mathcal E_D(c)=\max_{\phi\in A_D}E_{\phi,D}(c)
+                =\max_{j:a_j\ne0}\lambda_j.
+\end{equation}
+For each real $y$ the space $U(y)=\{0\}\cup
+\{c\ne0:\mathcal E_D(c)\le y\}$ is cut out by rational linear
+equations. Equivalently one may apply the window tests of
+Theorem~\ref{thm:threshold} at all $\phi\in A_D$ with $y<g_\phi$.
+\end{theorem}
+
+The adapted-basis argument for flags is familiar from norms over
+a trivially valued field \cite[Examples 1.5 and 1.11]{BE}. Here the
+key steps are linearity of the cost sublevels, rational descent
+and the choice of common spectral points.
+For comparison, Christandl et al.\ \cite[Theorem~1.2]{CHNVZ}
+prove Zariski closedness of the sublevel sets of asymptotic rank
+in each fixed tensor format. The linear spaces here describe a
+variational approximation to rank exponents. For each $\epsilon>0$,
+Theorem~\ref{thm:variation} gives, eventually for all $y$,
+\[
+ \{0\}\cup\{c\ne0:N^{-1}\log r(T)\le y-\epsilon\}
+ \ \subseteq\ U(y)\ \subseteq\
+ \{0\}\cup\{c\ne0:N^{-1}\log r(T)\le y+\epsilon\}
+\]
+for each of the three ranks. This leaves a tolerance on each side.
+
+\begin{proof}[Proof of Theorem~\ref{thm:flag}]
+For fixed $\phi$ let $U_\phi(y)$ denote the analogous sublevel
+with zero adjoined. It is $V$ for $y\ge g_\phi$ and the kernel
+of a window test for $y<g_\phi$, by \eqref{eq:threshold}.
+In the latter case it is proper, since a nonzero polynomial
+has a nonzero coefficient. Thus
+$U(y)=\bigcap_\phi U_\phi(y)$ is a subspace. Distinct costs
+attained by nonzero inputs give strictly nested nonzero subspaces
+in order of increasing cost. There are at most $D+1$ such costs.
+Their largest is $g$, since $U(g)=V$ and for any $y<g$ we
+can choose $\phi$ with $y<g_\phi$.
+
+\paragraph{Attainment at a spectral point.}
+The local comparison proved before taking the finite subcover
+in Theorem~\ref{thm:net} applies to the binary extensions.
+As in Section~\ref{sec:rankformula}, for every $\phi$ and
+$\epsilon>0$ there is a neighbourhood of $\phi$ on which
+\[
+ b_\psi(\alpha,p,s)\le b_\phi(\alpha,p,s)+\epsilon,\qquad
+ E_{\psi,D}(c)\le E_{\phi,D}(c)+\epsilon
+\]
+for all centres, orders and nonzero inputs. In particular, each
+cost is upper semicontinuous in the spectral point and attains
+its supremum by compactness. Each profile at fixed $p,s$ is
+even continuous in the spectral point. In \eqref{eq:blockformula}
+it is a supremum of continuous functions with fixed admissible
+set, so it is lower semicontinuous as well.
+
+\paragraph{Choosing common points.}
+Start with $W=V$. If $W\ne0$, let $\beta$ be the largest
+cost on $W\setminus\{0\}$. Choose an input of this cost and
+a point $\phi$ attaining it. Record $\phi$ and replace $W$ by
+\[
+ W'=W\cap\bigcup_{y<\beta}U_\phi(y).
+\]
+The union is a subspace because the spaces are nested. The
+chosen input lies outside $W'$, and every $c\in W\setminus W'$
+satisfies $\beta\le E_{\phi,D}(c)\le\mathcal E_D(c)\le\beta$.
+Dimension drops at each step. Hence at most $D+1$ recorded
+points suffice, proving the first equality and the window test.
+
+\paragraph{Rationality.}
+A field automorphism $\gamma$ of $\mathbb C$ permutes the full
+spectrum by $\phi^\gamma(X)=\phi(\gamma^{-1}X)$, acting entrywise.
+Conjugation preserves sums, products, diagonals and restrictions
+and takes changes of basis to invertible changes of basis.
+For the role of field automorphisms in tensor invariants see
+Blatter, Draisma and Rupniewski \cite[Section~1.1]{BDR}.
+We do not assume that an individual spectral point is invariant.
+
+The harmonic equations and intersection sums have rational
+coefficients. Conjugating the sampled basis gives a family of
+harmonic vectors. Evaluating the conjugated form on this family
+gives a restriction of its array on the original basis. This
+bounds its spectral value from above. The inverse automorphism
+gives the reverse bound. Taylor coefficients use integer binomial
+coefficients and $\infty$ is fixed. Thus \eqref{eq:blockformula} gives
+$b_{\phi^\gamma}(\alpha,\gamma p,s)=b_\phi(\alpha,p,s)$.
+Conjugation transports all annihilators bijectively with their
+multiplicities, so $E_{\phi^\gamma,D}(\gamma c)=E_{\phi,D}(c)$.
+The full cost is invariant and each $U(y)$ is stable under all
+field automorphisms. This uses no continuity of $\gamma$.
+
+Any such stable subspace has rational generators. The elements
+fixed by every field automorphism are precisely the rationals.
+Indeed, the fixed field of
+$\operatorname{Gal}(\overline{\mathbb Q}/\mathbb Q)$ is $\mathbb Q$.
+Each such automorphism extends to $\mathbb C$ by fixing a
+transcendence basis and extending to the algebraic closure.
+A transcendental element can be moved as in
+Section~\ref{sec:algebraic}. Now normalize a nonzero vector $w$
+in the subspace to have one entry equal to one. If some entry
+$w_j$ moves under $\gamma$, the vector $d=w-\gamma w$ vanishes
+at the normalized entry and $d_j\ne0$. The vector
+$w-(w_j/d_j)d$ vanishes at $j$. Both have strictly smaller
+support, so induction proves the assertion.
+
+\paragraph{Choosing the basis.}
+Repeatedly choose a rational vector of least cost outside the
+span already selected. Such a choice is possible by finite
+attainment of the costs and rational generation of their
+sublevels. Give each new vector its cost as weight. These
+weights are nondecreasing. At every $y$ the vectors selected
+with weight at most $y$ span $U(y)$, since otherwise a further
+rational choice would have been possible at that level.
+This proves the second equality in \eqref{eq:flag}.
+Each standard basis vector has rational coordinates in the new
+basis. Indeed, applying a field automorphism preserves both the
+vector and the basis, so uniqueness fixes the coordinates.
+Setting the coordinates of weight greater than $y$ to zero
+therefore gives rational linear equations.
+\end{proof}
+
+\begin{corollary}\label{cor:independent}
+If the nonzero entries of $c$ are linearly independent over
+$\mathbb Q$, then
+\[
+ \mathcal E_D(c)=\max_{i\in S}\mathcal E_D(e_i),
+\]
+where $e_i$ selects coefficient $i$. For full support the value
+is $g$. For all three ranks, uniformly under this independence
+hypothesis, $\log r(T)/N$ differs from
+$\max_{i\in S}\log r(F_i)/N$ by $o(1)$, with no bound on $|S|$.
+\end{corollary}
+\begin{proof}
+A subspace generated over $\mathbb C$ by rational vectors is
+preserved by applying any $\mathbb Q$-linear functional
+$f:\mathbb C\to\mathbb Q$ coordinatewise. On a combination
+of rational vectors this merely applies $f$ to the multipliers.
+For each occupied $i$ choose such a functional taking $c_i$
+to one and the other occupied entries to zero, by extending
+from their rational span. Thus $c\in U(y)$ forces $e_i\in U(y)$
+for all $i\in S$. The converse follows by linearity.
+For full support all axes are needed, so the value is the largest
+weight. Use \eqref{eq:variation} on $c$ and on the axes for the
+rank assertion.
+\end{proof}
+
+For ordinary rank there is also a direct finite comparison under
+the same independence assumption.
+The span of the conjugates of $c$ under all field automorphisms
+is stable, hence rationally generated by the argument above.
+It contains every occupied axis and is supported on $S$.
+Select a basis of $|S|$ conjugates. Their forms have the same
+ordinary rank as $T$ by the basis argument in
+Section~\ref{sec:algebraic}, valid for all field automorphisms.
+Expressing each occupied term in this basis and using the original
+expansion for the other direction gives
+\begin{equation}\label{eq:finite-rank}
+ \max_{i\in S}R(F_i)\le |S|R(T),\qquad
+ R(T)\le |S|\max_{i\in S}R(F_i).
+\end{equation}
+
 \section{Explicit coefficients with maximal initial exponent}\label{sec:application}
 
 For $0\le J\le D$ put
@@ -1868,6 +2413,19 @@ Thus its order at the origin exceeds $J$, and
 $b_\phi(\alpha,p_0,s_J)\le y$. The case $y=g_\phi$ is immediate.
 A maximum over finitely many indices commutes with this supremum.
 \end{proof}
+
+As one application, take $c_j=z^j$ for $0\le j\le J$ and zero
+thereafter, where $z$ is transcendental or has algebraic degree
+greater than $J$. The powers are rationally independent, since a
+relation would give a nonzero vanishing polynomial of degree at
+most $J$. Corollary~\ref{cor:independent} and
+Proposition~\ref{prop:prefix} give
+$\mathcal E_D(c)=\Gamma(\alpha,s_J)$ exactly. Thus
+\eqref{eq:variation} gives this exponent up to $o(1)$ uniformly
+in the cutoff and the allowed $z$.
+
+The next family includes rational lists for which the independence
+argument is unavailable.
 
 \begin{theorem}\label{thm:risinglimit}
 Let $\lambda,a,b$ satisfy $\lambda(a)_{J+1}(b)_J(b-a)_J\ne0$
@@ -1942,23 +2500,31 @@ the invariant basis from \cite{flag}. The Taylor-span equivalence
 uses linear independence of the $F_j$, proved in the Lean
 sources of \cite{flag} and imported here. The other external
 input for the rank formula is Strassen's spectral theorem.
-The formal statements use a compact indexing space, continuity
-of evaluations on each fixed finite array and an attaining point
-for asymptotic rank. They derive the reverse inequality for every
-point and prove the uniform estimates and their application to
-the three ranks. The main formal statements are
-\texttt{Block.point\_limit}, \texttt{Net.variational} and
-\texttt{Net.algebraic\_transfer}.
-The formula is an existence result. It provides
-no enumeration procedure for the spectral points or the algebraic
-centres. The source files and an index of the formal proofs
+The formal rank statements use a compact family of points,
+continuity of every fixed finite array evaluation and attainment
+of asymptotic rank on every nonzero finite array. The Lean structure
+for a point assumes subadditivity on ordinary sums. Each normalized
+spectral point satisfies these laws. The library proves the reverse
+bound for all points of the family and the uniform estimates for
+the three ranks. Rational descent additionally uses closure under
+field conjugation, verified for the full spectrum of direct-sum
+additive points.
+
+For the profile limit and concavity see
+\texttt{Block.point\_limit} and \texttt{Block.envelope\_concave}.
+The main rank formulas are \texttt{Net.variational} and
+\texttt{Net.sparse\_rank}. For the rational flag see
+\texttt{Net.finite\_weighted\_flag}. The formulas give no procedure
+to enumerate the spectral points or centres, or to compute the
+profiles numerically. The source files and an index of the formal proofs
 are available at \url{https://github.com/ixixi/specht-rank-exponents}.
 
 \paragraph{Computational assistance.}
-OpenAI Codex assisted with the proofs, the Lean implementation,
-and the preparation of the manuscript.
+OpenAI ChatGPT suggested extensions and proof arguments during
+revision. OpenAI Codex assisted with proof development, the Lean
+implementation and the preparation of the manuscript.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
 \small\raggedright
 \bibitem{CVZ}
 M.~Christandl, P.~Vrana and J.~Zuiddam,
@@ -1991,5 +2557,23 @@ the Asymptotic Rank Conjecture}, ITCS 2025, LIPIcs 325, Article 64.
 A.~Bernardi, J.~Jelisiejew, P.~Macias Marques and K.~Ranestad,
 \emph{On polynomials with given Hilbert function and applications},
 \href{https://arxiv.org/abs/1211.7306v6}{arXiv:1211.7306v6}.
+\bibitem{KP}
+E.~L.~Kaltofen and C.~Pernet, \emph{Sparse polynomial interpolation
+codes and their decoding beyond half the minimal distance},
+\href{https://arxiv.org/abs/1403.3594v3}{arXiv:1403.3594v3}.
+
+\bibitem{CHNVZ}
+M.~Christandl, K.~Hoeberechts, H.~Nieuwboer, P.~Vrana and J.~Zuiddam,
+\emph{Asymptotic tensor rank is characterized by polynomials},
+\href{https://arxiv.org/abs/2411.15789v2}{arXiv:2411.15789v2}.
+
+\bibitem{BDR}
+A.~Blatter, J.~Draisma and F.~Rupniewski,
+\emph{Countably many asymptotic tensor ranks},
+\href{https://arxiv.org/abs/2212.12219v1}{arXiv:2212.12219v1}.
+\bibitem{BE}
+S.~Boucksom and D.~Eriksson, \emph{Spaces of norms, determinant of
+cohomology and Fekete points in non-Archimedean geometry},
+\href{https://arxiv.org/abs/1805.01016v3}{arXiv:1805.01016v3}.
 \end{thebibliography}
 \end{document}

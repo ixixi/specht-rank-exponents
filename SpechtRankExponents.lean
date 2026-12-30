@@ -7,3 +7,11 @@ import SpechtRankExponents.LimitProfile
 import SpechtRankExponents.FixedConclusions
 import SpechtRankExponents.Algebraic
 import SpechtRankExponents.TruncMoving
+import SpechtRankExponents.SparseFiniteSharp
+import SpechtRankExponents.SparseFiniteSpecht
+import SpechtRankExponents.SparseLimit
+import SpechtRankExponents.QuantitativeSharesAlgebraic
+import SpechtRankExponents.ProfileConcavityShares
+import SpechtRankExponents.ProfileConcavityEndpoints
+import SpechtRankExponents.FiniteCostFlag
+import SpechtRankExponents.IndependentApplications

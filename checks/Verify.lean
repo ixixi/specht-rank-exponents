@@ -4040,3 +4040,1011 @@ import SpechtRankExponents
 #print SpechtRankExponents.Block.Sizes.moving_price
 #print axioms SpechtRankExponents.Block.Sizes.moving_price
 
+#check SpechtRankExponents.coeffSupport
+#print SpechtRankExponents.coeffSupport
+#print axioms SpechtRankExponents.coeffSupport
+
+#check SpechtRankExponents.interiorSupport
+#print SpechtRankExponents.interiorSupport
+#print axioms SpechtRankExponents.interiorSupport
+
+#check SpechtRankExponents.mem_coeffSupport
+#print SpechtRankExponents.mem_coeffSupport
+#print axioms SpechtRankExponents.mem_coeffSupport
+
+#check SpechtRankExponents.coeffSupport_nonempty
+#print SpechtRankExponents.coeffSupport_nonempty
+#print axioms SpechtRankExponents.coeffSupport_nonempty
+
+#check SpechtRankExponents.mem_interiorSupport
+#print SpechtRankExponents.mem_interiorSupport
+#print axioms SpechtRankExponents.mem_interiorSupport
+
+#check SpechtRankExponents.interiorSupport_subset
+#print SpechtRankExponents.interiorSupport_subset
+#print axioms SpechtRankExponents.interiorSupport_subset
+
+#check SpechtRankExponents.euler_degree_le
+#print SpechtRankExponents.euler_degree_le
+#print axioms SpechtRankExponents.euler_degree_le
+
+#check SpechtRankExponents.pair_shifted_euler
+#print SpechtRankExponents.pair_shifted_euler
+#print axioms SpechtRankExponents.pair_shifted_euler
+
+#check SpechtRankExponents.Annihilates.shifted_euler
+#print SpechtRankExponents.Annihilates.shifted_euler
+#print axioms SpechtRankExponents.Annihilates.shifted_euler
+
+#check SpechtRankExponents.interior_of_window_term
+#print SpechtRankExponents.interior_of_window_term
+#print axioms SpechtRankExponents.interior_of_window_term
+
+#check SpechtRankExponents.interior_singleton_gap
+#print SpechtRankExponents.interior_singleton_gap
+#print axioms SpechtRankExponents.interior_singleton_gap
+
+#check SpechtRankExponents.interior_obstruction
+#print SpechtRankExponents.interior_obstruction
+#print axioms SpechtRankExponents.interior_obstruction
+
+#check SpechtRankExponents.interior_empty_iff
+#print SpechtRankExponents.interior_empty_iff
+#print axioms SpechtRankExponents.interior_empty_iff
+
+#check SpechtRankExponents.nonzero_centers_card
+#print SpechtRankExponents.nonzero_centers_card
+#print axioms SpechtRankExponents.nonzero_centers_card
+
+#check SpechtRankExponents.sparse_annihilator_bound
+#print SpechtRankExponents.sparse_annihilator_bound
+#print axioms SpechtRankExponents.sparse_annihilator_bound
+
+#check SpechtRankExponents.annihilates_of_endpoints
+#print SpechtRankExponents.annihilates_of_endpoints
+#print axioms SpechtRankExponents.annihilates_of_endpoints
+
+#check SpechtRankExponents.sparse_annihilates_iff
+#print SpechtRankExponents.sparse_annihilates_iff
+#print axioms SpechtRankExponents.sparse_annihilates_iff
+
+#check SpechtRankExponents.centerProduct_jet_range
+#print SpechtRankExponents.centerProduct_jet_range
+#print axioms SpechtRankExponents.centerProduct_jet_range
+
+#check SpechtRankExponents.centerProduct_span_iff
+#print SpechtRankExponents.centerProduct_span_iff
+#print axioms SpechtRankExponents.centerProduct_span_iff
+
+#check SpechtRankExponents.nonzero_centerProduct
+#print SpechtRankExponents.nonzero_centerProduct
+#print axioms SpechtRankExponents.nonzero_centerProduct
+
+#check SpechtRankExponents.sparse_span_bound
+#print SpechtRankExponents.sparse_span_bound
+#print axioms SpechtRankExponents.sparse_span_bound
+
+#check SpechtRankExponents.sparse_centerProduct_of_endpoints
+#print SpechtRankExponents.sparse_centerProduct_of_endpoints
+#print axioms SpechtRankExponents.sparse_centerProduct_of_endpoints
+
+#check SpechtRankExponents.sparse_span_iff
+#print SpechtRankExponents.sparse_span_iff
+#print axioms SpechtRankExponents.sparse_span_iff
+
+#check SpechtRankExponents.sparse_centerProduct_iff
+#print SpechtRankExponents.sparse_centerProduct_iff
+#print axioms SpechtRankExponents.sparse_centerProduct_iff
+
+#check SpechtRankExponents.sparseBinomial
+#print SpechtRankExponents.sparseBinomial
+#print axioms SpechtRankExponents.sparseBinomial
+
+#check SpechtRankExponents.sparseBinomial_selected
+#print SpechtRankExponents.sparseBinomial_selected
+#print axioms SpechtRankExponents.sparseBinomial_selected
+
+#check SpechtRankExponents.sparseBinomial_step
+#print SpechtRankExponents.sparseBinomial_step
+#print axioms SpechtRankExponents.sparseBinomial_step
+
+#check SpechtRankExponents.pair_shift
+#print SpechtRankExponents.pair_shift
+#print axioms SpechtRankExponents.pair_shift
+
+#check SpechtRankExponents.pair_step_difference
+#print SpechtRankExponents.pair_step_difference
+#print axioms SpechtRankExponents.pair_step_difference
+
+#check SpechtRankExponents.sparseBinomial_pair
+#print SpechtRankExponents.sparseBinomial_pair
+#print axioms SpechtRankExponents.sparseBinomial_pair
+
+#check SpechtRankExponents.sparseBinomial_card
+#print SpechtRankExponents.sparseBinomial_card
+#print axioms SpechtRankExponents.sparseBinomial_card
+
+#check SpechtRankExponents.sparsePad
+#print SpechtRankExponents.sparsePad
+#print axioms SpechtRankExponents.sparsePad
+
+#check SpechtRankExponents.sparsePad_annihilates
+#print SpechtRankExponents.sparsePad_annihilates
+#print axioms SpechtRankExponents.sparsePad_annihilates
+
+#check SpechtRankExponents.sparsePad_card
+#print SpechtRankExponents.sparsePad_card
+#print axioms SpechtRankExponents.sparsePad_card
+
+#check SpechtRankExponents.sparsePad_same_support
+#print SpechtRankExponents.sparsePad_same_support
+#print axioms SpechtRankExponents.sparsePad_same_support
+
+#check SpechtRankExponents.sparsePower_degree
+#print SpechtRankExponents.sparsePower_degree
+#print axioms SpechtRankExponents.sparsePower_degree
+
+#check SpechtRankExponents.sparsePower_annihilates
+#print SpechtRankExponents.sparsePower_annihilates
+#print axioms SpechtRankExponents.sparsePower_annihilates
+
+#check SpechtRankExponents.sparsePower_roots
+#print SpechtRankExponents.sparsePower_roots
+#print axioms SpechtRankExponents.sparsePower_roots
+
+#check SpechtRankExponents.sparse_integer_bound
+#print SpechtRankExponents.sparse_integer_bound
+#print axioms SpechtRankExponents.sparse_integer_bound
+
+#check SpechtRankExponents.sparsePower_sharp
+#print SpechtRankExponents.sparsePower_sharp
+#print axioms SpechtRankExponents.sparsePower_sharp
+
+#check SpechtRankExponents.jet_infty
+#print SpechtRankExponents.jet_infty
+#print axioms SpechtRankExponents.jet_infty
+
+#check SpechtRankExponents.harmonicJet_endpoints
+#print SpechtRankExponents.harmonicJet_endpoints
+#print axioms SpechtRankExponents.harmonicJet_endpoints
+
+#check SpechtRankExponents.mem_spechtJets_span_iff
+#print SpechtRankExponents.mem_spechtJets_span_iff
+#print axioms SpechtRankExponents.mem_spechtJets_span_iff
+
+#check SpechtRankExponents.sparse_specht_bound
+#print SpechtRankExponents.sparse_specht_bound
+#print axioms SpechtRankExponents.sparse_specht_bound
+
+#check SpechtRankExponents.sparse_specht_iff
+#print SpechtRankExponents.sparse_specht_iff
+#print axioms SpechtRankExponents.sparse_specht_iff
+
+#check SpechtRankExponents.shiftedOrder
+#print SpechtRankExponents.shiftedOrder
+#print axioms SpechtRankExponents.shiftedOrder
+
+#check SpechtRankExponents.endpointPrice
+#print SpechtRankExponents.endpointPrice
+#print axioms SpechtRankExponents.endpointPrice
+
+#check SpechtRankExponents.occupiedMax
+#print SpechtRankExponents.occupiedMax
+#print axioms SpechtRankExponents.occupiedMax
+
+#check SpechtRankExponents.le_occupiedMax
+#print SpechtRankExponents.le_occupiedMax
+#print axioms SpechtRankExponents.le_occupiedMax
+
+#check SpechtRankExponents.occupiedMax_le_iff
+#print SpechtRankExponents.occupiedMax_le_iff
+#print axioms SpechtRankExponents.occupiedMax_le_iff
+
+#check SpechtRankExponents.shiftedOrder_mem
+#print SpechtRankExponents.shiftedOrder_mem
+#print axioms SpechtRankExponents.shiftedOrder_mem
+
+#check SpechtRankExponents.JetProfile.endpointPrice_le_top
+#print SpechtRankExponents.JetProfile.endpointPrice_le_top
+#print axioms SpechtRankExponents.JetProfile.endpointPrice_le_top
+
+#check SpechtRankExponents.JetProfile.shiftedOrder_iff
+#print SpechtRankExponents.JetProfile.shiftedOrder_iff
+#print axioms SpechtRankExponents.JetProfile.shiftedOrder_iff
+
+#check SpechtRankExponents.JetProfile.endpointPrice_iff
+#print SpechtRankExponents.JetProfile.endpointPrice_iff
+#print axioms SpechtRankExponents.JetProfile.endpointPrice_iff
+
+#check SpechtRankExponents.JetProfile.eligible_mono
+#print SpechtRankExponents.JetProfile.eligible_mono
+#print axioms SpechtRankExponents.JetProfile.eligible_mono
+
+#check SpechtRankExponents.Block.Fits.scale_rate
+#print SpechtRankExponents.Block.Fits.scale_rate
+#print axioms SpechtRankExponents.Block.Fits.scale_rate
+
+#check SpechtRankExponents.Block.envelope_scale
+#print SpechtRankExponents.Block.envelope_scale
+#print axioms SpechtRankExponents.Block.envelope_scale
+
+#check SpechtRankExponents.Block.envelope_ratio
+#print SpechtRankExponents.Block.envelope_ratio
+#print axioms SpechtRankExponents.Block.envelope_ratio
+
+#check SpechtRankExponents.Block.eligible_empty_of_neg
+#print SpechtRankExponents.Block.eligible_empty_of_neg
+#print axioms SpechtRankExponents.Block.eligible_empty_of_neg
+
+#check SpechtRankExponents.Block.shares_le
+#print SpechtRankExponents.Block.shares_le
+#print axioms SpechtRankExponents.Block.shares_le
+
+#check SpechtRankExponents.Block.total_length_ratio
+#print SpechtRankExponents.Block.total_length_ratio
+#print axioms SpechtRankExponents.Block.total_length_ratio
+
+#check SpechtRankExponents.JetProfile.share_sum_mono
+#print SpechtRankExponents.JetProfile.share_sum_mono
+#print axioms SpechtRankExponents.JetProfile.share_sum_mono
+
+#check SpechtRankExponents.JetProfile.sparseFraction
+#print SpechtRankExponents.JetProfile.sparseFraction
+#print axioms SpechtRankExponents.JetProfile.sparseFraction
+
+#check SpechtRankExponents.JetProfile.sparseFraction_pos
+#print SpechtRankExponents.JetProfile.sparseFraction_pos
+#print axioms SpechtRankExponents.JetProfile.sparseFraction_pos
+
+#check SpechtRankExponents.JetProfile.sparse_budget
+#print SpechtRankExponents.JetProfile.sparse_budget
+#print axioms SpechtRankExponents.JetProfile.sparse_budget
+
+#check SpechtRankExponents.JetProfile.cost_le_endpoint
+#print SpechtRankExponents.JetProfile.cost_le_endpoint
+#print axioms SpechtRankExponents.JetProfile.cost_le_endpoint
+
+#check SpechtRankExponents.JetProfile.sparse_cost_eq
+#print SpechtRankExponents.JetProfile.sparse_cost_eq
+#print axioms SpechtRankExponents.JetProfile.sparse_cost_eq
+
+#check SpechtRankExponents.Block.cost_le_endpoint
+#print SpechtRankExponents.Block.cost_le_endpoint
+#print axioms SpechtRankExponents.Block.cost_le_endpoint
+
+#check SpechtRankExponents.Block.sparse_cost_alternative
+#print SpechtRankExponents.Block.sparse_cost_alternative
+#print axioms SpechtRankExponents.Block.sparse_cost_alternative
+
+#check SpechtRankExponents.Block.sparse_cost
+#print SpechtRankExponents.Block.sparse_cost
+#print axioms SpechtRankExponents.Block.sparse_cost
+
+#check SpechtRankExponents.Block.endpointProfile
+#print SpechtRankExponents.Block.endpointProfile
+#print axioms SpechtRankExponents.Block.endpointProfile
+
+#check SpechtRankExponents.Block.endpoint_complement
+#print SpechtRankExponents.Block.endpoint_complement
+#print axioms SpechtRankExponents.Block.endpoint_complement
+
+#check SpechtRankExponents.Block.endpoint_compare
+#print SpechtRankExponents.Block.endpoint_compare
+#print axioms SpechtRankExponents.Block.endpoint_compare
+
+#check SpechtRankExponents.Block.endpoint_min_error
+#print SpechtRankExponents.Block.endpoint_min_error
+#print axioms SpechtRankExponents.Block.endpoint_min_error
+
+#check SpechtRankExponents.Block.endpointProfile_continuous
+#print SpechtRankExponents.Block.endpointProfile_continuous
+#print axioms SpechtRankExponents.Block.endpointProfile_continuous
+
+#check SpechtRankExponents.Net.endpointSup
+#print SpechtRankExponents.Net.endpointSup
+#print axioms SpechtRankExponents.Net.endpointSup
+
+#check SpechtRankExponents.Net.le_endpointSup
+#print SpechtRankExponents.Net.le_endpointSup
+#print axioms SpechtRankExponents.Net.le_endpointSup
+
+#check SpechtRankExponents.Net.endpointSup_continuous
+#print SpechtRankExponents.Net.endpointSup_continuous
+#print axioms SpechtRankExponents.Net.endpointSup_continuous
+
+#check SpechtRankExponents.occupiedMax_realized
+#print SpechtRankExponents.occupiedMax_realized
+#print axioms SpechtRankExponents.occupiedMax_realized
+
+#check SpechtRankExponents.occupiedMax_error
+#print SpechtRankExponents.occupiedMax_error
+#print axioms SpechtRankExponents.occupiedMax_error
+
+#check SpechtRankExponents.shiftedOrder_error
+#print SpechtRankExponents.shiftedOrder_error
+#print axioms SpechtRankExponents.shiftedOrder_error
+
+#check SpechtRankExponents.Block.endpointPrice_uniform
+#print SpechtRankExponents.Block.endpointPrice_uniform
+#print axioms SpechtRankExponents.Block.endpointPrice_uniform
+
+#check SpechtRankExponents.SparseApprox
+#print SpechtRankExponents.SparseApprox
+#print axioms SpechtRankExponents.SparseApprox
+
+#check SpechtRankExponents.Net.sparse_sup_of_fixed
+#print SpechtRankExponents.Net.sparse_sup_of_fixed
+#print axioms SpechtRankExponents.Net.sparse_sup_of_fixed
+
+#check SpechtRankExponents.coeffSupport_central
+#print SpechtRankExponents.coeffSupport_central
+#print axioms SpechtRankExponents.coeffSupport_central
+
+#check SpechtRankExponents.occupiedMax_central
+#print SpechtRankExponents.occupiedMax_central
+#print axioms SpechtRankExponents.occupiedMax_central
+
+#check SpechtRankExponents.occupiedMax_log
+#print SpechtRankExponents.occupiedMax_log
+#print axioms SpechtRankExponents.occupiedMax_log
+
+#check SpechtRankExponents.SparseFormulas
+#print SpechtRankExponents.SparseFormulas
+#print axioms SpechtRankExponents.SparseFormulas
+
+#check SpechtRankExponents.SparseLaw
+#print SpechtRankExponents.SparseLaw
+#print axioms SpechtRankExponents.SparseLaw
+
+#check SpechtRankExponents.sparse_law_of_approx
+#print SpechtRankExponents.sparse_law_of_approx
+#print axioms SpechtRankExponents.sparse_law_of_approx
+
+#check SpechtRankExponents.SparseLaw.near
+#print SpechtRankExponents.SparseLaw.near
+#print axioms SpechtRankExponents.SparseLaw.near
+
+#check SpechtRankExponents.SparseLaw.drop
+#print SpechtRankExponents.SparseLaw.drop
+#print axioms SpechtRankExponents.SparseLaw.drop
+
+#check SpechtRankExponents.SparseLaw.uniform
+#print SpechtRankExponents.SparseLaw.uniform
+#print axioms SpechtRankExponents.SparseLaw.uniform
+
+#check SpechtRankExponents.SparseLaw.uniform_by_degree
+#print SpechtRankExponents.SparseLaw.uniform_by_degree
+#print axioms SpechtRankExponents.SparseLaw.uniform_by_degree
+
+#check SpechtRankExponents.SparseLaw.coordinate
+#print SpechtRankExponents.SparseLaw.coordinate
+#print axioms SpechtRankExponents.SparseLaw.coordinate
+
+#check SpechtRankExponents.SparseLaw.individual
+#print SpechtRankExponents.SparseLaw.individual
+#print axioms SpechtRankExponents.SparseLaw.individual
+
+#check SpechtRankExponents.Binary.formArray
+#print SpechtRankExponents.Binary.formArray
+#print axioms SpechtRankExponents.Binary.formArray
+
+#check SpechtRankExponents.Block.sparse_approx
+#print SpechtRankExponents.Block.sparse_approx
+#print axioms SpechtRankExponents.Block.sparse_approx
+
+#check SpechtRankExponents.Block.sparse_price
+#print SpechtRankExponents.Block.sparse_price
+#print axioms SpechtRankExponents.Block.sparse_price
+
+#check SpechtRankExponents.Net.sparse_approx
+#print SpechtRankExponents.Net.sparse_approx
+#print axioms SpechtRankExponents.Net.sparse_approx
+
+#check SpechtRankExponents.Net.sparse_intermediate
+#print SpechtRankExponents.Net.sparse_intermediate
+#print axioms SpechtRankExponents.Net.sparse_intermediate
+
+#check SpechtRankExponents.Net.sparse_rank
+#print SpechtRankExponents.Net.sparse_rank
+#print axioms SpechtRankExponents.Net.sparse_rank
+
+#check SpechtRankExponents.Net.sparse_border
+#print SpechtRankExponents.Net.sparse_border
+#print axioms SpechtRankExponents.Net.sparse_border
+
+#check SpechtRankExponents.Net.sparse_asymptotic
+#print SpechtRankExponents.Net.sparse_asymptotic
+#print axioms SpechtRankExponents.Net.sparse_asymptotic
+
+#check SpechtRankExponents.FractionalAllocation
+#print SpechtRankExponents.FractionalAllocation
+#print axioms SpechtRankExponents.FractionalAllocation
+
+#check SpechtRankExponents.FractionalAllocation.cutoff
+#print SpechtRankExponents.FractionalAllocation.cutoff
+#print axioms SpechtRankExponents.FractionalAllocation.cutoff
+
+#check SpechtRankExponents.Block.fractional_of_bound
+#print SpechtRankExponents.Block.fractional_of_bound
+#print axioms SpechtRankExponents.Block.fractional_of_bound
+
+#check SpechtRankExponents.Block.common_quantitative
+#print SpechtRankExponents.Block.common_quantitative
+#print axioms SpechtRankExponents.Block.common_quantitative
+
+#check SpechtRankExponents.Net.near_top_fraction
+#print SpechtRankExponents.Net.near_top_fraction
+#print axioms SpechtRankExponents.Net.near_top_fraction
+
+#check SpechtRankExponents.Net.common_dominating_quantitative
+#print SpechtRankExponents.Net.common_dominating_quantitative
+#print axioms SpechtRankExponents.Net.common_dominating_quantitative
+
+#check SpechtRankExponents.Net.algebraic_of_bound_quantitative
+#print SpechtRankExponents.Net.algebraic_of_bound_quantitative
+#print axioms SpechtRankExponents.Net.algebraic_of_bound_quantitative
+
+#check SpechtRankExponents.Net.algebraic_rank_quantitative
+#print SpechtRankExponents.Net.algebraic_rank_quantitative
+#print axioms SpechtRankExponents.Net.algebraic_rank_quantitative
+
+#check SpechtRankExponents.Net.algebraic_dominating_quantitative
+#print SpechtRankExponents.Net.algebraic_dominating_quantitative
+#print axioms SpechtRankExponents.Net.algebraic_dominating_quantitative
+
+#check SpechtRankExponents.Net.algebraic_asymptotic_quantitative
+#print SpechtRankExponents.Net.algebraic_asymptotic_quantitative
+#print axioms SpechtRankExponents.Net.algebraic_asymptotic_quantitative
+
+#check SpechtRankExponents.Net.algebraic_border_quantitative
+#print SpechtRankExponents.Net.algebraic_border_quantitative
+#print axioms SpechtRankExponents.Net.algebraic_border_quantitative
+
+#check SpechtRankExponents.Block.firstTop
+#print SpechtRankExponents.Block.firstTop
+#print axioms SpechtRankExponents.Block.firstTop
+
+#check SpechtRankExponents.Block.firstTop_isLeast
+#print SpechtRankExponents.Block.firstTop_isLeast
+#print axioms SpechtRankExponents.Block.firstTop_isLeast
+
+#check SpechtRankExponents.Block.firstTop_mem
+#print SpechtRankExponents.Block.firstTop_mem
+#print axioms SpechtRankExponents.Block.firstTop_mem
+
+#check SpechtRankExponents.Block.envelope_firstTop
+#print SpechtRankExponents.Block.envelope_firstTop
+#print axioms SpechtRankExponents.Block.envelope_firstTop
+
+#check SpechtRankExponents.Block.firstTop_le_iff
+#print SpechtRankExponents.Block.firstTop_le_iff
+#print axioms SpechtRankExponents.Block.firstTop_le_iff
+
+#check SpechtRankExponents.Block.envelope_lt_iff_lt_firstTop
+#print SpechtRankExponents.Block.envelope_lt_iff_lt_firstTop
+#print axioms SpechtRankExponents.Block.envelope_lt_iff_lt_firstTop
+
+#check SpechtRankExponents.Block.sum_firstTop_le
+#print SpechtRankExponents.Block.sum_firstTop_le
+#print axioms SpechtRankExponents.Block.sum_firstTop_le
+
+#check SpechtRankExponents.Window.face_at_cut
+#print SpechtRankExponents.Window.face_at_cut
+#print axioms SpechtRankExponents.Window.face_at_cut
+
+#check SpechtRankExponents.Window.Face.bracket_at
+#print SpechtRankExponents.Window.Face.bracket_at
+#print axioms SpechtRankExponents.Window.Face.bracket_at
+
+#check SpechtRankExponents.Window.Face.mixed_bound
+#print SpechtRankExponents.Window.Face.mixed_bound
+#print axioms SpechtRankExponents.Window.Face.mixed_bound
+
+#check SpechtRankExponents.Window.mixed_window
+#print SpechtRankExponents.Window.mixed_window
+#print axioms SpechtRankExponents.Window.mixed_window
+
+#check SpechtRankExponents.mixed_coefficient_window
+#print SpechtRankExponents.mixed_coefficient_window
+#print axioms SpechtRankExponents.mixed_coefficient_window
+
+#check SpechtRankExponents.mixed_coefficient_window_residue
+#print SpechtRankExponents.mixed_coefficient_window_residue
+#print axioms SpechtRankExponents.mixed_coefficient_window_residue
+
+#check SpechtRankExponents.MatrixTest.price_pureWord
+#print SpechtRankExponents.MatrixTest.price_pureWord
+#print axioms SpechtRankExponents.MatrixTest.price_pureWord
+
+#check SpechtRankExponents.MatrixTest.orderWindow
+#print SpechtRankExponents.MatrixTest.orderWindow
+#print axioms SpechtRankExponents.MatrixTest.orderWindow
+
+#check SpechtRankExponents.MatrixTest.mem_orderWindow
+#print SpechtRankExponents.MatrixTest.mem_orderWindow
+#print axioms SpechtRankExponents.MatrixTest.mem_orderWindow
+
+#check SpechtRankExponents.MatrixTest.mixed_dominated
+#print SpechtRankExponents.MatrixTest.mixed_dominated
+#print axioms SpechtRankExponents.MatrixTest.mixed_dominated
+
+#check SpechtRankExponents.mixed_coefficient_transfer
+#print SpechtRankExponents.mixed_coefficient_transfer
+#print axioms SpechtRankExponents.mixed_coefficient_transfer
+
+#check SpechtRankExponents.Block.mixed_head_add
+#print SpechtRankExponents.Block.mixed_head_add
+#print axioms SpechtRankExponents.Block.mixed_head_add
+
+#check SpechtRankExponents.Block.mixed_head
+#print SpechtRankExponents.Block.mixed_head
+#print axioms SpechtRankExponents.Block.mixed_head
+
+#check SpechtRankExponents.Block.Sizes.repeat_even
+#print SpechtRankExponents.Block.Sizes.repeat_even
+#print axioms SpechtRankExponents.Block.Sizes.repeat_even
+
+#check SpechtRankExponents.Block.mixed_weights
+#print SpechtRankExponents.Block.mixed_weights
+#print axioms SpechtRankExponents.Block.mixed_weights
+
+#check SpechtRankExponents.Block.Cut.mixed
+#print SpechtRankExponents.Block.Cut.mixed
+#print axioms SpechtRankExponents.Block.Cut.mixed
+
+#check SpechtRankExponents.Block.envelope_concave
+#print SpechtRankExponents.Block.envelope_concave
+#print axioms SpechtRankExponents.Block.envelope_concave
+
+#check SpechtRankExponents.Block.envelope_strictMonoOn
+#print SpechtRankExponents.Block.envelope_strictMonoOn
+#print axioms SpechtRankExponents.Block.envelope_strictMonoOn
+
+#check SpechtRankExponents.Block.envelope_constant_of_firstTop_zero
+#print SpechtRankExponents.Block.envelope_constant_of_firstTop_zero
+#print axioms SpechtRankExponents.Block.envelope_constant_of_firstTop_zero
+
+#check SpechtRankExponents.Block.envelope_chord
+#print SpechtRankExponents.Block.envelope_chord
+#print axioms SpechtRankExponents.Block.envelope_chord
+
+#check SpechtRankExponents.Block.share_lt_firstTop
+#print SpechtRankExponents.Block.share_lt_firstTop
+#print axioms SpechtRankExponents.Block.share_lt_firstTop
+
+#check SpechtRankExponents.Block.share_zero_of_initial_eq
+#print SpechtRankExponents.Block.share_zero_of_initial_eq
+#print axioms SpechtRankExponents.Block.share_zero_of_initial_eq
+
+#check SpechtRankExponents.Block.weighted_share_le_firstTop
+#print SpechtRankExponents.Block.weighted_share_le_firstTop
+#print axioms SpechtRankExponents.Block.weighted_share_le_firstTop
+
+#check SpechtRankExponents.Block.weighted_shares
+#print SpechtRankExponents.Block.weighted_shares
+#print axioms SpechtRankExponents.Block.weighted_shares
+
+#check SpechtRankExponents.Block.firstTop_endpoints
+#print SpechtRankExponents.Block.firstTop_endpoints
+#print axioms SpechtRankExponents.Block.firstTop_endpoints
+
+#check SpechtRankExponents.Block.endpointProfile_le
+#print SpechtRankExponents.Block.endpointProfile_le
+#print axioms SpechtRankExponents.Block.endpointProfile_le
+
+#check SpechtRankExponents.Block.endpointProfile_top_iff
+#print SpechtRankExponents.Block.endpointProfile_top_iff
+#print axioms SpechtRankExponents.Block.endpointProfile_top_iff
+
+#check SpechtRankExponents.Block.endpointProfile_left
+#print SpechtRankExponents.Block.endpointProfile_left
+#print axioms SpechtRankExponents.Block.endpointProfile_left
+
+#check SpechtRankExponents.Block.endpointProfile_right
+#print SpechtRankExponents.Block.endpointProfile_right
+#print axioms SpechtRankExponents.Block.endpointProfile_right
+
+#check SpechtRankExponents.Block.endpointProfile_strictMonoOn
+#print SpechtRankExponents.Block.endpointProfile_strictMonoOn
+#print axioms SpechtRankExponents.Block.endpointProfile_strictMonoOn
+
+#check SpechtRankExponents.Block.endpointProfile_strictAntiOn
+#print SpechtRankExponents.Block.endpointProfile_strictAntiOn
+#print axioms SpechtRankExponents.Block.endpointProfile_strictAntiOn
+
+#check SpechtRankExponents.Block.endpointProfile_concave
+#print SpechtRankExponents.Block.endpointProfile_concave
+#print axioms SpechtRankExponents.Block.endpointProfile_concave
+
+#check SpechtRankExponents.Net.endpointSup_max
+#print SpechtRankExponents.Net.endpointSup_max
+#print axioms SpechtRankExponents.Net.endpointSup_max
+
+#check SpechtRankExponents.Net.extend_algNumbers
+#print SpechtRankExponents.Net.extend_algNumbers
+#print axioms SpechtRankExponents.Net.extend_algNumbers
+
+#check SpechtRankExponents.Net.rational_of_fixed
+#print SpechtRankExponents.Net.rational_of_fixed
+#print axioms SpechtRankExponents.Net.rational_of_fixed
+
+#check SpechtRankExponents.Net.rational_span
+#print SpechtRankExponents.Net.rational_span
+#print axioms SpechtRankExponents.Net.rational_span
+
+#check SpechtRankExponents.Net.conjugatePoint
+#print SpechtRankExponents.Net.conjugatePoint
+#print axioms SpechtRankExponents.Net.conjugatePoint
+
+#check SpechtRankExponents.Net.conjugatePoint_inverse
+#print SpechtRankExponents.Net.conjugatePoint_inverse
+#print axioms SpechtRankExponents.Net.conjugatePoint_inverse
+
+#check SpechtRankExponents.Net.ConjugationClosed
+#print SpechtRankExponents.Net.ConjugationClosed
+#print axioms SpechtRankExponents.Net.ConjugationClosed
+
+#check SpechtRankExponents.Net.blockSum
+#print SpechtRankExponents.Net.blockSum
+#print axioms SpechtRankExponents.Net.blockSum
+
+#check SpechtRankExponents.Net.DirectSumAdditive
+#print SpechtRankExponents.Net.DirectSumAdditive
+#print axioms SpechtRankExponents.Net.DirectSumAdditive
+
+#check SpechtRankExponents.Net.DirectSumAdditive.conjugate
+#print SpechtRankExponents.Net.DirectSumAdditive.conjugate
+#print axioms SpechtRankExponents.Net.DirectSumAdditive.conjugate
+
+#check SpechtRankExponents.Net.classicalSpectrum
+#print SpechtRankExponents.Net.classicalSpectrum
+#print axioms SpechtRankExponents.Net.classicalSpectrum
+
+#check SpechtRankExponents.Net.classicalPermutation
+#print SpechtRankExponents.Net.classicalPermutation
+#print axioms SpechtRankExponents.Net.classicalPermutation
+
+#check SpechtRankExponents.Net.classicalSpectrum_closed
+#print SpechtRankExponents.Net.classicalSpectrum_closed
+#print axioms SpechtRankExponents.Net.classicalSpectrum_closed
+
+#check SpechtRankExponents.Net.conjugationClosed_of_full
+#print SpechtRankExponents.Net.conjugationClosed_of_full
+#print axioms SpechtRankExponents.Net.conjugationClosed_of_full
+
+#check SpechtRankExponents.Net.price_conjugate_le
+#print SpechtRankExponents.Net.price_conjugate_le
+#print axioms SpechtRankExponents.Net.price_conjugate_le
+
+#check SpechtRankExponents.Net.price_conjugate
+#print SpechtRankExponents.Net.price_conjugate
+#print axioms SpechtRankExponents.Net.price_conjugate
+
+#check SpechtRankExponents.Net.jet_conjugate
+#print SpechtRankExponents.Net.jet_conjugate
+#print axioms SpechtRankExponents.Net.jet_conjugate
+
+#check SpechtRankExponents.Net.envelope_conjugate
+#print SpechtRankExponents.Net.envelope_conjugate
+#print axioms SpechtRankExponents.Net.envelope_conjugate
+
+#check SpechtRankExponents.Net.ordAt_map_equiv
+#print SpechtRankExponents.Net.ordAt_map_equiv
+#print axioms SpechtRankExponents.Net.ordAt_map_equiv
+
+#check SpechtRankExponents.Net.centers_map_equiv
+#print SpechtRankExponents.Net.centers_map_equiv
+#print axioms SpechtRankExponents.Net.centers_map_equiv
+
+#check SpechtRankExponents.Net.annihilates_map_iff
+#print SpechtRankExponents.Net.annihilates_map_iff
+#print axioms SpechtRankExponents.Net.annihilates_map_iff
+
+#check SpechtRankExponents.Net.jetCosts_subset_conjugate
+#print SpechtRankExponents.Net.jetCosts_subset_conjugate
+#print axioms SpechtRankExponents.Net.jetCosts_subset_conjugate
+
+#check SpechtRankExponents.Net.jetCost_conjugate
+#print SpechtRankExponents.Net.jetCost_conjugate
+#print axioms SpechtRankExponents.Net.jetCost_conjugate
+
+#check SpechtRankExponents.Net.pad
+#print SpechtRankExponents.Net.pad
+#print axioms SpechtRankExponents.Net.pad
+
+#check SpechtRankExponents.Net.pad_fin
+#print SpechtRankExponents.Net.pad_fin
+#print axioms SpechtRankExponents.Net.pad_fin
+
+#check SpechtRankExponents.Net.pad_ne
+#print SpechtRankExponents.Net.pad_ne
+#print axioms SpechtRankExponents.Net.pad_ne
+
+#check SpechtRankExponents.Net.jetCost_restrict
+#print SpechtRankExponents.Net.jetCost_restrict
+#print axioms SpechtRankExponents.Net.jetCost_restrict
+
+#check SpechtRankExponents.Net.fullCost
+#print SpechtRankExponents.Net.fullCost
+#print axioms SpechtRankExponents.Net.fullCost
+
+#check SpechtRankExponents.Net.fullCost_restrict
+#print SpechtRankExponents.Net.fullCost_restrict
+#print axioms SpechtRankExponents.Net.fullCost_restrict
+
+#check SpechtRankExponents.Net.windowSpace
+#print SpechtRankExponents.Net.windowSpace
+#print axioms SpechtRankExponents.Net.windowSpace
+
+#check SpechtRankExponents.Net.windowSpace_ne_top
+#print SpechtRankExponents.Net.windowSpace_ne_top
+#print axioms SpechtRankExponents.Net.windowSpace_ne_top
+
+#check SpechtRankExponents.Net.pointSpace
+#print SpechtRankExponents.Net.pointSpace
+#print axioms SpechtRankExponents.Net.pointSpace
+
+#check SpechtRankExponents.Net.mem_pointSpace
+#print SpechtRankExponents.Net.mem_pointSpace
+#print axioms SpechtRankExponents.Net.mem_pointSpace
+
+#check SpechtRankExponents.Net.pointSpace_ne_top
+#print SpechtRankExponents.Net.pointSpace_ne_top
+#print axioms SpechtRankExponents.Net.pointSpace_ne_top
+
+#check SpechtRankExponents.Net.costSpace
+#print SpechtRankExponents.Net.costSpace
+#print axioms SpechtRankExponents.Net.costSpace
+
+#check SpechtRankExponents.Net.pointCost_le
+#print SpechtRankExponents.Net.pointCost_le
+#print axioms SpechtRankExponents.Net.pointCost_le
+
+#check SpechtRankExponents.Net.mem_costSpace
+#print SpechtRankExponents.Net.mem_costSpace
+#print axioms SpechtRankExponents.Net.mem_costSpace
+
+#check SpechtRankExponents.IsCostFlag
+#print SpechtRankExponents.IsCostFlag
+#print axioms SpechtRankExponents.IsCostFlag
+
+#check SpechtRankExponents.IsCostFlag.monotone
+#print SpechtRankExponents.IsCostFlag.monotone
+#print axioms SpechtRankExponents.IsCostFlag.monotone
+
+#check SpechtRankExponents.IsCostFlag.strictSpace
+#print SpechtRankExponents.IsCostFlag.strictSpace
+#print axioms SpechtRankExponents.IsCostFlag.strictSpace
+
+#check SpechtRankExponents.IsCostFlag.mem_strictSpace
+#print SpechtRankExponents.IsCostFlag.mem_strictSpace
+#print axioms SpechtRankExponents.IsCostFlag.mem_strictSpace
+
+#check SpechtRankExponents.IsCostFlag.levels
+#print SpechtRankExponents.IsCostFlag.levels
+#print axioms SpechtRankExponents.IsCostFlag.levels
+
+#check SpechtRankExponents.IsCostFlag.maximum
+#print SpechtRankExponents.IsCostFlag.maximum
+#print axioms SpechtRankExponents.IsCostFlag.maximum
+
+#check SpechtRankExponents.IsCostFlag.compress
+#print SpechtRankExponents.IsCostFlag.compress
+#print axioms SpechtRankExponents.IsCostFlag.compress
+
+#check SpechtRankExponents.Net.profile_local
+#print SpechtRankExponents.Net.profile_local
+#print axioms SpechtRankExponents.Net.profile_local
+
+#check SpechtRankExponents.Net.profile_continuous
+#print SpechtRankExponents.Net.profile_continuous
+#print axioms SpechtRankExponents.Net.profile_continuous
+
+#check SpechtRankExponents.Net.cost_local
+#print SpechtRankExponents.Net.cost_local
+#print axioms SpechtRankExponents.Net.cost_local
+
+#check SpechtRankExponents.Net.cost_upperSemicontinuous
+#print SpechtRankExponents.Net.cost_upperSemicontinuous
+#print axioms SpechtRankExponents.Net.cost_upperSemicontinuous
+
+#check SpechtRankExponents.Net.cost_attained
+#print SpechtRankExponents.Net.cost_attained
+#print axioms SpechtRankExponents.Net.cost_attained
+
+#check SpechtRankExponents.Net.cost_flag
+#print SpechtRankExponents.Net.cost_flag
+#print axioms SpechtRankExponents.Net.cost_flag
+
+#check SpechtRankExponents.Net.cost_levels
+#print SpechtRankExponents.Net.cost_levels
+#print axioms SpechtRankExponents.Net.cost_levels
+
+#check SpechtRankExponents.Net.top_fullCost
+#print SpechtRankExponents.Net.top_fullCost
+#print axioms SpechtRankExponents.Net.top_fullCost
+
+#check SpechtRankExponents.Net.common_maximizers
+#print SpechtRankExponents.Net.common_maximizers
+#print axioms SpechtRankExponents.Net.common_maximizers
+
+#check SpechtRankExponents.Net.exact_compression
+#print SpechtRankExponents.Net.exact_compression
+#print axioms SpechtRankExponents.Net.exact_compression
+
+#check SpechtRankExponents.Net.compressed_windows
+#print SpechtRankExponents.Net.compressed_windows
+#print axioms SpechtRankExponents.Net.compressed_windows
+
+#check SpechtRankExponents.IsCostFlag.weight_formula
+#print SpechtRankExponents.IsCostFlag.weight_formula
+#print axioms SpechtRankExponents.IsCostFlag.weight_formula
+
+#check SpechtRankExponents.IsCostFlag.next_vector
+#print SpechtRankExponents.IsCostFlag.next_vector
+#print axioms SpechtRankExponents.IsCostFlag.next_vector
+
+#check SpechtRankExponents.IsCostFlag.greedy
+#print SpechtRankExponents.IsCostFlag.greedy
+#print axioms SpechtRankExponents.IsCostFlag.greedy
+
+#check SpechtRankExponents.IsCostFlag.adapted_basis
+#print SpechtRankExponents.IsCostFlag.adapted_basis
+#print axioms SpechtRankExponents.IsCostFlag.adapted_basis
+
+#check SpechtRankExponents.Net.weighted_basis
+#print SpechtRankExponents.Net.weighted_basis
+#print axioms SpechtRankExponents.Net.weighted_basis
+
+#check SpechtRankExponents.Net.ordered_basis
+#print SpechtRankExponents.Net.ordered_basis
+#print axioms SpechtRankExponents.Net.ordered_basis
+
+#check SpechtRankExponents.Net.pad_conjugate
+#print SpechtRankExponents.Net.pad_conjugate
+#print axioms SpechtRankExponents.Net.pad_conjugate
+
+#check SpechtRankExponents.Net.fullCost_conjugate
+#print SpechtRankExponents.Net.fullCost_conjugate
+#print axioms SpechtRankExponents.Net.fullCost_conjugate
+
+#check SpechtRankExponents.Net.costSpace_conjugate
+#print SpechtRankExponents.Net.costSpace_conjugate
+#print axioms SpechtRankExponents.Net.costSpace_conjugate
+
+#check SpechtRankExponents.Net.rational_costSpace
+#print SpechtRankExponents.Net.rational_costSpace
+#print axioms SpechtRankExponents.Net.rational_costSpace
+
+#check SpechtRankExponents.Net.rational_weighted_basis
+#print SpechtRankExponents.Net.rational_weighted_basis
+#print axioms SpechtRankExponents.Net.rational_weighted_basis
+
+#check SpechtRankExponents.Net.classical_weighted_basis
+#print SpechtRankExponents.Net.classical_weighted_basis
+#print axioms SpechtRankExponents.Net.classical_weighted_basis
+
+#check SpechtRankExponents.Net.rational_dual_rows
+#print SpechtRankExponents.Net.rational_dual_rows
+#print axioms SpechtRankExponents.Net.rational_dual_rows
+
+#check SpechtRankExponents.Net.costSpace_rows
+#print SpechtRankExponents.Net.costSpace_rows
+#print axioms SpechtRankExponents.Net.costSpace_rows
+
+#check SpechtRankExponents.Net.rational_cost_rows
+#print SpechtRankExponents.Net.rational_cost_rows
+#print axioms SpechtRankExponents.Net.rational_cost_rows
+
+#check SpechtRankExponents.Net.classical_cost_rows
+#print SpechtRankExponents.Net.classical_cost_rows
+#print axioms SpechtRankExponents.Net.classical_cost_rows
+
+#check SpechtRankExponents.Net.compressed_test
+#print SpechtRankExponents.Net.compressed_test
+#print axioms SpechtRankExponents.Net.compressed_test
+
+#check SpechtRankExponents.Net.rank_sublevel_buffer
+#print SpechtRankExponents.Net.rank_sublevel_buffer
+#print axioms SpechtRankExponents.Net.rank_sublevel_buffer
+
+#check SpechtRankExponents.Net.costSpace_span
+#print SpechtRankExponents.Net.costSpace_span
+#print axioms SpechtRankExponents.Net.costSpace_span
+
+#check SpechtRankExponents.Net.finite_weighted_flag
+#print SpechtRankExponents.Net.finite_weighted_flag
+#print axioms SpechtRankExponents.Net.finite_weighted_flag
+
+#check SpechtRankExponents.Net.independentEntries
+#print SpechtRankExponents.Net.independentEntries
+#print axioms SpechtRankExponents.Net.independentEntries
+
+#check SpechtRankExponents.Net.independentEntries.selector
+#print SpechtRankExponents.Net.independentEntries.selector
+#print axioms SpechtRankExponents.Net.independentEntries.selector
+
+#check SpechtRankExponents.Net.rational_coordinate_map
+#print SpechtRankExponents.Net.rational_coordinate_map
+#print axioms SpechtRankExponents.Net.rational_coordinate_map
+
+#check SpechtRankExponents.Net.independentEntries.axes
+#print SpechtRankExponents.Net.independentEntries.axes
+#print axioms SpechtRankExponents.Net.independentEntries.axes
+
+#check SpechtRankExponents.Net.mem_of_axes
+#print SpechtRankExponents.Net.mem_of_axes
+#print axioms SpechtRankExponents.Net.mem_of_axes
+
+#check SpechtRankExponents.Net.independent_cost_of_span
+#print SpechtRankExponents.Net.independent_cost_of_span
+#print axioms SpechtRankExponents.Net.independent_cost_of_span
+
+#check SpechtRankExponents.Net.geometricList
+#print SpechtRankExponents.Net.geometricList
+#print axioms SpechtRankExponents.Net.geometricList
+
+#check SpechtRankExponents.Net.independent_powers
+#print SpechtRankExponents.Net.independent_powers
+#print axioms SpechtRankExponents.Net.independent_powers
+
+#check SpechtRankExponents.Net.geometric_support
+#print SpechtRankExponents.Net.geometric_support
+#print axioms SpechtRankExponents.Net.geometric_support
+
+#check SpechtRankExponents.Net.geometric_independent
+#print SpechtRankExponents.Net.geometric_independent
+#print axioms SpechtRankExponents.Net.geometric_independent
+
+#check SpechtRankExponents.Net.independentIdentity
+#print SpechtRankExponents.Net.independentIdentity
+#print axioms SpechtRankExponents.Net.independentIdentity
+
+#check SpechtRankExponents.Net.independent_prefix
+#print SpechtRankExponents.Net.independent_prefix
+#print axioms SpechtRankExponents.Net.independent_prefix
+
+#check SpechtRankExponents.Net.independent_transfer
+#print SpechtRankExponents.Net.independent_transfer
+#print axioms SpechtRankExponents.Net.independent_transfer
+
+#check SpechtRankExponents.Net.orbit_axes
+#print SpechtRankExponents.Net.orbit_axes
+#print axioms SpechtRankExponents.Net.orbit_axes
+
+#check SpechtRankExponents.Net.supportArray
+#print SpechtRankExponents.Net.supportArray
+#print axioms SpechtRankExponents.Net.supportArray
+
+#check SpechtRankExponents.Net.supportArray_orbit
+#print SpechtRankExponents.Net.supportArray_orbit
+#print axioms SpechtRankExponents.Net.supportArray_orbit
+
+#check SpechtRankExponents.Net.independent_finite_ranks
+#print SpechtRankExponents.Net.independent_finite_ranks
+#print axioms SpechtRankExponents.Net.independent_finite_ranks
+
+#check SpechtRankExponents.Net.independent_cost
+#print SpechtRankExponents.Net.independent_cost
+#print axioms SpechtRankExponents.Net.independent_cost
+
+#check SpechtRankExponents.Net.classical_independent_cost
+#print SpechtRankExponents.Net.classical_independent_cost
+#print axioms SpechtRankExponents.Net.classical_independent_cost
+
+#check SpechtRankExponents.Net.independent_full_support
+#print SpechtRankExponents.Net.independent_full_support
+#print axioms SpechtRankExponents.Net.independent_full_support
+
+#check SpechtRankExponents.Net.geometric_cost
+#print SpechtRankExponents.Net.geometric_cost
+#print axioms SpechtRankExponents.Net.geometric_cost
+
+#check SpechtRankExponents.Net.geometric_ranks
+#print SpechtRankExponents.Net.geometric_ranks
+#print axioms SpechtRankExponents.Net.geometric_ranks
+
+#check SpechtRankExponents.Net.independent_ranks
+#print SpechtRankExponents.Net.independent_ranks
+#print axioms SpechtRankExponents.Net.independent_ranks
+
