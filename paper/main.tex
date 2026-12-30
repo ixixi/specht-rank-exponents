@@ -163,8 +163,8 @@ coefficients. We bound the number of minimal recurrences with
 few roots, then use valuations to recover bounds on individual
 coefficients from restrictions to disjoint blocks. This gives
 the finite inverse theorem. Figure~\ref{fig:strategy} shows
-how we pass to the variational formula. A threshold on the cost
-at a fixed spectral point yields a single common recurrence.
+how we pass to the variational formula. For fixed $\phi$ and
+$y<g_\phi$, one recurrence tests whether the cost is at most $y$.
 A sharp restriction on the support of its solutions then reduces
 sparse inputs to the two endpoints. We finish with dense examples,
 including reciprocal and Catalan coefficients truncated at any index.
@@ -631,9 +631,11 @@ If $D-k\ge2r+1$, the following conditions are equivalent.
 
 The choices $(a,b,\lambda)=(1,2,1)$ and $(1/2,2,4)$ give
 $1/(j+1)$ and $\binom{2j}{j}/(j+1)$ respectively through $J$.
-Both satisfy the nonvanishing condition. To check the coefficients,
-start with $c_0=1$ and apply
-$(j+b)c_{j+1}=\lambda(j+a)c_j$ for $j<J$.
+Both satisfy the nonvanishing condition. The coefficients follow from
+$c_0=1$ and $(j+b)c_{j+1}=\lambda(j+a)c_j$ for $j<J$.
+Theorem~\ref{thm:support} will use the gap argument in the proof
+below. The full criterion applies to dense lists in
+Theorem~\ref{thm:risinglimit}.
 
 \begin{proof}[Proof of Theorem~\ref{thm:truncated}]
 It remains to prove that every annihilator in this range has order
@@ -2085,8 +2087,9 @@ under any bound $w_D=o(D)$, and continuity gives the individual limits.
 
 \begin{corollary}\label{cor:plateau}
 The function $L_\phi$ is concave and attains $g_\phi$ precisely on
-$[\tau_0,1-\tau_\infty]$. It increases strictly to the left and
-decreases strictly to the right. Moreover $\max_s L(s)=g$.
+$[\tau_0,1-\tau_\infty]$. It is strictly increasing on $[0,\tau_0]$
+and strictly decreasing on $[1-\tau_\infty,1]$.
+Moreover $\max_s L(s)=g$.
 \end{corollary}
 \begin{proof}
 The minimum of two concave functions is concave, as their
@@ -2233,11 +2236,15 @@ equations. Equivalently one may apply the window tests of
 Theorem~\ref{thm:threshold} at all $\phi\in A_D$ with $y<g_\phi$.
 \end{theorem}
 
-The adapted-basis argument for flags is familiar from norms over
-a trivially valued field \cite[Examples 1.5 and 1.11]{BE}. Here the
-key steps are linearity of the cost sublevels, rational descent
-and the choice of common spectral points.
-For comparison, Christandl et al.\ \cite[Theorem~1.2]{CHNVZ}
+For bases adapted to flags, see \cite[Examples 1.5 and 1.11]{BE}.
+Here we prove linearity of the cost sublevels, descend to $\mathbb Q$
+and find common spectral points. The bound in
+\cite[Theorem~1.1]{uniform} controls the prefix needed to represent
+an invariant tensor in a rank-one basis of the ambient word space.
+Our basis of the coefficient space recovers the variational value
+exactly in \eqref{eq:flag}.
+
+Christandl et al.\ \cite[Theorem~1.2]{CHNVZ}
 prove Zariski closedness of the sublevel sets of asymptotic rank
 in each fixed tensor format. The linear spaces here describe a
 variational approximation to rank exponents. For each $\epsilon>0$,
@@ -2299,12 +2306,13 @@ For the role of field automorphisms in tensor invariants see
 Blatter, Draisma and Rupniewski \cite[Section~1.1]{BDR}.
 We do not assume that an individual spectral point is invariant.
 
-The harmonic equations and intersection sums have rational
-coefficients. Conjugating the sampled basis gives a family of
-harmonic vectors. Evaluating the conjugated form on this family
-gives a restriction of its array on the original basis. This
-bounds its spectral value from above. The inverse automorphism
-gives the reverse bound. Taylor coefficients use integer binomial
+Let $T(c)$ denote the form with coefficients $c$ and $B$ the
+chosen harmonic basis. Since the defining equations and intersection
+sums are rational, applying $\gamma^{-1}$ entrywise to $T(\gamma c)$
+on $B$ gives $T(c)$ on $\gamma^{-1}B$ in each leg. This is a
+restriction of $T(c)$ on $B$, so $\phi^\gamma(T(\gamma c))\le\phi(T(c))$.
+Repeat with $\gamma^{-1},\phi^\gamma,\gamma c$ for equality.
+Taylor coefficients use integer binomial
 coefficients and $\infty$ is fixed. Thus \eqref{eq:blockformula} gives
 $b_{\phi^\gamma}(\alpha,\gamma p,s)=b_\phi(\alpha,p,s)$.
 Conjugation transports all annihilators bijectively with their
@@ -2343,8 +2351,8 @@ therefore gives rational linear equations.
 \end{proof}
 
 \begin{corollary}\label{cor:independent}
-If the nonzero entries of $c$ are linearly independent over
-$\mathbb Q$, then
+Let $c\ne0$ have support $S$. If the family $(c_i)_{i\in S}$
+is linearly independent over $\mathbb Q$, then
 \[
  \mathcal E_D(c)=\max_{i\in S}\mathcal E_D(e_i),
 \]

@@ -32,7 +32,7 @@ $$
 =\sup_\phi\min\{b_\phi(\alpha,0,s),b_\phi(\alpha,\infty,1-s)\}.
 $$
 
-The same point $\phi$ is used for both entries. The expression inside the supremum is concave in $s$ and its maximizing interval is given in Corollary 18.5.
+The same point $\phi$ is used for both entries. Write $\tau_p$ for the first $s$ at which the profile at $p$ reaches $g_\phi$. For this fixed $\phi$ the minimum is concave in $s$ and takes its maximum precisely on $[\tau_0,1-\tau_\infty]$. It is strictly increasing on $[0,\tau_0]$ and strictly decreasing on $[1-\tau_\infty,1]$ (Corollary 18.5).
 
 ## Arbitrary coefficients
 
@@ -52,18 +52,18 @@ $$
  b_\phi\bigl(\alpha,p,m_p(G)/D\bigr).
 $$
 
-Each $\phi$ can choose its own recurrence. The error tends to zero uniformly over nonzero lists, and the formula holds for every quantity between the asymptotic and ordinary ranks. The approximating value may vary with size. Restricting to algebraic roots changes the supremum by $o(1)$, with cost $g_\phi$ when the restricted family is empty.
+Each $\phi$ can choose its own recurrence. For fixed $\phi$ and $y<g_\phi$, a single recurrence tests whether the minimum at $\phi$ is at most $y$ (Theorem 17.1). The error tends to zero uniformly over nonzero lists, and the formula holds for every quantity between the asymptotic and ordinary ranks. The approximating value may vary with size. Restricting to algebraic roots changes the supremum by $o(1)$, with cost $g_\phi$ when the restricted family is empty.
 
 Two consequences distinguish what can be fixed across sizes from what can be fixed across inputs.
 
 - For $g=\sup_\phi g_\phi$ and $0<\epsilon<\delta\le g$, fix finitely many algebraic centres and fractions $\sigma_p\ge0$ as in Theorem 19.1. At every sufficiently large size, every form of normalized log rank at most $g-\delta$ lies in the span of the first $\lfloor D\sigma_p\rfloor$ Taylor coefficients at these centres, taken together. The total number used is at most $(1-(\delta-\epsilon)/g)D$.
-- At fixed $\alpha$ and $D\ge1$, Theorem 20.1 replaces the supremum by a maximum over at most $D+1$ common spectral points. The sublevels of $\mathcal E_D$, with zero adjoined, form a flag of subspaces defined over the rationals. In a single rational basis the value equals the largest weight of an occupied coordinate. These identities are exact for $\mathcal E_D$. The comparison with actual ranks retains the uniform error.
+- At fixed $\alpha$ and $D\ge1$, Theorem 20.1 replaces the supremum by a maximum over at most $D+1$ common spectral points. The sublevels of $\mathcal E_D$, with zero adjoined, form a flag of subspaces defined over the rationals. In a single rational basis of the coefficient space the value equals the largest weight of an occupied coordinate. These identities are exact for $\mathcal E_D$. The comparison with actual ranks retains the uniform error.
 
 These are existence results. The proofs give no algorithm for computing the profiles or finding the spectral points.
 
 ## Dense examples
 
-If the nonzero entries are linearly independent over the rationals, Corollary 20.2 gives the same rank estimate as for sparse sums, with no bound on the support. For example, one can take $c_j=z^j$ through any cutoff $J\le D$ and zero thereafter, with $z$ transcendental or of algebraic degree greater than $J$.
+If $c\ne0$ and the indexed family $(c_i)_{i\in S}$ is linearly independent over the rationals, Corollary 20.2 gives the same rank estimate as for sparse sums, with no bound on the support. For example, one can take $c_j=z^j$ through any cutoff $J\le D$ and zero thereafter, with $z$ transcendental or of algebraic degree greater than $J$.
 
 Theorem 21.2 treats a family of ratios of rising factorials. In particular,
 
