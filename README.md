@@ -95,7 +95,7 @@ Start with [SpechtApplications](SpechtRankExponents/SpechtApplications.lean) for
 
 [InvariantLists](SpechtRankExponents/InvariantLists.lean) combines the orbit-sum spanning argument with linear independence. The [vendored modules](vendor/README.md) include the polytabloid and orbit proofs. The corresponding mathematical statements are in [Tensor Rank along the Invariant Flag of Two-Row Specht Modules](https://hexagonmath.org/abs/2612.11439v1), Proposition 2.3 and its preliminaries. We also use the product approximation and fixed-field comparison in [Uniform Rank Bounds and Common Rank-One Bases for Permutation-Invariant Tensors](https://hexagonmath.org/abs/2612.11431v1), Theorems 3.1 and 6.3.
 
-For each finite array, `Net.Full.spectral_maximum` proves that the maximum value of the direct-sum additive points is its asymptotic rank. The proof uses the restriction order and takes ordinary sums by folding a direct sum. The topology of pointwise convergence makes the spectrum compact. Rational descent uses its closure under field conjugation. The full-spectrum results take none of these facts as hypotheses.
+For any finite set $I$ and any complex array $X$ on $I\times I\times I$, `Net.Full.spectral_maximum` identifies the asymptotic rank of $X$ with the maximum of $\phi(X)$ over all direct-sum additive spectral points $\phi$. The proof uses the restriction order and takes ordinary sums by folding a direct sum. The topology of pointwise convergence makes the spectrum compact. Rational descent uses its closure under field conjugation. The full-spectrum results take none of these facts as hypotheses.
 
 ## Reproducing the checks
 
