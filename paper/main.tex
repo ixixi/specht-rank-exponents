@@ -8,7 +8,7 @@
 \usepackage[colorlinks,allcolors=ink]{hyperref}
 
 \newcommand{\PaperTitle}{Cancellation and Rank Exponents of Two-Row Specht Invariants}
-\newcommand{\VersionDate}{30 December 2026}
+\newcommand{\VersionDate}{31 December 2026}
 \hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
 \title{\bfseries \PaperTitle}
 \author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
@@ -2504,38 +2504,37 @@ Theorem~\ref{thm:fixed} instead.
 
 \section*{Formal proofs and scope}
 
-The Lean 4 library \texttt{SpechtRankExponents} works with the
-harmonic realization and explicit coefficient lists. We quote
-the identification with the Specht module and completeness of
-the invariant basis from \cite{flag}. The Taylor-span equivalence
-uses linear independence of the $F_j$, proved in the Lean
-sources of \cite{flag} and imported here. The other external
-input for the rank formula is Strassen's spectral theorem.
-The formal rank statements use a compact family of points,
-continuity of every fixed finite array evaluation and attainment
-of asymptotic rank on every nonzero finite array. The Lean structure
-for a point assumes subadditivity on ordinary sums. Each normalized
-spectral point satisfies these laws. The library proves the reverse
-bound for all points of the family and the uniform estimates for
-the three ranks. Rational descent additionally uses closure under
-field conjugation, verified for the full spectrum of direct-sum
-additive points.
+The Lean 4 library \texttt{SpechtRankExponents} starts with the
+span of two-row polytabloids and identifies it with the harmonic kernel.
+An orbit-sum argument proves that the $F_j$ span the invariant
+trilinear forms. Together with their linear independence this gives
+the unique coordinates of every such form. For the resulting statements
+on the Specht module see \texttt{Net.Full.specht\_variational} and
+\texttt{Net.Full.specht\_sparse}.
 
-For the profile limit and concavity see
-\texttt{Block.point\_limit} and \texttt{Block.envelope\_concave}.
-The main rank formulas are \texttt{Net.variational} and
-\texttt{Net.sparse\_rank}. For the rational flag see
-\texttt{Net.finite\_weighted\_flag}. The formulas give no procedure
-to enumerate the spectral points or centres, or to compute the
-profiles numerically. The source files and an index of the formal proofs
-are available at \url{https://github.com/ixixi/specht-rank-exponents}.
+The library proves the spectral theorem needed in
+Section~\ref{sec:rankformula}. It orders finite rectangular arrays by
+restriction and takes the quotient by mutual restriction. The proof
+of attainment adapts the comparison extension and the construction
+of real-valued homomorphisms in
+\cite[Propositions~4 and~5]{Schrijver}. Compactness
+follows by taking coordinate limits along an ultrafilter. The formal
+statements for the full spectrum require no additional hypotheses
+about duality, topology or closure under field conjugation.
+
+For the profile limit and concavity see \texttt{Block.point\_limit}
+and \texttt{Block.envelope\_concave}. For the rational flag see
+\texttt{Net.Full.finite\_weighted\_flag}. The formulas give no
+procedure to enumerate the points or centres or to compute the
+profiles numerically. The sources and an index of the proofs are
+available at \url{https://github.com/ixixi/specht-rank-exponents}.
 
 \paragraph{Computational assistance.}
 OpenAI ChatGPT suggested extensions and proof arguments during
 revision. OpenAI Codex assisted with proof development, the Lean
 implementation and the preparation of the manuscript.
 
-\begin{thebibliography}{12}
+\begin{thebibliography}{13}
 \small\raggedright
 \bibitem{CVZ}
 M.~Christandl, P.~Vrana and J.~Zuiddam,
@@ -2545,8 +2544,7 @@ M.~Christandl, P.~Vrana and J.~Zuiddam,
 \bibitem{uniform}
 Y.~Odagiri, \emph{Uniform Rank Bounds and Common Rank-One Bases
 for Permutation-Invariant Tensors}, preprint, 2026.
-GitHub \texttt{ixixi/invariant-tensor-rank}, commit
-\texttt{5a7ea1e71389302c3848f686ccb649dfc99b677a}.
+\href{https://hexagonmath.org/abs/2612.11431v1}{Hexagon 2612.11431v1}.
 
 \bibitem{null}
 The Stacks Project Authors, \emph{The Stacks Project},
@@ -2556,8 +2554,7 @@ Hilbert's Nullstellensatz.
 \bibitem{flag}
 Y.~Odagiri, \emph{Tensor Rank along the Invariant Flag of Two-Row
 Specht Modules}, preprint, 2026.
-GitHub \texttt{ixixi/specht-rank-separation}, commit
-\texttt{9f84c35d9bba97ce4b3c3e12afc9e03fd8b5d4c4}.
+\href{https://hexagonmath.org/abs/2612.11439v1}{Hexagon 2612.11439v1}.
 
 \bibitem{KM}
 P.~Kaski and M.~Micha{\l}ek, \emph{A Universal Sequence of Tensors for
@@ -2597,5 +2594,9 @@ J.~P.~Bell, K.~Gunn, K.~D.~Nguyen and J.~C.~Saunders,
 \emph{A general criterion for the P\'olya--Carlson dichotomy
 and application},
 \href{https://arxiv.org/abs/2206.00862v1}{arXiv:2206.00862v1}.
+\bibitem{Schrijver}
+L.~Schrijver, \emph{A proof of Strassen's semiring theorem},
+\href{https://homepages.cwi.nl/~lex/files/strassen.pdf}{seminar notes}.
+
 \end{thebibliography}
 \end{document}

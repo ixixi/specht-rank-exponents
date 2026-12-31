@@ -15,3 +15,4 @@ import SpechtRankExponents.ProfileConcavityShares
 import SpechtRankExponents.ProfileConcavityEndpoints
 import SpechtRankExponents.FiniteCostFlag
 import SpechtRankExponents.IndependentApplications
+import SpechtRankExponents.SpechtApplications

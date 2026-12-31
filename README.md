@@ -78,11 +78,14 @@ The same holds for the Catalan coefficients $\binom{2j}{j}/(j+1)$. The errors te
 
 The Lean namespace is `SpechtRankExponents`. The [library entry point](SpechtRankExponents.lean) imports the following proofs.
 
+Start with [SpechtApplications](SpechtRankExponents/SpechtApplications.lean) for theorems on the span of two-row polytabloids. The theorem `Net.Full.specht_expansion` supplies the unique coefficients of every invariant trilinear form. Theorems `Net.Full.specht_variational` and `Net.Full.specht_sparse` give the uniform estimates. [FullSpectrum](SpechtRankExponents/FullSpectrum.lean) specializes the estimates for lists and the rational flag to the entire spectrum.
+
 | Sections | Topic | Selected Lean sources |
 |---|---|---|
 | 2–5 | Recurrences, Taylor spans and minimal annihilators | [SpechtJets](SpechtRankExponents/SpechtJets.lean), [MinimalBound](SpechtRankExponents/MinimalBound.lean) |
 | 6–10 | Rising factorials, valuations, finite inverse theorem and mixed orders | [Truncated](SpechtRankExponents/Truncated.lean), [MixedWindow](SpechtRankExponents/MixedWindow.lean), [ResidueList](SpechtRankExponents/ResidueList.lean), [ProductLog](SpechtRankExponents/ProductLog.lean), [FiniteInverse](SpechtRankExponents/FiniteInverse.lean), [MixedPrice](SpechtRankExponents/MixedPrice.lean) |
 | 11–14 | Block restrictions, profile limits, concavity and the formula at one point | [BlockTest](SpechtRankExponents/BlockTest.lean), [LimitComplete](SpechtRankExponents/LimitComplete.lean), [ProfileConcavity](SpechtRankExponents/ProfileConcavity.lean), [FixedConclusions](SpechtRankExponents/FixedConclusions.lean) |
+| 15–16 | Spectral duality and pointwise topology | [Restriction semiring](SpechtRankExponents/Duality/RectSemiring.lean), [Attainment](SpechtRankExponents/Duality/Attainment.lean), [Rank](SpechtRankExponents/Duality/Rank.lean), [SpectrumTopology](SpechtRankExponents/SpectrumTopology.lean) |
 | 15–16 | Finite spectral approximation and the rank formula | [Net](SpechtRankExponents/Net.lean), [Variational](SpechtRankExponents/Variational.lean) |
 | 17 | Thresholds, total lengths and common tests | [QuantitativeShares](SpechtRankExponents/QuantitativeShares.lean), [ProfileConcavityShares](SpechtRankExponents/ProfileConcavityShares.lean), [QuantitativeSharesAllocation](SpechtRankExponents/QuantitativeSharesAllocation.lean) |
 | 18 | Sharp support bound, sparse sums and individual exponents | [SparseFinite](SpechtRankExponents/SparseFinite.lean), [SparseFiniteSharp](SpechtRankExponents/SparseFiniteSharp.lean), [SparseCost](SpechtRankExponents/SparseCost.lean), [SparseLimit](SpechtRankExponents/SparseLimit.lean), [ProfileConcavityEndpoints](SpechtRankExponents/ProfileConcavityEndpoints.lean) |
@@ -90,9 +93,9 @@ The Lean namespace is `SpechtRankExponents`. The [library entry point](SpechtRan
 | 20 | Common maximizers, a rational flag and independent coefficients | [FiniteCostCompression](SpechtRankExponents/FiniteCostCompression.lean), [RationalFlagCost](SpechtRankExponents/RationalFlagCost.lean), [FiniteCostFlag](SpechtRankExponents/FiniteCostFlag.lean), [IndependentRank](SpechtRankExponents/IndependentRank.lean), [IndependentApplications](SpechtRankExponents/IndependentApplications.lean) |
 | 21 | Truncated lists with maximal initial exponent | [IndependentPowers](SpechtRankExponents/IndependentPowers.lean), [TruncProfile](SpechtRankExponents/TruncProfile.lean), [TruncMoving](SpechtRankExponents/TruncMoving.lean) |
 
-The library works with explicit coefficient expansions in the harmonic model. The paper quotes the Specht identification and completeness of the invariant basis from [earlier work](vendor/README.md). The Taylor-span test imports the proof of linear independence from that work.
+[InvariantLists](SpechtRankExponents/InvariantLists.lean) combines the orbit-sum spanning argument with linear independence. The [vendored modules](vendor/README.md) include the polytabloid and orbit proofs. The corresponding mathematical statements are in [Tensor Rank along the Invariant Flag of Two-Row Specht Modules](https://hexagonmath.org/abs/2612.11439v1), Proposition 2.3 and its preliminaries. We also use the product approximation and fixed-field comparison in [Uniform Rank Bounds and Common Rank-One Bases for Permutation-Invariant Tensors](https://hexagonmath.org/abs/2612.11431v1), Theorems 3.1 and 6.3.
 
-The formal rank statements use the compactness, continuity of evaluations and attainment of asymptotic rank in Strassen's spectral theorem. The structure `Point` assumes subadditivity on ordinary sums. The proofs derive the reverse spectral bound for all points and the estimates needed for the rank formula. Rational descent uses closure under field conjugation, proved for the full family of direct-sum additive points. No assumption that each point is fixed by conjugation is needed.
+For each finite array, `Net.Full.spectral_maximum` proves that the maximum value of the direct-sum additive points is its asymptotic rank. The proof uses the restriction order and takes ordinary sums by folding a direct sum. The topology of pointwise convergence makes the spectrum compact. Rational descent uses its closure under field conjugation. The full-spectrum results take none of these facts as hypotheses.
 
 ## Reproducing the checks
 
