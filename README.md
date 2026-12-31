@@ -76,6 +76,8 @@ The same holds for the Catalan coefficients $\binom{2j}{j}/(j+1)$. The errors te
 
 ## Reading the formal proofs
 
+The Lean 4 proofs of the variational formula and the estimates for sparse sums assume no unproved external theorems. The checks for [public declarations](checks/Verify.lean) and [private lemmas](checks/Private.lean) show that each proof uses at most the three standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+
 The Lean namespace is `SpechtRankExponents`. The [library entry point](SpechtRankExponents.lean) imports the following proofs.
 
 Start with [SpechtApplications](SpechtRankExponents/SpechtApplications.lean) for theorems on the span of two-row polytabloids. The theorem `Net.Full.specht_expansion` supplies the unique coefficients of every invariant trilinear form. Theorems `Net.Full.specht_variational` and `Net.Full.specht_sparse` give the uniform estimates. [FullSpectrum](SpechtRankExponents/FullSpectrum.lean) specializes the estimates for lists and the rational flag to the entire spectrum.
