@@ -2,6 +2,8 @@
 
 [Preprint](paper/main.pdf) · [TeX source](paper/main.tex) · [Lean declarations](checks/Verify.lean)
 
+**Lean 4 formalization.** Every theorem, lemma, proposition and corollary in this paper has a Lean proof under its stated hypotheses. The proofs assume no unproved external theorems. The checks for [public declarations](checks/Verify.lean) and [private lemmas](checks/Private.lean) report no transitive axiom dependencies beyond `propext`, `Classical.choice` and `Quot.sound`.
+
 How much can cancellation lower the rank of a sum of invariant tensors?
 
 Consider the complex two-row Specht module $[N-t,t]$ with $N\ge 3t$. Its invariant trilinear forms have an intersection basis $F_0,\ldots,F_D$, where $D=\lfloor t/2\rfloor$. Write $R$ for tensor rank and let $N$ grow with $t/N\to\alpha\in(0,1/3]$. For a nonzero sum $T=\sum_{i=0}^D c_i F_i$, let $S$ be the set of indices with $c_i\ne 0$.
@@ -75,8 +77,6 @@ $$
 The same holds for the Catalan coefficients $\binom{2j}{j}/(j+1)$. The errors tend to zero uniformly in $J$, even if $J/D$ has no limit.
 
 ## Reading the formal proofs
-
-The Lean 4 proofs of the variational formula and the estimates for sparse sums assume no unproved external theorems. The checks for [public declarations](checks/Verify.lean) and [private lemmas](checks/Private.lean) show that each proof uses at most the three standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 The Lean namespace is `SpechtRankExponents`. The [library entry point](SpechtRankExponents.lean) imports the following proofs.
 
