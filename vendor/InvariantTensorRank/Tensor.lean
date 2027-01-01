@@ -37,7 +37,8 @@ theorem coordinates (X : (∀ i, I i) → K) :
     Decomposes X (Fintype.card (∀ i, I i)) := by
   classical
   refine of_family X X (fun y i t => if t = y i then 1 else 0) fun x => ?_
-  simp [Finset.prod_boole, ← funext_iff]
+  have eq_iff (y : ∀ i, I i) : (∀ i, x i = y i) ↔ x = y := funext_iff.symm
+  simp [Finset.prod_boole, eq_iff]
 
 def rank (X : (∀ i, I i) → K) : ℕ := by
   classical

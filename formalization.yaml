@@ -65,10 +65,15 @@ sources:
 related_formalizations:
   - id: https://github.com/ixixi/invariant-tensor-rank/tree/5a7ea1e71389302c3848f686ccb649dfc99b677a
     relationship: builds-on
-    note: InvariantTensorRank modules in vendor, including the rank definition.
+    note: >-
+      InvariantTensorRank supplies the rank definition. Tensor.lean uses
+      a local equivalence in the proof of the coordinate decomposition.
   - id: https://github.com/ixixi/specht-rank-separation/tree/9f84c35d9bba97ce4b3c3e12afc9e03fd8b5d4c4
     relationship: builds-on
-    note: SpechtRankSeparation modules in vendor except for the two identified below.
+    note: >-
+      The SpechtRankSeparation modules come from this revision except for
+      the two below. Flag.lean uses explicit proofs of closure under zero
+      and scalar multiplication in the harmonic space.
   - id: https://github.com/ixixi/specht-rank-separation/tree/51a68462cd912378708d18e56868b1f3cf608607
     relationship: builds-on
     note: Polytabloid and OrbitFlag supply the harmonic model and spanning proofs.

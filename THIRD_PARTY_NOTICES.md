@@ -16,6 +16,9 @@ ODAGIRI. They are included under Apache License 2.0. See the
 - [SpechtRankSeparation](https://github.com/ixixi/specht-rank-separation/tree/9f84c35d9bba97ce4b3c3e12afc9e03fd8b5d4c4) supplies the harmonic spaces, intersection forms and spectral points.
 - [Polytabloid and OrbitFlag](https://github.com/ixixi/specht-rank-separation/tree/51a68462cd912378708d18e56868b1f3cf608607) come from a later revision of the same project.
 
+Two included files contain local proof adaptations. See
+[the changes to Flag.lean and Tensor.lean](vendor/README.md#local-proof-adaptations).
+
 The [Challenge](PalomarA3a/Challenge.lean) gathers the relevant definitions
 and the proof of existence of a rank decomposition from the library and
 these dependencies. The proof of spectral attainment adapts the mathematical

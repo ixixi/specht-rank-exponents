@@ -80,7 +80,10 @@ def up {α : Type} [DecidableEq α] (x : Finset α → ℂ) (s : Finset α) : �
 
 def Harmonic (N t : ℕ) : Submodule ℂ (Finset (Fin N) → ℂ) where
   carrier := {x | (∀ s, s.card ≠ t → x s = 0) ∧ down x = 0}
-  zero_mem' := by simp [down, funext_iff]
+  zero_mem' := by
+    refine ⟨fun _ _ => rfl, ?_⟩
+    funext s
+    simp [down]
   add_mem' := by
     rintro x y ⟨hx,h⟩ ⟨hy,k⟩
     constructor
@@ -94,7 +97,8 @@ def Harmonic (N t : ℕ) : Submodule ℂ (Finset (Fin N) → ℂ) where
     constructor
     · exact fun s hs => by simp [hx s hs]
     · funext s
-      simp only [down, Pi.smul_apply, smul_eq_mul, ← mul_sum]
+      simp only [down, Pi.smul_apply, smul_eq_mul]
+      rw [← mul_sum]
       change a * down x s = _
       rw [h]; simp
 

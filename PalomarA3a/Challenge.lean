@@ -53,7 +53,8 @@ theorem coordinates (X : (∀ i, I i) → K) :
     Decomposes X (Fintype.card (∀ i, I i)) := by
   classical
   refine of_family X X (fun y i t => if t = y i then 1 else 0) fun x => ?_
-  simp [Finset.prod_boole, ← funext_iff]
+  have eq_iff (y : ∀ i, I i) : (∀ i, x i = y i) ↔ x = y := funext_iff.symm
+  simp [Finset.prod_boole, eq_iff]
 
 /-- Least length of a decomposition into pure tensors. -/
 def rank (X : (∀ i, I i) → K) : ℕ := by
@@ -82,7 +83,10 @@ def down {α : Type} [Fintype α] [DecidableEq α] (x : Finset α → ℂ) (s : 
 /-- Functions supported on the t-subsets with all completion sums zero. -/
 def Harmonic (N t : ℕ) : Submodule ℂ (Finset (Fin N) → ℂ) where
   carrier := {x | (∀ s, s.card ≠ t → x s = 0) ∧ down x = 0}
-  zero_mem' := by simp [down, funext_iff]
+  zero_mem' := by
+    refine ⟨fun _ _ => rfl, ?_⟩
+    funext s
+    simp [down]
   add_mem' := by
     rintro x y ⟨hx,h⟩ ⟨hy,k⟩
     constructor
@@ -96,7 +100,8 @@ def Harmonic (N t : ℕ) : Submodule ℂ (Finset (Fin N) → ℂ) where
     constructor
     · exact fun s hs => by simp [hx s hs]
     · funext s
-      simp only [down, Pi.smul_apply, smul_eq_mul, ← mul_sum]
+      simp only [down, Pi.smul_apply, smul_eq_mul]
+      rw [← mul_sum]
       change a * down x s = _
       rw [h]; simp
 
