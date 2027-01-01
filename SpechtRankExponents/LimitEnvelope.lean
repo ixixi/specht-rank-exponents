@@ -10,8 +10,6 @@ namespace SpechtRankExponents.Block
 
 variable {α s x : ℝ} {n d i : ℕ}
 
-def fee (s : ℝ) (d : ℕ) := if s = 0 then 0 else logb 2 (d+1)
-
 theorem fee_nonneg (s : ℝ) (d : ℕ) : 0 ≤ fee s d := by
   unfold fee
   split

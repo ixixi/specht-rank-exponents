@@ -17,6 +17,9 @@ variable {N t n d k i : ℕ}
 def jetLog (φ : Point) (N t : ℕ) (p : P1) (i : ℕ) :=
   logb 2 (φ.price N t (harmonicJet N t p i))
 
+/-- Logarithmic block penalty, zero at order zero. -/
+def fee (s : ℝ) (d : ℕ) := if s = 0 then 0 else logb 2 (d+1)
+
 def headLog (φ : Point) (N t : ℕ) (p : P1) (k : ℕ) :=
   logb 2 (initialPrice (φ.price N t) (harmonicJet N t p) k)
 

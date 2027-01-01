@@ -7,6 +7,8 @@ public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.RingTheory.SimpleModule.Basic
 
 /-!
 # Cancellation and rank exponents of two-row Specht invariants
