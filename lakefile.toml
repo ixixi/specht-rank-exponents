@@ -20,3 +20,7 @@ srcDir = "vendor"
 [[lean_lib]]
 name = "InvariantTensorRank"
 srcDir = "vendor"
+
+[[lean_lib]]
+name = "PalomarA3a"
+globs = ["PalomarA3a.+"]

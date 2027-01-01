@@ -1,0 +1,12 @@
+{
+  "challenge_module": "PalomarA3a.Challenge",
+  "solution_module": "PalomarA3a.Solution",
+  "theorem_names": [
+    "PalomarA3a.spectral_maximum",
+    "PalomarA3a.specht_expansion",
+    "PalomarA3a.specht_variational",
+    "PalomarA3a.specht_sparse",
+    "PalomarA3a.common_spectrum_and_basis"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

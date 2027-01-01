@@ -1,0 +1,180 @@
+version: v0.4
+project:
+  name: Cancellation and Rank Exponents of Two-Row Specht Invariants
+  description: >-
+    How much can cancellation lower the tensor rank of an invariant
+    trilinear form on the complex Specht module [N−t,t]? Suppose that
+    3t ≤ N and t/N tends to a fixed density in (0,1/3]. We give a
+    variational formula for the base-two log rank divided by N, with
+    error tending to zero uniformly over all nonzero coefficient lists
+    in the intersection basis. Each spectral point chooses a recurrence
+    for the coefficients. The multiplicities of its projective roots
+    determine the cost through Taylor profiles. For sublinear support
+    the largest rank of an occupied basis element gives the same
+    exponent. At each fixed density and degree D, at most D+1 spectral
+    points suffice for the variational cost of every nonzero list.
+    A single rational basis expresses this cost as the largest weight
+    of an active coordinate.
+  authors: [YURI ODAGIRI]
+  responsible_maintainers: [YURI ODAGIRI]
+  license: Apache-2.0
+classification:
+  arxiv: [math.RA, math.CO, math.RT]
+  msc2020: [15A69, 20C30, 05E10]
+sources:
+  - title: Cancellation and Rank Exponents of Two-Row Specht Invariants
+    authors: [YURI ODAGIRI]
+    type: paper
+    id: https://hexagonmath.org/abs/2612.12330v2
+    location: Sections 1 and 16, Theorems 16.2, 18.4 and 20.1, and Formal proofs and scope
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: >-
+      The preprint and the Lean library were developed together.
+      The repository includes the paper and source archived at
+      https://doi.org/10.5281/zenodo.25847476. The project author
+      and maintainer fields identify the person responsible for the
+      formalization. See the Hexagon record for the AI disclosure under
+      no-human-author-claimed.
+  - title: Uniform Rank Bounds and Common Rank-One Bases for Permutation-Invariant Tensors
+    authors: [YURI ODAGIRI]
+    type: paper
+    id: https://hexagonmath.org/abs/2612.11431v1
+    relationship: background
+    note: The tensor library supplies rank, products and uniform estimates.
+  - title: Tensor Rank along the Invariant Flag of Two-Row Specht Modules
+    authors: [YURI ODAGIRI]
+    type: paper
+    id: https://hexagonmath.org/abs/2612.11439v1
+    relationship: background
+    note: The intersection forms and harmonic realization come from this project.
+  - title: Universal points in the asymptotic spectrum of tensors
+    authors: [M. Christandl, P. Vrana, J. Zuiddam]
+    type: paper
+    id: https://arxiv.org/abs/1709.07851v3
+    relationship: background
+    location: Theorem 1.1, Definition 1.5 and Proposition 1.6
+    note: Section 16 uses Strassen's spectral theorem in the pointwise topology.
+  - title: A proof of Strassen's semiring theorem
+    authors: [L. Schrijver]
+    type: other
+    id: https://homepages.cwi.nl/~lex/files/strassen.pdf
+    location: Propositions 4 and 5
+    relationship: adapts
+    note: The spectral maximum proof adapts the comparison extension and real homomorphism construction.
+related_formalizations:
+  - id: https://github.com/ixixi/invariant-tensor-rank/tree/5a7ea1e71389302c3848f686ccb649dfc99b677a
+    relationship: builds-on
+    note: InvariantTensorRank modules in vendor, including the rank definition.
+  - id: https://github.com/ixixi/specht-rank-separation/tree/9f84c35d9bba97ce4b3c3e12afc9e03fd8b5d4c4
+    relationship: builds-on
+    note: SpechtRankSeparation modules in vendor except for the two identified below.
+  - id: https://github.com/ixixi/specht-rank-separation/tree/51a68462cd912378708d18e56868b1f3cf608607
+    relationship: builds-on
+    note: Polytabloid and OrbitFlag supply the harmonic model and spanning proofs.
+  - id: https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679
+    relationship: builds-on
+    note: Mathlib supplies the algebraic, analytic and combinatorial infrastructure.
+status:
+  scope: >-
+    The five selected proofs use the full spectrum. The counts exclude
+    the five intentional proof placeholders in PalomarA3a.Challenge.
+    The library has further results described in the README. Overall
+    priority is unknown.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: PalomarA3a.spectral_maximum
+      file: PalomarA3a/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: PalomarA3a.specht_expansion
+      file: PalomarA3a/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: PalomarA3a.specht_variational
+      file: PalomarA3a/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: PalomarA3a.specht_sparse
+      file: PalomarA3a/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: PalomarA3a.common_spectrum_and_basis
+      file: PalomarA3a/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: [GPT-6]
+      tool_setup: Lean 4.35.0, Lake and Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679.
+    - method: other
+      framework: OpenAI ChatGPT
+      tool_setup: Suggestions for extensions and proof arguments during revision.
+  notes: >-
+    YURI ODAGIRI directed the project. AI systems generated most of the
+    work. Codex agents developed proofs, implemented and checked the Lean
+    library, prepared the manuscript and assembled the comparison files.
+    The Codex model identification comes from the Hexagon record.
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex]
+  notes: >-
+    Codex agents reviewed the mathematics and its correspondence with
+    the Lean proofs before the comparison files were prepared.
+    YURI ODAGIRI checked and understood some parts of the work.
+    Only AI agents reviewed the Lean code.
+fidelity:
+  divergences: >-
+    The comparison selects the full-spectrum formula and consequences.
+    The spectral maximum concerns three legs on one common finite index
+    set. The spectral points themselves act on all rectangular shapes.
+    The profile is defined by its block formula. The library also proves
+    its interpretation as a limit. The rank estimates cover quantities
+    between asymptotic and ordinary rank. The limit of the supremum over
+    inputs in Theorem 16.2, continuity and the tolerance-dependent linear
+    support bound in Theorem 18.4, the separate border-rank bounds,
+    the algebraic-root approximation, the sublevel tests of Theorem 20.1
+    and the dense examples remain in the library outside the comparison.
+    The exact finite maximum and rational basis describe the variational
+    cost. The error in approximating normalized log rank still tends to
+    zero with size.
+acknowledgements: >-
+  See THIRD_PARTY_NOTICES.md and vendor/README.md for source revisions.
+  The paper and its LaTeX source are under CC BY 4.0.
+alignment:
+  namespace: PalomarA3a
+  statements:
+    - source: Section 16, spectral maximum
+      lean: PalomarA3a.spectral_maximum
+      module: PalomarA3a.Solution
+      status: proved
+      note: The maximum over the entire spectrum equals asymptotic rank, including for zero arrays.
+    - source: Section 1 and Formal proofs and scope, intersection basis
+      lean: PalomarA3a.specht_expansion
+      module: PalomarA3a.Solution
+      status: proved
+      note: Every invariant trilinear form on the two-row polytabloid span has a unique expansion when 3t ≤ N.
+    - source: Theorem 16.2, uniform variational formula
+      lean: PalomarA3a.specht_variational
+      module: PalomarA3a.Solution
+      status: proved
+      note: One eventual threshold works for every nonzero invariant form and every real number in its rank interval.
+    - source: Theorem 18.4, sparse sums
+      lean: PalomarA3a.specht_sparse
+      module: PalomarA3a.Solution
+      status: proved
+      note: For a fixed sublinear support bound both endpoint costs and actual occupied ranks give uniform estimates.
+    - source: Theorem 20.1, common points and rational basis
+      lean: PalomarA3a.common_spectrum_and_basis
+      module: PalomarA3a.Solution
+      status: proved
+      note: The same at most D+1 points and the same weighted rational basis work for every nonzero list of length D+1.

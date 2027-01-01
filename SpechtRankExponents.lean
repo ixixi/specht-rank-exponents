@@ -1,18 +1,20 @@
-import SpechtRankExponents.MinimalSharp
-import SpechtRankExponents.ResidueList
-import SpechtRankExponents.FiniteNonzero
-import SpechtRankExponents.BlockMany
-import SpechtRankExponents.BoundaryWDetails
-import SpechtRankExponents.LimitProfile
-import SpechtRankExponents.FixedConclusions
-import SpechtRankExponents.Algebraic
-import SpechtRankExponents.TruncMoving
-import SpechtRankExponents.SparseFiniteSharp
-import SpechtRankExponents.SparseFiniteSpecht
-import SpechtRankExponents.SparseLimit
-import SpechtRankExponents.QuantitativeSharesAlgebraic
-import SpechtRankExponents.ProfileConcavityShares
-import SpechtRankExponents.ProfileConcavityEndpoints
-import SpechtRankExponents.FiniteCostFlag
-import SpechtRankExponents.IndependentApplications
-import SpechtRankExponents.SpechtApplications
+module
+
+public import SpechtRankExponents.MinimalSharp
+public import SpechtRankExponents.ResidueList
+public import SpechtRankExponents.FiniteNonzero
+public import SpechtRankExponents.BlockMany
+public import SpechtRankExponents.BoundaryWDetails
+public import SpechtRankExponents.LimitProfile
+public import SpechtRankExponents.FixedConclusions
+public import SpechtRankExponents.Algebraic
+public import SpechtRankExponents.TruncMoving
+public import SpechtRankExponents.SparseFiniteSharp
+public import SpechtRankExponents.SparseFiniteSpecht
+public import SpechtRankExponents.SparseLimit
+public import SpechtRankExponents.QuantitativeSharesAlgebraic
+public import SpechtRankExponents.ProfileConcavityShares
+public import SpechtRankExponents.ProfileConcavityEndpoints
+public import SpechtRankExponents.FiniteCostFlag
+public import SpechtRankExponents.IndependentApplications
+public import SpechtRankExponents.SpechtApplications

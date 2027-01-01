@@ -99,16 +99,65 @@ Start with [SpechtApplications](SpechtRankExponents/SpechtApplications.lean) for
 
 For any finite set $I$ and any complex array $X$ on $I\times I\times I$, `Net.Full.spectral_maximum` identifies the asymptotic rank of $X$ with the maximum of $\phi(X)$ over all direct-sum additive spectral points $\phi$. The proof uses the restriction order and takes ordinary sums by folding a direct sum. The topology of pointwise convergence makes the spectrum compact. Rational descent uses its closure under field conjugation. The full-spectrum results take none of these facts as hypotheses.
 
+## Comparing the statements and proofs
+
+The [versioned preprint](https://hexagonmath.org/abs/2612.12330v2) and
+[archive](https://doi.org/10.5281/zenodo.25847476) give the paper for
+these [five comparisons](comparator.json). Each theorem in
+[PalomarA3a.Solution](PalomarA3a/Solution.lean) uses a proof in
+`SpechtRankExponents.Net.Full`. The
+[Challenge](PalomarA3a/Challenge.lean) imports only Mathlib, includes
+the definitions and leaves the five proofs open for comparison.
+Load the two modules separately. The three permitted axioms are
+`propext`, `Classical.choice` and `Quot.sound`.
+
+The first two statements supply the spectral and representation-theoretic
+inputs. The library proves Strassen’s maximum theorem using an argument
+adapted from Schrijver, and draws on the earlier
+[tensor and Specht developments](vendor/README.md) for the intersection
+basis. The last three comparisons concern the rank and cancellation
+results of the accompanying paper. Overall priority is unknown.
+
+| Theorem in `PalomarA3a` | Scope |
+| --- | --- |
+| `spectral_maximum` | Section 16. The maximum over the full spectrum is asymptotic rank for any complex array with three legs on the same finite index set. The spectral points act on all rectangular arrays. |
+| `specht_expansion` | The intersection basis in Section 1. Every invariant trilinear form on the span of two-row polytabloids has unique coefficients for $N\ge 3t$, including $t=0$. |
+| `specht_variational` | Uniform formula in Theorem 16.2. One threshold works for every nonzero invariant form and every real number between its asymptotic and ordinary ranks. The recurrence may depend on the spectral point. |
+| `specht_sparse` | Sparse estimates in Theorem 18.4. For every fixed sublinear support bound, the estimate using endpoint profiles and the estimate using actual occupied ranks both hold uniformly. The rank functional can take any value in the same interval. |
+| `common_spectrum_and_basis` | Common points and basis in Theorem 20.1. For fixed $\alpha$ and $D\ge1$ the same set of at most $D+1$ points and the same weighted rational basis work for all nonzero lists. The inverse coordinate matrix is rational as well. |
+
+The Challenge defines each profile by a supremum over finite blocks.
+The library proves its limit interpretation and the attainment of the
+infimum over recurrences. It also proves the limit of the supremum over
+inputs in Theorem 16.2, continuity and the positive-fraction support
+bound for each fixed tolerance in Theorem 18.4, the inequalities for
+border rank, the algebraic-root approximation, the sublevel description in
+`Net.Full.finite_weighted_flag` and the dense examples above. These
+additional conclusions are outside the five comparisons.
+
 ## Reproducing the checks
 
 Use Lean 4.35.0 and the dependency versions in the Lake manifest. The inspection files print types, definitions or proof terms, and axiom dependencies.
 
 ~~~sh
 lake build
+lake build PalomarA3a.Challenge PalomarA3a.Solution
 lake env lean checks/Verify.lean
 lake env lean checks/Private.lean
 cd paper
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 ~~~
 
-OpenAI ChatGPT suggested extensions and proof arguments. OpenAI Codex assisted with proof development, Lean implementation and manuscript preparation.
+## Authorship and licenses
+
+YURI ODAGIRI directed the work and is responsible for this formalization.
+AI systems generated most of the work. OpenAI ChatGPT suggested extensions
+and proof arguments. OpenAI Codex agents developed proofs, prepared the
+manuscript, implemented and checked the Lean proofs and prepared the
+comparison files. YURI ODAGIRI checked and understood parts of the work.
+Only AI agents reviewed the Lean code.
+
+The code is available under [Apache License 2.0](LICENSE) and the paper
+and TeX source under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+See [source acknowledgements](THIRD_PARTY_NOTICES.md) and
+[formalization metadata](formalization.yaml).
